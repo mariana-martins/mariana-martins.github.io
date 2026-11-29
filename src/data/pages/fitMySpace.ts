@@ -11,7 +11,7 @@ export const fitMySpace: FitMySpaceCaseStudy = {
   lead: 'A search engine for home organisation products across stores, filtered by room and by store, and the design system I am building for it.',
   status: {
     label: 'Work in progress',
-    text: 'The search app works end to end; the design system is what I am building now. At v0.7.0 it has 32 components and 22 patterns in Storybook, which is its source of truth; Figma holds the brand, the Button and the icons. Nothing in the app uses it yet: its components move onto it next, one at a time, in an order already written down.',
+    text: 'The search app works end to end; the design system is what I am building now. At v0.7.0 it has 32 components and 22 patterns in Storybook, which is its source of truth; Figma holds the brand, the Button and the icons. The app has started moving onto it, one component at a time, in an order already written down: the body text colour, the skip link and the pagination are done, and the rest follow.',
   },
   role: 'Design and frontend, end to end',
   builtWith:
