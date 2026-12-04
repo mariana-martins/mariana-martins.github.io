@@ -78,7 +78,7 @@
     "shiki": "^4.6.0",
     "stylelint": "^18.2.0",
     "stylelint-config-recommended": "^19.1.0",
-    "stylelint-value-no-unknown-custom-properties": "^6.1.1",
+    "stylelint-value-no-unknown-custom-properties": "^7.0.0",
     "tailwindcss": "^4.3.5",
     "ts-jest": "^29.4.15",
     "typescript": "^6.0.3",
