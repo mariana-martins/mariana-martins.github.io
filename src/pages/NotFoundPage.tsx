@@ -1,4 +1,4 @@
-import React from 'react';
+import type React from 'react';
 
 import { ArticleHeader } from '@components/Article/Article';
 import { ButtonLink } from '@components/ButtonLink/ButtonLink';

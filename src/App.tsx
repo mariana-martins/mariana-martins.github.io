@@ -1,4 +1,4 @@
-import React from 'react';
+import type React from 'react';
 
 import { AboutMe } from '@components/AboutMe/AboutMe';
 import { Contact } from '@components/Contact/Contact';

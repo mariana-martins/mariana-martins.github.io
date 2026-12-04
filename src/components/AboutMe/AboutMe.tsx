@@ -1,4 +1,4 @@
-import React from 'react';
+import type React from 'react';
 
 import { SECTIONS } from '@/constants';
 import { data } from '@/data';

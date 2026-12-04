@@ -1,4 +1,4 @@
-import React from 'react';
+import type React from 'react';
 
 import * as ToggleGroup from '@radix-ui/react-toggle-group';
 import { ArrowUpDown } from 'lucide-react';

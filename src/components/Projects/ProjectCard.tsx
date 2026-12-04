@@ -1,4 +1,4 @@
-import * as React from 'react';
+import type * as React from 'react';
 
 import { ButtonLink } from '@components/ButtonLink/ButtonLink';
 import {

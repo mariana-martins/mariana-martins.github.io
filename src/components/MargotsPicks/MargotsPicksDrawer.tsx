@@ -1,4 +1,5 @@
-import React, { useEffect, useRef } from 'react';
+import type React from 'react';
+import { useEffect, useRef } from 'react';
 
 import * as Dialog from '@radix-ui/react-dialog';
 import { PickCard } from '@components/PickCard/PickCard';
