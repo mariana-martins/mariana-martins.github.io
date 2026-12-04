@@ -52,7 +52,7 @@ export function MargotsPicksSort({
               'focus:outline-none focus-visible:ring-2 focus-visible:ring-inset',
               'focus-visible:ring-focus',
               'transition-colors duration-200 touch-manipulation',
-              'data-[state=on]:bg-pink/40 dark:data-[state=on]:bg-blue-100/30',
+              'data-[state=on]:bg-pink/40 dark:data-[state=on]:bg-blue-100/20',
             )}
           >
             {PICK_SORT_LABELS[value]}

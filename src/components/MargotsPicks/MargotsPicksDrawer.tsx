@@ -99,7 +99,7 @@ function MargotsPicksContent(): React.JSX.Element {
         className={cn(
           'sticky top-0 z-10 flex flex-col gap-4 px-6 pt-6 pb-4',
           // Opaque so scrolled cards never bleed through the header
-          'bg-warm-50 dark:bg-blue-300',
+          'bg-purple-25 dark:bg-blue-300',
           'border-b border-soft',
         )}
       >
@@ -238,6 +238,8 @@ export default function MargotsPicksDrawer({
           className={cn(
             'fixed inset-y-0 right-0 z-50 w-full sm:max-w-md overflow-y-auto',
             'glass-panel',
+            // Thicker glass: text must clear 4.5:1 over any page content behind it
+            'bg-white/80 supports-backdrop-filter:bg-white/80 dark:bg-blue-300/60',
             'text-body',
             'data-[state=open]:animate-slide-in-right',
             'data-[state=closed]:animate-slide-out-right',

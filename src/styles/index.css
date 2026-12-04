@@ -35,6 +35,7 @@
   --color-green-300: hsl(168 70% 34%);
   --color-green-400: hsl(168 70% 27%);
 
+  --color-purple-25: color-mix(in oklab, var(--color-purple-50) 50%, white);
   --color-purple-50: hsl(325 34% 87%);
   --color-purple-200: hsl(325 74% 42%);
 
