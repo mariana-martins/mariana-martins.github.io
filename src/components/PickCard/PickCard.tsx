@@ -1,4 +1,4 @@
-import React from 'react';
+import type React from 'react';
 
 import { MargotRating } from '@components/MargotRating/MargotRating';
 import { BookOpen, Film, GraduationCap, Headphones, Tv } from 'lucide-react';

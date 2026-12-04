@@ -1,4 +1,4 @@
-import React from 'react';
+import type React from 'react';
 
 import { ButtonLink } from '@components/ButtonLink/ButtonLink';
 import { SocialLinks } from '@components/SocialLinks/SocialLinks';

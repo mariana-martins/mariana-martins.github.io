@@ -1,4 +1,5 @@
-import React, { lazy, Suspense, useState } from 'react';
+import type React from 'react';
+import { lazy, Suspense, useState } from 'react';
 
 import { useShelfHash } from '@/hooks/useShelfHash';
 

@@ -1,4 +1,4 @@
-import React from 'react';
+import type React from 'react';
 
 import { preloadMargotsPicks } from '@components/MargotsPicks/loadDrawer';
 import { PickCard } from '@components/PickCard/PickCard';
