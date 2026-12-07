@@ -133,7 +133,11 @@ export interface TokenStep {
   token: string;
 }
 
+export type DecisionId =
+  'source-of-truth' | 'combobox' | 'smart-components' | 'journeys';
+
 export interface CaseStudyNote {
+  id: DecisionId;
   title: string;
   text: Paragraph;
 }

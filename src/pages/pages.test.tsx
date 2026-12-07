@@ -144,6 +144,25 @@ describe('Fit My Space guardrails', () => {
   });
 });
 
+describe('Fit My Space decisions', () => {
+  it('gives each recorded decision its own heading', () => {
+    render(
+      <ThemeProvider>
+        <FitMySpacePage />
+      </ThemeProvider>,
+    );
+
+    const section = screen
+      .getByRole('heading', { name: 'Decisions written down' })
+      .closest('section');
+    expect(section).not.toBeNull();
+    const records = within(section as HTMLElement).getAllByRole('heading', {
+      level: 3,
+    });
+    expect(records).toHaveLength(4);
+  });
+});
+
 describe('Fit My Space last updated', () => {
   it('prints the date as day, month and year, with a machine-readable copy', () => {
     render(

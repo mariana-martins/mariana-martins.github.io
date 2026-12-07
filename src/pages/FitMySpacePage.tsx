@@ -18,15 +18,19 @@ import {
   Contrast,
   DoorClosed,
   ExternalLink,
+  FileCode,
   Layers,
   type LucideIcon,
+  Puzzle,
+  Route,
+  TextCursorInput,
 } from 'lucide-react';
 
 import { PROJECTS_CRUMB } from '@/constants';
 import { fitMySpace } from '@/data/pages/fitMySpace';
 import { buttonTypes, tokenOutputs } from '@/data/pages/snippets.generated';
 import { cn } from '@/lib/cn';
-import type { CaseStudyNote, Guardrail, GuardrailId } from '@/types';
+import type { DecisionId, GuardrailId, Paragraph } from '@/types';
 
 const { decisions, tokens, types, guardrails, quality } = fitMySpace;
 
@@ -38,59 +42,51 @@ const UPDATED_FORMAT = new Intl.DateTimeFormat('en-AU', {
   timeZone: 'UTC',
 });
 
-const guardrailIcons: Record<GuardrailId, { icon: LucideIcon; tile: string }> =
-  {
-    tiers: { icon: Layers, tile: 'bg-blue-50' },
-    contrast: { icon: Contrast, tile: 'bg-warm-400' },
-    tokens: { icon: Braces, tile: 'bg-green-50' },
-    imports: { icon: DoorClosed, tile: 'bg-purple-50' },
-  };
-
-function GuardrailCards({
-  checks,
-}: {
-  checks: Guardrail[];
-}): React.JSX.Element {
-  return (
-    <ul className="grid gap-3 md:grid-cols-2">
-      {checks.map(({ id, rule, check }) => {
-        const { icon: Icon, tile } = guardrailIcons[id];
-        return (
-          <li
-            key={id}
-            className="flex flex-col gap-3 p-5 rounded-xl bg-soft border border-soft"
-          >
-            <div className="flex items-center gap-3">
-              <span
-                aria-hidden="true"
-                className={cn(
-                  'grid place-items-center size-11 shrink-0 rounded-xl text-text-primary',
-                  tile,
-                )}
-              >
-                <Icon size={22} strokeWidth={1.75} />
-              </span>
-              <h3 className="font-semibold text-base/6 text-balance">{rule}</h3>
-            </div>
-            <p className="text-sm/6">
-              <InlineText text={check} />
-            </p>
-          </li>
-        );
-      })}
-    </ul>
-  );
+interface IconTile {
+  icon: LucideIcon;
+  tile: string;
 }
 
-function NoteCards({ notes }: { notes: CaseStudyNote[] }): React.JSX.Element {
+const guardrailIcons: Record<GuardrailId, IconTile> = {
+  tiers: { icon: Layers, tile: 'bg-blue-50' },
+  contrast: { icon: Contrast, tile: 'bg-warm-400' },
+  tokens: { icon: Braces, tile: 'bg-green-50' },
+  imports: { icon: DoorClosed, tile: 'bg-purple-50' },
+};
+
+const decisionIcons: Record<DecisionId, IconTile> = {
+  'source-of-truth': { icon: FileCode, tile: 'bg-green-50' },
+  combobox: { icon: TextCursorInput, tile: 'bg-blue-50' },
+  'smart-components': { icon: Puzzle, tile: 'bg-purple-50' },
+  journeys: { icon: Route, tile: 'bg-warm-400' },
+};
+
+interface IconCard extends IconTile {
+  id: string;
+  title: string;
+  text: Paragraph;
+}
+
+function IconCards({ cards }: { cards: IconCard[] }): React.JSX.Element {
   return (
     <ul className="grid gap-3 md:grid-cols-2">
-      {notes.map(({ title, text }) => (
+      {cards.map(({ id, icon: Icon, tile, title, text }) => (
         <li
-          key={title}
-          className="flex flex-col gap-1 p-4 rounded-xl bg-soft border border-soft"
+          key={id}
+          className="flex flex-col gap-3 p-5 rounded-xl bg-soft border border-soft"
         >
-          <p className="font-medium">{title}</p>
+          <div className="flex items-center gap-3">
+            <span
+              aria-hidden="true"
+              className={cn(
+                'grid place-items-center size-11 shrink-0 rounded-xl text-text-primary',
+                tile,
+              )}
+            >
+              <Icon size={22} strokeWidth={1.75} />
+            </span>
+            <h3 className="font-semibold text-base/6 text-balance">{title}</h3>
+          </div>
           <p className="text-sm/6">
             <InlineText text={text} />
           </p>
@@ -209,7 +205,12 @@ export default function FitMySpacePage(): React.JSX.Element {
 
         <ArticleSection id={decisions.id} title={decisions.title}>
           <Paragraphs paragraphs={decisions.paragraphs} />
-          <NoteCards notes={decisions.records} />
+          <IconCards
+            cards={decisions.records.map((record) => ({
+              ...record,
+              ...decisionIcons[record.id],
+            }))}
+          />
         </ArticleSection>
 
         <ArticleSection id={tokens.id} title={tokens.title}>
@@ -237,7 +238,14 @@ export default function FitMySpacePage(): React.JSX.Element {
 
         <ArticleSection id={guardrails.id} title={guardrails.title}>
           <Paragraphs paragraphs={guardrails.paragraphs} />
-          <GuardrailCards checks={guardrails.checks} />
+          <IconCards
+            cards={guardrails.checks.map(({ id, rule, check }) => ({
+              id,
+              title: rule,
+              text: check,
+              ...guardrailIcons[id],
+            }))}
+          />
         </ArticleSection>
 
         <ArticleSection id={quality.id} title={quality.title}>
