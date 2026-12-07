@@ -2,6 +2,27 @@ import type { PickOfCategory } from '@/types';
 
 export const books: Array<PickOfCategory<'book'>> = [
   {
+    id: 'i-eat-the-stars',
+    title: 'I Eat the Stars',
+    author: 'Sarah Wilson',
+    category: 'book',
+    status: 'completed',
+    finishedAt: '2026-11',
+    rating: 5,
+    note: 'Not for everyone, but a great book.',
+    link: 'https://www.penguinrandomhouse.com/books/808096/i-eat-the-stars-by-sarah-wilson/',
+  },
+  {
+    id: 'bridgerton-6-when-he-was-wicked',
+    title: 'When He Was Wicked',
+    author: 'Julia Quinn',
+    category: 'book',
+    status: 'completed',
+    finishedAt: '2026-11',
+    rating: 4,
+    link: 'https://www.goodreads.com/book/show/110396.When_He_Was_Wicked',
+  },
+  {
     id: 'bridgerton-5-to-sir-phillip-with-love',
     title: 'To Sir Phillip, With Love',
     author: 'Julia Quinn',
@@ -59,6 +80,14 @@ export const books: Array<PickOfCategory<'book'>> = [
     status: 'in-progress',
     note: 'This book has been very challenging to read. I keep rewinding to catch up.',
     link: 'https://www.goodreads.com/book/show/40652204-why-buddhism-is-true',
+  },
+  {
+    id: 'designing-ai-interfaces',
+    title: 'Designing AI Interfaces',
+    author: 'Louise Macfadyen',
+    category: 'book',
+    status: 'in-progress',
+    link: 'https://www.oreilly.com/library/view/designing-ai-interfaces/9798341639812/',
   },
   {
     id: 'shift',
@@ -211,14 +240,6 @@ export const books: Array<PickOfCategory<'book'>> = [
     rating: 5,
     note: 'In a hole in the ground there lived a hobbit.',
     link: 'https://www.goodreads.com/book/show/289923.The_Hobbit',
-  },
-  {
-    id: 'bridgerton-6-when-he-was-wicked',
-    title: 'When He Was Wicked',
-    author: 'Julia Quinn',
-    category: 'book',
-    status: 'planned',
-    link: 'https://www.goodreads.com/book/show/110396.When_He_Was_Wicked',
   },
   {
     id: 'bridgerton-7-its-in-his-kiss',
