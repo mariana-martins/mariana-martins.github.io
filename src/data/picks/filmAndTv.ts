@@ -311,7 +311,7 @@ export const filmAndTv: Array<PickOfCategory<'movie' | 'series'>> = [
     status: 'completed',
     rating: 4,
     finishedAt: '2022-12',
-    note: 'Pretty cheesy, but in a good way. My favorite Christmas movie!',
+    note: 'Pretty cheesy, but in a good way. My favourite Christmas movie!',
   },
   {
     id: 'the-life-of-chuck',

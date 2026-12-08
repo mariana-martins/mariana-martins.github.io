@@ -34,9 +34,9 @@ export const projects: Project[] = [
     id: 'accessibility-code-reviewer',
     title: 'Accessibility Code Reviewer',
     description:
-      'An accessibility reviewer for React components and HTML snippets, with an agentic interface. Today a Next.js route streams the review from the model to the browser as AG-UI events. Next: a review plan you can edit before running, findings streamed criterion by criterion, the model flagging where it is uncertain, and all of it usable with a screen reader. Work in progress.',
+      'An accessibility reviewer for React components and HTML snippets, with an agentic interface. Paste a component and the model proposes a review plan, one WCAG 2.2 AA criterion per step. Remove the steps you do not need, and the review streams in step by step as AG-UI events. Every failure ends in its own state, and text already received stays on screen. Next: the designed interface, stopping a review midway, the model flagging where it is uncertain, and screen reader announcements. Work in progress.',
     summary:
-      'An agentic accessibility reviewer that streams its review as AG-UI events. Next: an editable plan and screen reader support. Work in progress.',
+      'An agentic accessibility reviewer: it proposes a review plan you can trim, then streams the review step by step as AG-UI events. Next: screen reader support. Work in progress.',
     technologies: [
       'Next.js',
       'React',

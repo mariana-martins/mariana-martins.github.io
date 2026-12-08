@@ -26,7 +26,7 @@ export const routes: Route[] = [
     path: PATHS.fitMySpace,
     title: `Fit My Space case study | ${SITE_NAME}`,
     description:
-      'How Fit My Space was built: a three-tier design token pipeline with Style Dictionary, Radix-based components with accessibility enforced by the types, and Next.js rendering chosen per page.',
+      'How Fit My Space was built: a three-tier design token pipeline with Style Dictionary, Radix-based components with accessibility enforced by the types, and the app moving onto the design system one component at a time.',
     load: () => import('@/pages/FitMySpacePage'),
   },
   {

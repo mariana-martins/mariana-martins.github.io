@@ -23,7 +23,7 @@ export const courses: Array<PickOfCategory<'course'>> = [
   },
   {
     id: 'total-typescript',
-    title: 'Total Typescript',
+    title: 'Total TypeScript',
     author: 'Matt Pocock',
     featured: true,
     category: 'course',

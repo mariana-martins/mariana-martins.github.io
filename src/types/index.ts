@@ -20,12 +20,6 @@ export interface Experience {
   technologies: string[];
 }
 
-export interface Skill {
-  name: string;
-  level: 'beginner' | 'intermediate' | 'advanced' | 'expert';
-  category: 'frontend' | 'backend' | 'tools' | 'design';
-}
-
 export interface Contact {
   name: string;
   email: string;
@@ -83,7 +77,6 @@ export interface PortfolioData {
   introduction: string;
   projects: Project[];
   experience: Experience[];
-  skills: Skill[];
   contact: Contact;
   funFacts: FunFact[];
   picks: PickItem[];

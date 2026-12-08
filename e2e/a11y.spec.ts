@@ -3,7 +3,7 @@ import type { Page } from '@playwright/test';
 
 import { findLowContrastText } from './contrast';
 import { expect, test } from './fixtures';
-import { findWeakFocusIndicators } from './focus';
+import { findWeakFocusIndicators, measureFocusRingContrast } from './focus';
 
 // jsdom has no layout or colours, so contrast and focus are checked here
 
@@ -81,6 +81,19 @@ for (const theme of ['light', 'dark'] as const) {
       page,
     }) => {
       expect(await findWeakFocusIndicators(page)).toEqual([]);
+    });
+
+    test('the focus ring has the contrast the build page quotes', async ({
+      page,
+    }) => {
+      await page.goto('/how-this-site-was-built/');
+      const stat = await page
+        .getByText(/focus ring contrast/)
+        .locator('xpath=ancestor::li[1]')
+        .innerText();
+      const quoted = Number(/([\d.]+):1/.exec(stat)?.[1]);
+      const measured = await measureFocusRingContrast(page);
+      expect(measured).toBeGreaterThanOrEqual(quoted);
     });
 
     for (const path of SUBPAGES) {
