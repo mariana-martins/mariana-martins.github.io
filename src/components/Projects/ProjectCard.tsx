@@ -25,7 +25,7 @@ const projectDecorations: Record<
   }
 > = {
   'fit-my-space': { shape: 'blob', color: 'violet' },
-  'frontend-practice-abstract': { shape: 'wave', color: 'blue' },
+  'accessibility-code-reviewer': { shape: 'wave', color: 'blue' },
   'contact-app': { shape: 'diagonal', color: 'green' },
 };
 

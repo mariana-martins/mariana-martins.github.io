@@ -11,12 +11,12 @@ export const fitMySpace: FitMySpaceCaseStudy = {
   lead: 'A search engine for home organisation products across stores, filtered by room and by store, and the design system I am building for it.',
   status: {
     label: 'Work in progress',
-    text: 'The search app works end to end; the design system is what I am building now. At v0.7.0 it has 32 components and 22 patterns in Storybook, which is its source of truth; Figma holds the brand, the Button and the icons. The app is moving onto it one component at a time, in an order already written down. Every small legacy component is done, and so are five of the larger ones: the filter bar, the product card, the results grid, the header and the footer. The product page and the page layout come next, and the app already uses 17 of the 32 components.',
+    text: 'The search app works end to end; the design system is what I am building now. At v0.7.0 it has 32 components and 22 patterns in Storybook, which is its source of truth; Figma holds the brand, the Button and the icons. The app is moving onto it one component at a time, in an order already written down. Every small legacy component is done, and so are six of the larger ones: the filter bar, the product card, the results grid, the header, the footer and the product page. Only the page layout is left, and the app already uses 18 of the 32 components.',
   },
   role: 'Design and frontend, end to end',
   builtWith:
     'Next.js, TypeScript, Tailwind CSS, TanStack Query, Zod, Radix Primitives, Style Dictionary, Storybook, Playwright, Stylelint, GitHub Actions',
-  updated: '2026-12-07',
+  updated: '2026-12-08',
   githubUrl: 'https://github.com/mariana-martins/FitMySpace',
   storybookUrl:
     'https://mariana-martins.github.io/FitMySpace/?path=/story/design-system-introduction--welcome',
@@ -172,8 +172,8 @@ export const fitMySpace: FitMySpaceCaseStudy = {
       'jest-axe checks cover the design system components, the app’s components and its not-found and error pages, alongside unit and integration tests with MSW standing in for the API. In Storybook, every story is checked with axe in a real browser, alongside its interaction tests. Playwright runs the app’s journeys in Chromium, WebKit and on a phone, and compares screenshots of the components with a baseline, so a token change that shifts a colour or a size fails the run. GitHub Actions runs them all on every pull request, with formatting, linting, types, the token checks and a production build.',
     ],
     stats: [
-      { value: '1,208', label: 'unit and integration tests' },
-      { value: '314', label: 'Storybook interaction and axe tests' },
+      { value: '1,213', label: 'unit and integration tests' },
+      { value: '315', label: 'Storybook interaction and axe tests' },
       { value: '1,460', label: 'generated CSS tokens' },
       { value: '32', label: 'components, in 22 patterns' },
     ],
