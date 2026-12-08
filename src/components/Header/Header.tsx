@@ -1,6 +1,7 @@
 import type React from 'react';
 
 import { ButtonLink } from '@components/ButtonLink/ButtonLink';
+import { ScrambleText } from '@components/ScrambleText/ScrambleText';
 import { SocialLinks } from '@components/SocialLinks/SocialLinks';
 import { ArrowDown, Download, Mail } from 'lucide-react';
 
@@ -22,7 +23,7 @@ export function Header(): React.JSX.Element {
           'tracking-[0.25rem] uppercase text-balance',
         )}
       >
-        Mariana Martins Menezes
+        <ScrambleText text="Mariana Martins Menezes" alt="I LOVE TIRAMISU" />
       </h1>
       <p className="mt-2 text-xl lg:text-2xl tracking-widest">
         {data.profile.title}
