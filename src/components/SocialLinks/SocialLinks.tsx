@@ -19,11 +19,16 @@ const LINKS = [
 ];
 
 const iconLinkClassName = cn(
-  'flex items-center justify-center size-11 rounded-full',
+  'group flex items-center justify-center size-11 rounded-full',
   'border-2 border-text-primary/70 text-text-primary hover:bg-warm-100/60',
   'dark:border-text-primary-dark/70 dark:text-text-primary-dark dark:hover:bg-white/10',
   'transition-colors duration-200',
   'focus-ring',
+);
+
+const socialIconClassName = cn(
+  'transition-transform duration-200 motion-reduce:transition-none',
+  'motion-safe:group-hover:scale-110 motion-safe:group-focus-visible:scale-110',
 );
 
 export function SocialLinks({
@@ -43,7 +48,11 @@ export function SocialLinks({
             aria-label={`Email ${data.contact.email}`}
             className={iconLinkClassName}
           >
-            <Mail size={18} aria-hidden="true" />
+            <Mail
+              size={18}
+              aria-hidden="true"
+              className={socialIconClassName}
+            />
           </a>
         </li>
       )}
@@ -63,6 +72,7 @@ export function SocialLinks({
               aria-hidden="true"
               focusable="false"
               fill="currentColor"
+              className={socialIconClassName}
             >
               <path d={path} />
             </svg>

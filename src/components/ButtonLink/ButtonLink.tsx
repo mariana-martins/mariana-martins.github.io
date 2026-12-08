@@ -5,6 +5,14 @@ import type { LucideIcon } from 'lucide-react';
 import { cn } from '@/lib/cn';
 
 type ButtonLinkVariant = 'primary' | 'secondary';
+type IconMotion = 'nudge-down' | 'bounce';
+
+const iconMotions: Record<IconMotion, string> = {
+  'nudge-down':
+    'motion-safe:group-hover:translate-y-0.5 motion-safe:group-focus-visible:translate-y-0.5',
+  bounce:
+    'motion-safe:group-hover:animate-mail-bounce motion-safe:group-focus-visible:animate-mail-bounce',
+};
 
 const variants: Record<ButtonLinkVariant, string> = {
   primary: cn(
@@ -21,12 +29,14 @@ export interface ButtonLinkProps extends React.AnchorHTMLAttributes<HTMLAnchorEl
   href: string;
   variant?: ButtonLinkVariant;
   icon?: LucideIcon;
+  iconMotion?: IconMotion;
 }
 
 /** A link styled as a button: it navigates, so it stays an <a> */
 export function ButtonLink({
   variant = 'primary',
   icon: Icon,
+  iconMotion,
   className,
   children,
   ...props
@@ -34,7 +44,7 @@ export function ButtonLink({
   return (
     <a
       className={cn(
-        'inline-flex items-center justify-center gap-2 min-h-[44px] px-5 rounded-full',
+        'group inline-flex items-center justify-center gap-2 min-h-[44px] px-5 rounded-full',
         'text-sm font-medium transition-colors duration-200 touch-manipulation',
         'focus-ring',
         variants[variant],
@@ -42,7 +52,16 @@ export function ButtonLink({
       )}
       {...props}
     >
-      {Icon && <Icon size={16} aria-hidden="true" />}
+      {Icon && (
+        <Icon
+          size={16}
+          aria-hidden="true"
+          className={cn(
+            'transition-transform duration-200 motion-reduce:transition-none',
+            iconMotion && iconMotions[iconMotion],
+          )}
+        />
+      )}
       {children}
     </a>
   );

@@ -63,6 +63,17 @@
   --animate-fade-out: fade-out 0.2s ease-in both;
   --animate-slide-in-right: slide-in-right 0.3s ease-out both;
   --animate-slide-out-right: slide-out-right 0.2s ease-in both;
+  --animate-mail-bounce: mail-bounce 0.4s ease-out;
+
+  @keyframes mail-bounce {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-4px);
+    }
+  }
 
   @keyframes fade-in-up {
     from {
@@ -240,6 +251,7 @@
       --animate-fade-out: none;
       --animate-slide-in-right: none;
       --animate-slide-out-right: none;
+      --animate-mail-bounce: none;
     }
   }
 

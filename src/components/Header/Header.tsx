@@ -44,7 +44,11 @@ export function Header(): React.JSX.Element {
         ))}
       </ul>
       <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-        <ButtonLink href={`#${SECTIONS.projects.id}`} icon={ArrowDown}>
+        <ButtonLink
+          href={`#${SECTIONS.projects.id}`}
+          icon={ArrowDown}
+          iconMotion="nudge-down"
+        >
           View projects
         </ButtonLink>
         <ButtonLink
@@ -52,6 +56,7 @@ export function Header(): React.JSX.Element {
           download={CV.fileName}
           variant="secondary"
           icon={Download}
+          iconMotion="nudge-down"
         >
           <span>
             Download CV <span className="font-normal">(PDF)</span>
@@ -61,6 +66,7 @@ export function Header(): React.JSX.Element {
           href={`mailto:${data.contact.email}`}
           variant="secondary"
           icon={Mail}
+          iconMotion="bounce"
         >
           Email me
         </ButtonLink>
