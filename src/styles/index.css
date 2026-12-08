@@ -64,6 +64,7 @@
   --animate-slide-in-right: slide-in-right 0.3s ease-out both;
   --animate-slide-out-right: slide-out-right 0.2s ease-in both;
   --animate-mail-bounce: mail-bounce 0.4s ease-out;
+  --animate-swap-in: swap-in 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) both;
   --animate-margot-wiggle: margot-wiggle 1s ease-in-out;
   --animate-paw-pop: paw-pop 1.2s ease-out forwards;
 
@@ -74,6 +75,14 @@
     }
     50% {
       transform: translateY(-4px);
+    }
+  }
+
+  /* A swapped icon or label pops up into place */
+  @keyframes swap-in {
+    from {
+      opacity: 0;
+      transform: translateY(50%) scale(0.7);
     }
   }
 
@@ -90,17 +99,18 @@
     }
   }
 
+  /* Adds to the paw's own translate (-50%, -100%): 100% here starts it at the top edge */
   @keyframes paw-pop {
     0% {
-      transform: translate(-50%, 0) scale(0);
+      transform: translateY(100%) scale(0);
       opacity: 0;
     }
     30% {
-      transform: translate(-50%, -130%) scale(1.4);
+      transform: translateY(-30%) scale(1.4);
       opacity: 1;
     }
     100% {
-      transform: translate(-50%, -220%) scale(1);
+      transform: translateY(-120%) scale(1);
       opacity: 0;
     }
   }
@@ -294,6 +304,7 @@
       --animate-slide-in-right: none;
       --animate-slide-out-right: none;
       --animate-mail-bounce: none;
+      --animate-swap-in: none;
       --animate-margot-wiggle: none;
       --animate-paw-pop: none;
     }
@@ -418,6 +429,11 @@
 
 @utility link-underline {
   @apply underline underline-offset-4 decoration-1 hover:decoration-2;
+}
+
+/* Small floating label: the section rail and the copy email fallback */
+@utility tooltip-surface {
+  @apply rounded-md px-2 py-1 text-sm text-body bg-warm-50 shadow-sm dark:bg-indigo-100;
 }
 
 /* Soft card fill and hairline, used together with `border` */

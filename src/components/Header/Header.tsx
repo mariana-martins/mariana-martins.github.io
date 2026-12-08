@@ -19,7 +19,7 @@ export function Header(): React.JSX.Element {
     >
       <h1
         className={cn(
-          'text-2xl md:text-4xl lg:text-5xl font-medium font-heading',
+          'w-full text-2xl md:text-4xl lg:text-5xl font-medium font-heading',
           'tracking-[0.25rem] uppercase text-balance',
         )}
       >

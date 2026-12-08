@@ -1,7 +1,5 @@
 import type React from 'react';
 
-import { Mail } from 'lucide-react';
-
 import { data } from '@/data';
 import { cn } from '@/lib/cn';
 
@@ -32,30 +30,12 @@ const socialIconClassName = cn(
 );
 
 export function SocialLinks({
-  email = false,
   className,
 }: {
-  /** Adds an email icon first, for places with no other email link */
-  email?: boolean;
   className?: string;
 }): React.JSX.Element {
   return (
     <ul className={cn('flex gap-3', className)}>
-      {email && (
-        <li>
-          <a
-            href={`mailto:${data.contact.email}`}
-            aria-label={`Email ${data.contact.email}`}
-            className={iconLinkClassName}
-          >
-            <Mail
-              size={18}
-              aria-hidden="true"
-              className={socialIconClassName}
-            />
-          </a>
-        </li>
-      )}
       {LINKS.map(({ label, href, path }) => (
         <li key={label}>
           <a

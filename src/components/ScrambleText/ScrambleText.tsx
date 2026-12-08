@@ -1,6 +1,7 @@
 import type React from 'react';
 import { useEffect, useRef, useState } from 'react';
 
+import { cn } from '@/lib/cn';
 import { prefersReducedMotion } from '@/lib/reducedMotion';
 
 interface ScrambleTextProps {
@@ -71,10 +72,24 @@ export function ScrambleText({
   }
 
   return (
-    <span className="inline-block" onMouseEnter={scramble}>
+    // Full width: a frame of wide glyphs gets the whole line before it wraps
+    <span className="grid place-items-center">
+      {/* Holds the name's height, so a shorter phrase never pulls the page up */}
+      <span aria-hidden="true" className="invisible col-start-1 row-start-1">
+        {text}
+      </span>
       <span
+        // A fresh node per frame: a new node is not a layout shift, a moved one is
+        key={display}
         aria-hidden="true"
-        className={scrambling ? 'text-pink dark:text-blue-100' : undefined}
+        data-scramble-display
+        onMouseEnter={scramble}
+        className={cn(
+          // In the flow, not on top: a frame that still wraps pushes the subtitle down
+          'col-start-1 row-start-1',
+          // Not pink: it reaches only ~2:1 on the light background
+          scrambling && 'text-purple-200 dark:text-blue-100',
+        )}
       >
         {display}
       </span>

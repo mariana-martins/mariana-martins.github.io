@@ -53,7 +53,7 @@ describe('AboutMe', () => {
     );
 
     const button = screen.getByRole('button', {
-      name: 'Say hello to Margot',
+      name: /Say hello to Margot/,
     });
     expect(button.querySelector('svg')).toBeNull();
 

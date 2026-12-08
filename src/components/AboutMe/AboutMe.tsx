@@ -68,45 +68,50 @@ export function AboutMe(): React.JSX.Element {
           <button
             type="button"
             onClick={greetMargot}
-            aria-label="Say hello to Margot"
             className={cn(
               // ring-4: the circular ring needs more pixels to clear the e2e diff threshold
               'rounded-full cursor-pointer',
               'focus:outline-none focus-visible:ring-4 focus-visible:ring-offset-2 focus-visible:ring-focus',
             )}
           >
-            <div
-              className={cn(
-                'relative',
-                greeting
-                  ? 'motion-safe:animate-margot-wiggle'
-                  : 'animate-fade-in-scale',
-              )}
-            >
-              {/* Stable public/ URL: og:image and the JSON-LD point at it too */}
-              <img
-                src="/avatar.webp"
-                alt="Me and my dog, Margot, a very fluffy white dog!"
-                width={256}
-                height={256}
-                fetchPriority="high"
+            {/* Two layers: swapping one animation for another would replay the entrance */}
+            <span className="block animate-fade-in-scale">
+              <span
                 className={cn(
-                  'w-48 h-48 md:w-64 md:h-64',
-                  'object-cover shape-blob',
-                  'bg-linear-to-tr from-warm-400 via-warm-200 to-pink',
-                  'dark:from-purple-50 dark:to-blue-50',
+                  'relative block',
+                  greeting && 'motion-safe:animate-margot-wiggle',
                 )}
-              />
-              {greeting && (
-                <span
-                  aria-hidden="true"
-                  className="absolute left-1/2 top-0 opacity-0 motion-safe:animate-paw-pop"
-                >
-                  {/* Emoji paws are dark glyphs; the icon follows the theme */}
-                  <PawPrint size={36} className="icon-accent" />
-                </span>
-              )}
-            </div>
+              >
+                {/* Stable public/ URL: og:image and the JSON-LD point at it too */}
+                <img
+                  src="/avatar.webp"
+                  alt="Me and my dog, Margot, a very fluffy white dog!"
+                  width={256}
+                  height={256}
+                  fetchPriority="high"
+                  className={cn(
+                    'w-48 h-48 md:w-64 md:h-64',
+                    'object-cover shape-blob',
+                    'bg-linear-to-tr from-warm-400 via-warm-200 to-pink',
+                    'dark:from-purple-50 dark:to-blue-50',
+                  )}
+                />
+                <span className="sr-only">Say hello to Margot</span>
+                {greeting && (
+                  <span
+                    aria-hidden="true"
+                    className={cn(
+                      // Centred above the avatar; without motion the paw stands still there
+                      'absolute left-1/2 top-0 -translate-x-1/2 -translate-y-full',
+                      'motion-safe:opacity-0 motion-safe:animate-paw-pop',
+                    )}
+                  >
+                    {/* Emoji paws are dark glyphs; the icon follows the theme */}
+                    <PawPrint size={36} className="icon-accent" />
+                  </span>
+                )}
+              </span>
+            </span>
           </button>
         </div>
       </div>

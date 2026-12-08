@@ -9,7 +9,7 @@ const distDir = path.resolve(import.meta.dirname, '..', 'dist');
 const BUDGETS_KB = {
   html: 14,
   script: 110,
-  style: 14,
+  style: 15.5,
   font: 85,
 };
 

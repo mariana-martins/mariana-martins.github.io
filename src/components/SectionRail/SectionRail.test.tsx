@@ -6,7 +6,7 @@ import {
   it,
   jest,
 } from '@jest/globals';
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { axe } from 'jest-axe';
 
 import { SECTIONS } from '@/constants';
@@ -41,24 +41,32 @@ describe('SectionRail', () => {
     document.body.replaceChildren();
   });
 
-  it('offers a dot for every section, named after it', () => {
+  it('offers a dot for every section, labelled on hover', () => {
     render(<SectionRail />);
 
-    const rail = within(
-      screen.getByRole('navigation', { name: 'On this page' }),
-    );
     for (const section of Object.values(SECTIONS)) {
-      expect(rail.getByRole('link', { name: section.label })).toHaveAttribute(
-        'href',
-        `#${section.id}`,
-      );
+      expect(
+        screen.getByRole('link', { name: section.label, hidden: true }),
+      ).toHaveAttribute('href', `#${section.id}`);
     }
+  });
+
+  it('stays out of the tab order and the accessibility tree', () => {
+    const { container } = render(<SectionRail />);
+
+    expect(container.firstElementChild).toHaveAttribute('aria-hidden', 'true');
+    for (const link of container.querySelectorAll('a')) {
+      expect(link).toHaveAttribute('tabindex', '-1');
+    }
+    expect(screen.queryAllByRole('link')).toHaveLength(0);
   });
 
   it('moves focus and scrolls when a dot is clicked', () => {
     render(<SectionRail />);
 
-    fireEvent.click(screen.getByRole('link', { name: SECTIONS.about.label }));
+    fireEvent.click(
+      screen.getByRole('link', { name: SECTIONS.about.label, hidden: true }),
+    );
 
     expect(mockFocus).toHaveBeenCalled();
     expect(mockScrollIntoView).toHaveBeenCalledWith(

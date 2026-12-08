@@ -16,12 +16,12 @@ const PHASE_TICKS = 12;
 const HOLD_TICKS = 30;
 
 function hoverTarget(): Element {
-  return screen.getByText(NAME, { selector: '.sr-only' })
-    .parentElement as Element;
+  const root = screen.getByText(NAME, { selector: '.sr-only' }).parentElement;
+  return root?.querySelector('[data-scramble-display]') as Element;
 }
 
 function visibleText(): string {
-  return hoverTarget().querySelector('[aria-hidden="true"]')?.textContent ?? '';
+  return hoverTarget().textContent ?? '';
 }
 
 function advance(ticks: number): void {
@@ -61,14 +61,13 @@ describe('ScrambleText', () => {
 
   it('ignores a second hover while scrambling', () => {
     render(<ScrambleText text={NAME} alt={ALT} />);
-    const target = hoverTarget();
 
-    fireEvent.mouseEnter(target);
+    fireEvent.mouseEnter(hoverTarget());
     advance(PHASE_TICKS);
     expect(visibleText()).toBe(ALT);
 
-    // A restart would scramble the phrase again
-    fireEvent.mouseEnter(target);
+    // A restart would scramble the phrase again; each frame is a new node
+    fireEvent.mouseEnter(hoverTarget());
     advance(1);
     expect(visibleText()).toBe(ALT);
 
