@@ -26,7 +26,7 @@ export function LearningShelf(): React.JSX.Element {
         <h2
           id={SECTIONS.learningShelf.id}
           tabIndex={-1}
-          className="text-xl font-semibold"
+          className="section-heading"
         >
           {SECTIONS.learningShelf.label}
         </h2>

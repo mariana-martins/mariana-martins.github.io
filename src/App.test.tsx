@@ -117,9 +117,7 @@ describe('App', () => {
     );
 
     const contact = screen.getByRole('region', { name: 'Let’s talk' });
-    const email = within(contact).getByRole('link', {
-      name: `Email ${data.contact.email}`,
-    });
+    const email = within(contact).getByRole('link', { name: 'Email me' });
     expect(email).toHaveAttribute('href', `mailto:${data.contact.email}`);
     expect(email).not.toHaveAttribute('target');
     expect(

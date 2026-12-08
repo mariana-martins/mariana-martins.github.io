@@ -17,7 +17,7 @@ export function Experience(): React.JSX.Element {
       <h2
         id={SECTIONS.experience.id}
         tabIndex={-1}
-        className="text-xl font-semibold mb-6"
+        className="section-heading mb-6"
       >
         {SECTIONS.experience.label}
       </h2>

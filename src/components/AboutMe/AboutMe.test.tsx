@@ -1,6 +1,6 @@
 import { AboutMe } from '@components/AboutMe/AboutMe';
 import { describe, expect, it } from '@jest/globals';
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { axe } from 'jest-axe';
 
 import { ThemeProvider } from '@/contexts/ThemeContext';
@@ -43,6 +43,23 @@ describe('AboutMe', () => {
     expect(
       screen.getByAltText('Me and my dog, Margot, a very fluffy white dog!'),
     ).toBeInTheDocument();
+  });
+
+  it('greets Margot when the avatar is clicked', () => {
+    render(
+      <ThemeProvider>
+        <AboutMe />
+      </ThemeProvider>,
+    );
+
+    const button = screen.getByRole('button', {
+      name: 'Say hello to Margot',
+    });
+    expect(button.querySelector('svg')).toBeNull();
+
+    fireEvent.click(button);
+
+    expect(button.querySelector('svg')).toBeInTheDocument();
   });
 
   it('has correct aria-labelledby attribute', () => {
