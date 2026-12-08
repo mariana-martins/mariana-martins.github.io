@@ -156,22 +156,70 @@ test.describe('stat cards', () => {
   });
 });
 
-test('the email in "Let’s talk" copies itself on click', async ({
+test('the email button in "Let’s talk" copies the address and says so', async ({
   page,
   context,
 }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   await page.goto('/');
-  const email = page.getByRole('button', { name: /copy to clipboard/ });
-  const address = (await email.locator('span').first().textContent()) ?? '';
-  expect(address).toMatch(/^\S+@\S+$/);
+  const contact = page.getByRole('region', { name: 'Let’s talk' });
+  // Matches both labels: the name changes on click
+  const button = contact.getByRole('button', { name: /email/i });
+  const width = (await button.boundingBox())?.width;
 
-  await email.click();
+  await button.click();
 
   await expect(
-    page.locator('[aria-live="polite"]', { hasText: 'Copied' }),
+    contact.getByRole('button', { name: 'Email copied' }),
+  ).toBeVisible();
+  // Both labels share a cell, so the confirmation never resizes the button
+  expect((await button.boundingBox())?.width).toBe(width);
+  await expect(
+    page.locator('[aria-live="polite"]', {
+      hasText: 'Email address copied to the clipboard',
+    }),
   ).toHaveCount(1);
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
-    address,
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toMatch(
+    /^\S+@\S+$/,
   );
+  await expect(contact.getByRole('button', { name: 'Copy email' })).toBeVisible(
+    { timeout: 4000 },
+  );
+});
+
+test.describe('header name scramble', () => {
+  test.use({ reducedMotion: 'no-preference' });
+
+  test('swaps the phrase without shifting the page', async ({ page }) => {
+    await page.goto('/');
+    await page.evaluate(() => {
+      const shifts: number[] = [];
+      Object.assign(window, { shifts });
+      new PerformanceObserver((list) => {
+        for (const entry of list.getEntries() as PerformanceEntry[] &
+          Array<{ value: number; hadRecentInput: boolean }>) {
+          if (!entry.hadRecentInput) {
+            shifts.push(entry.value);
+          }
+        }
+      }).observe({ type: 'layout-shift' });
+    });
+    const heading = page.getByRole('heading', { level: 1 });
+    const before = await heading.boundingBox();
+
+    // The visible frame; the hidden copies only reserve the space
+    const shown = heading.locator('[data-scramble-display]');
+    await shown.hover();
+    await expect(shown).toHaveText('I LOVE TIRAMISU');
+    await expect(shown).toHaveText('Mariana Martins Menezes', {
+      timeout: 4000,
+    });
+
+    expect(await heading.boundingBox()).toEqual(before);
+    expect(
+      await page.evaluate(
+        () => (window as unknown as { shifts: number[] }).shifts,
+      ),
+    ).toEqual([]);
+  });
 });

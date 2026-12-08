@@ -1,5 +1,6 @@
 import type React from 'react';
 
+import { Confetti } from '@components/Confetti/Confetti';
 import { FlipCard } from '@components/FlipCard/FlipCard';
 
 import { SECTIONS } from '@/constants';
@@ -31,11 +32,7 @@ export function FunFacts(): React.JSX.Element {
       )}
       aria-labelledby={SECTIONS.funFacts.id}
     >
-      <h2
-        id={SECTIONS.funFacts.id}
-        tabIndex={-1}
-        className="text-xl font-semibold"
-      >
+      <h2 id={SECTIONS.funFacts.id} tabIndex={-1} className="section-heading">
         {SECTIONS.funFacts.label}
       </h2>
 
@@ -62,6 +59,7 @@ export function FunFacts(): React.JSX.Element {
             onAutoFocusComplete={clearAutoFocus}
           />
         </div>
+        {allRevealed && <Confetti />}
       </div>
     </section>
   );

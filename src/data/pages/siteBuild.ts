@@ -84,11 +84,11 @@ export const siteBuild: SiteHistory = {
       when: 'Today',
       title: 'Measured, not assumed',
       paragraphs: [
-        'The latest chapter is about checking the work rather than trusting it. Contrast and focus are measured on the rendered pixels in a real browser, in both themes and on mobile, because automated checks in jsdom never see colour at all. Every page is prerendered to HTML and hydrated without mismatches, and a first visit downloads a third less JavaScript than before.',
+        'The latest chapter is about checking the work rather than trusting it. Contrast and focus are measured on the rendered pixels in a real browser, in both themes and on mobile, because automated checks in jsdom never see colour at all. Every page is prerendered to HTML and hydrated without mismatches, and a first visit downloads a third less JavaScript than before. The animations move only transform and opacity, which the browser can run without laying the page out again, and an end-to-end test fails if hovering my name moves anything on the page.',
       ],
       stats: [
         {
-          value: '100 kB',
+          value: '105 kB',
           label: 'of JavaScript on a first visit, gzipped (was 163)',
         },
         { value: '97+', label: 'Lighthouse performance on mobile' },
@@ -108,6 +108,10 @@ export const siteBuild: SiteHistory = {
       'The Learning Shelf cards are cut like cinema tickets with a CSS mask, and the notches move when the card changes layout.',
       'Ratings are counted in Margots: an “M” with her paw on it, and sparkles for a perfect five.',
       'Where the browser supports it, the ticket corners use corner-shape: squircle.',
+      'Hover over my name and it scrambles into “I LOVE TIRAMISU”. Each frame is a new text node, which never counts as a layout shift, and screen readers only ever hear my name.',
+      'At the end of the page, the email button copies my address and confirms in its own label, with a tick. Both labels share one grid cell, so the button never changes width.',
+      'Click the photo to say hello to Margot, and reveal every fun fact for a burst of confetti.',
+      'On wide screens a rail of dots follows the page, and lights two at once where sections sit side by side.',
       'Every animation respects reduced motion, from the scroll reveals to the fun fact cards.',
     ],
   },

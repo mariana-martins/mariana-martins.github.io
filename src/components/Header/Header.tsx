@@ -1,6 +1,7 @@
 import type React from 'react';
 
 import { ButtonLink } from '@components/ButtonLink/ButtonLink';
+import { ScrambleText } from '@components/ScrambleText/ScrambleText';
 import { SocialLinks } from '@components/SocialLinks/SocialLinks';
 import { ArrowDown, Download, Mail } from 'lucide-react';
 
@@ -18,11 +19,11 @@ export function Header(): React.JSX.Element {
     >
       <h1
         className={cn(
-          'text-2xl md:text-4xl lg:text-5xl font-medium font-heading',
+          'w-full text-2xl md:text-4xl lg:text-5xl font-medium font-heading',
           'tracking-[0.25rem] uppercase text-balance',
         )}
       >
-        Mariana Martins Menezes
+        <ScrambleText text="Mariana Martins Menezes" alt="I LOVE TIRAMISU" />
       </h1>
       <p className="mt-2 text-xl lg:text-2xl tracking-widest">
         {data.profile.title}
@@ -43,7 +44,11 @@ export function Header(): React.JSX.Element {
         ))}
       </ul>
       <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-        <ButtonLink href={`#${SECTIONS.projects.id}`} icon={ArrowDown}>
+        <ButtonLink
+          href={`#${SECTIONS.projects.id}`}
+          icon={ArrowDown}
+          iconMotion="nudge-down"
+        >
           View projects
         </ButtonLink>
         <ButtonLink
@@ -51,6 +56,7 @@ export function Header(): React.JSX.Element {
           download={CV.fileName}
           variant="secondary"
           icon={Download}
+          iconMotion="nudge-down"
         >
           <span>
             Download CV <span className="font-normal">(PDF)</span>
@@ -60,6 +66,7 @@ export function Header(): React.JSX.Element {
           href={`mailto:${data.contact.email}`}
           variant="secondary"
           icon={Mail}
+          iconMotion="bounce"
         >
           Email me
         </ButtonLink>

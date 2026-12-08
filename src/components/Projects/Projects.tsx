@@ -18,7 +18,7 @@ export function Projects(): React.JSX.Element {
       <h2
         id={SECTIONS.projects.id}
         tabIndex={-1}
-        className="text-xl font-semibold mb-6"
+        className="section-heading mb-6"
       >
         {SECTIONS.projects.label}
       </h2>

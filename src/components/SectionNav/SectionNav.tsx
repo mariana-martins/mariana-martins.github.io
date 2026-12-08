@@ -1,38 +1,13 @@
 import type React from 'react';
-import { useCallback, useRef } from 'react';
+import { useRef } from 'react';
 
 import { SECTIONS } from '@/constants';
+import { useSectionNavigation } from '@/hooks/useSectionNavigation';
 import { cn } from '@/lib/cn';
-import { prefersReducedMotion } from '@/lib/reducedMotion';
 
 export function SectionNav(): React.JSX.Element {
   const navRef = useRef<HTMLElement>(null);
-
-  const handleNavigation = useCallback(
-    (event: React.MouseEvent | React.KeyboardEvent, targetId: string): void => {
-      if (
-        event.type === 'click' ||
-        (event.type === 'keydown' &&
-          'key' in event &&
-          (event.key === 'Enter' || event.key === ' '))
-      ) {
-        event.preventDefault();
-        const targetElement = document.getElementById(targetId);
-        if (targetElement) {
-          if (!targetElement.hasAttribute('tabindex')) {
-            targetElement.setAttribute('tabindex', '-1');
-          }
-          targetElement.focus();
-          // An explicit `behavior` overrides CSS scroll-behavior, so check here
-          targetElement.scrollIntoView({
-            behavior: prefersReducedMotion() ? 'auto' : 'smooth',
-            block: 'start',
-          });
-        }
-      }
-    },
-    [],
-  );
+  const handleNavigation = useSectionNavigation();
 
   return (
     <nav

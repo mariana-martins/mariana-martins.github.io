@@ -10,6 +10,7 @@ import { LearningShelf } from '@components/LearningShelf/LearningShelf';
 import { MargotsPicks } from '@components/MargotsPicks/MargotsPicks';
 import { Projects } from '@components/Projects/Projects';
 import { SectionNav } from '@components/SectionNav/SectionNav';
+import { SectionRail } from '@components/SectionRail/SectionRail';
 import { ThemeToggle } from '@components/ThemeToggle/ThemeToggle';
 import '@styles/index.css';
 
@@ -19,6 +20,7 @@ export function App(): React.JSX.Element {
   return (
     <div className="relative min-h-screen max-w-6xl mx-8 md:mx-auto flex flex-col gap-2 md:gap-4 md:px-16 justify-center items-center">
       <SectionNav />
+      <SectionRail />
       <ThemeToggle className="md:right-16" />
       <Header />
       <main

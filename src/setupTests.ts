@@ -26,6 +26,29 @@ globalThis.IntersectionObserver = class IntersectionObserver {
   }
 } as unknown as typeof IntersectionObserver;
 
+// jsdom lacks PointerEvent; fireEvent.pointerMove needs it to carry pointerType
+if (typeof globalThis.PointerEvent === 'undefined') {
+  globalThis.PointerEvent = class PointerEvent extends Event {
+    readonly pointerType: string;
+    readonly clientX: number;
+    readonly clientY: number;
+
+    constructor(
+      type: string,
+      init: EventInit & {
+        pointerType?: string;
+        clientX?: number;
+        clientY?: number;
+      } = {},
+    ) {
+      super(type, init);
+      this.pointerType = init.pointerType ?? '';
+      this.clientX = init.clientX ?? 0;
+      this.clientY = init.clientY ?? 0;
+    }
+  } as unknown as typeof PointerEvent;
+}
+
 // jsdom lacks ResizeObserver
 globalThis.ResizeObserver = class ResizeObserver {
   observe(): void {
