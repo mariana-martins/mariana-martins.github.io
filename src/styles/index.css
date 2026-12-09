@@ -422,7 +422,7 @@
   }
 }
 
-/* The ring meets 3:1 in both themes (measured in e2e/focus.ts) */
+/* The ring meets 3:1 in both themes, and the 6:1 the build page quotes (e2e/focus.ts) */
 @utility focus-ring {
   @apply focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-focus;
 }

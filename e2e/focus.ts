@@ -125,3 +125,74 @@ async function countChangedPixels({
   }
   return changed;
 }
+
+/**
+ * The lowest contrast between the focus ring colour and any pixel of the bare
+ * page background, the number the build page quotes.
+ */
+export async function measureFocusRingContrast(page: Page): Promise<number> {
+  const bare = await page.addStyleTag({
+    content: 'body * { visibility: hidden !important; }',
+  });
+  const background = await page.screenshot({
+    fullPage: true,
+    scale: 'css',
+    animations: 'disabled',
+  });
+  await bare.evaluate((element) => (element as Element).remove());
+
+  return page.evaluate(lowestContrastAgainst, background.toString('base64'));
+}
+
+// Runs inside the browser: no imports or module scope
+async function lowestContrastAgainst(png: string): Promise<number> {
+  const probe = document.createElement('span');
+  probe.style.color = 'var(--color-focus)';
+  document.body.append(probe);
+  const ring = window
+    .getComputedStyle(probe)
+    .color.match(/[\d.]+/g)
+    ?.slice(0, 3)
+    .map(Number);
+  probe.remove();
+  if (!ring) {
+    return 0;
+  }
+
+  const image = new window.Image();
+  image.src = `data:image/png;base64,${png}`;
+  await image.decode();
+  const canvas = document.createElement('canvas');
+  canvas.width = image.width;
+  canvas.height = image.height;
+  const context = canvas.getContext('2d', { willReadFrequently: true });
+  if (!context) {
+    return 0;
+  }
+  context.drawImage(image, 0, 0);
+  const pixels = context.getImageData(0, 0, image.width, image.height).data;
+
+  const channel = (value: number): number => {
+    const normalised = value / 255;
+    return normalised <= 0.03928
+      ? normalised / 12.92
+      : ((normalised + 0.055) / 1.055) ** 2.4;
+  };
+  const luminance = (red: number, green: number, blue: number): number =>
+    0.2126 * channel(red) + 0.7152 * channel(green) + 0.0722 * channel(blue);
+
+  const ringLuminance = luminance(ring[0], ring[1], ring[2]);
+  let lowest = Infinity;
+  for (let index = 0; index < pixels.length; index += 4) {
+    const pixel = luminance(
+      pixels[index],
+      pixels[index + 1],
+      pixels[index + 2],
+    );
+    const contrast =
+      (Math.max(ringLuminance, pixel) + 0.05) /
+      (Math.min(ringLuminance, pixel) + 0.05);
+    lowest = Math.min(lowest, contrast);
+  }
+  return lowest;
+}

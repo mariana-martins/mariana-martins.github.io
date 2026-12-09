@@ -75,7 +75,7 @@ export const siteBuild: SiteHistory = {
         'Tailwind CSS moved to version 4, with the design tokens defined in CSS.',
         'A Skills section arrived in November 2025 and was gone early in 2026.',
         'Experience went into an accordion, then back out, with every role open.',
-        'The Learning Shelf grew into Margot’s Picks: more than a hundred books, courses and films, rated in Margots.',
+        'The Learning Shelf grew into Margot’s Picks: more than a hundred books, audiobooks, courses, films and series, rated in Margots.',
         'An animation library came in for scroll and hover effects, and later made way for CSS and the browser’s Web Animations API.',
       ],
     },
@@ -92,7 +92,7 @@ export const siteBuild: SiteHistory = {
           label: 'of JavaScript on a first visit, gzipped (was 163)',
         },
         { value: '97+', label: 'Lighthouse performance on mobile' },
-        { value: '5.5:1', label: 'focus ring contrast (was 2.1:1)' },
+        { value: '6:1', label: 'focus ring contrast (was 2.1:1)' },
         { value: '0', label: 'cookies, analytics included' },
       ],
       screenshot: {

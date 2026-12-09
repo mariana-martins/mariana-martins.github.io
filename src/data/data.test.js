@@ -12,7 +12,6 @@ describe('data object', () => {
       expect(data).toHaveProperty('introduction');
       expect(data).toHaveProperty('projects');
       expect(data).toHaveProperty('experience');
-      expect(data).toHaveProperty('skills');
       expect(data).toHaveProperty('contact');
       expect(data).toHaveProperty('funFacts');
     });
@@ -23,7 +22,6 @@ describe('data object', () => {
         'introduction',
         'projects',
         'experience',
-        'skills',
         'contact',
         'funFacts',
         'picks',
@@ -212,57 +210,7 @@ describe('data object', () => {
     });
   });
 
-  describe('4. Skills array structure', () => {
-    it('should have skills as an array', () => {
-      expect(Array.isArray(data.skills)).toBe(true);
-    });
-
-    it('should have at least one skill', () => {
-      expect(data.skills.length).toBeGreaterThan(0);
-    });
-
-    it('should have expected structure for each skill', () => {
-      data.skills.forEach((skill) => {
-        expect(skill).toHaveProperty('name');
-        expect(skill).toHaveProperty('level');
-        expect(skill).toHaveProperty('category');
-
-        expect(typeof skill.name).toBe('string');
-        expect(typeof skill.level).toBe('string');
-        expect(typeof skill.category).toBe('string');
-      });
-    });
-
-    it('should have valid skill levels', () => {
-      const validLevels = ['beginner', 'intermediate', 'advanced', 'expert'];
-
-      data.skills.forEach((skill) => {
-        expect(validLevels).toContain(skill.level);
-      });
-    });
-
-    it('should have valid skill categories', () => {
-      const validCategories = ['frontend', 'backend', 'tools', 'design'];
-
-      data.skills.forEach((skill) => {
-        expect(validCategories).toContain(skill.category);
-      });
-    });
-
-    it('should have non-empty skill names', () => {
-      data.skills.forEach((skill) => {
-        expect(skill.name.trim().length).toBeGreaterThan(0);
-      });
-    });
-
-    it('should have unique skill names', () => {
-      const names = data.skills.map((s) => s.name.toLowerCase());
-      const uniqueNames = new Set(names);
-      expect(uniqueNames.size).toBe(names.length);
-    });
-  });
-
-  describe('5. Contact object structure', () => {
+  describe('4. Contact object structure', () => {
     it('should have contact as an object', () => {
       expect(typeof data.contact).toBe('object');
       expect(data.contact).not.toBeNull();
@@ -310,7 +258,7 @@ describe('data object', () => {
     });
   });
 
-  describe('6. FunFacts array structure', () => {
+  describe('5. FunFacts array structure', () => {
     it('should have funFacts as an array', () => {
       expect(Array.isArray(data.funFacts)).toBe(true);
     });
@@ -343,7 +291,7 @@ describe('data object', () => {
     });
   });
 
-  describe('7. Picks array structure', () => {
+  describe('6. Picks array structure', () => {
     const creditField = {
       book: 'author',
       audiobook: 'author',

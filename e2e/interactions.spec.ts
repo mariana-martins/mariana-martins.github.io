@@ -131,7 +131,7 @@ test.describe('stat cards', () => {
     const selected = await page.evaluate(() =>
       window.getSelection()?.toString().replace(/\s+/g, ' ').trim(),
     );
-    expect(selected).toBe('5.5:1 focus ring contrast (was 2.1:1)');
+    expect(selected).toBe('6:1 focus ring contrast (was 2.1:1)');
   });
 
   test.describe('with motion on', () => {
@@ -151,7 +151,7 @@ test.describe('stat cards', () => {
       await expect(number).toHaveText('0');
 
       await number.scrollIntoViewIfNeeded();
-      await expect(number).toHaveText('1,213');
+      await expect(number).toHaveText('1,215');
     });
   });
 });

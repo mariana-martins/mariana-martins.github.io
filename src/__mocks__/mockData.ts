@@ -5,7 +5,6 @@ import type {
   PickItem,
   PortfolioData,
   Project,
-  Skill,
 } from '@/types';
 
 export const mockIntroduction =
@@ -55,34 +54,6 @@ export const mockProjects: Project[] = [
     description: 'A SPA using React, Bootstrap 4, Sass and Webpack.',
     technologies: ['React', 'Bootstrap 4', 'Sass'],
     githubUrl: 'https://github.com/mariana-martins/husky-rescue',
-  },
-];
-
-export const mockSkills: Skill[] = [
-  {
-    name: 'JavaScript',
-    level: 'expert',
-    category: 'frontend',
-  },
-  {
-    name: 'Python',
-    level: 'intermediate',
-    category: 'backend',
-  },
-  {
-    name: 'React',
-    level: 'expert',
-    category: 'frontend',
-  },
-  {
-    name: 'Git',
-    level: 'advanced',
-    category: 'tools',
-  },
-  {
-    name: 'Figma',
-    level: 'advanced',
-    category: 'design',
   },
 ];
 
@@ -162,7 +133,6 @@ export const mockPortfolioData: PortfolioData = {
   contact: mockContact,
   experience: mockExperience,
   projects: mockProjects,
-  skills: mockSkills,
   funFacts: mockFunFacts,
   picks: mockPicks,
 };

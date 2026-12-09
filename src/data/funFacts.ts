@@ -14,7 +14,7 @@ export const funFacts: FunFact[] = [
   {
     id: 'fun-fact-3',
     question:
-      'What is my favorite way to "build" things when I’m away from a computer screen?',
+      'What is my favourite way to "build" things when I’m away from a computer screen?',
     fact: 'LEGO! My shelves are home to a wild mix including the Simpsons House, the Yellow Submarine, and Rivendell. Up next? Conquering Sauron’s Tower and Bag End brick by brick.',
   },
   {
@@ -26,11 +26,11 @@ export const funFacts: FunFact[] = [
   {
     id: 'fun-fact-5',
     question: 'What book changed my perspective on life?',
-    fact: 'Untamed by Glennon Doyle. It’s the book that taught me to trust my intuition and never apologize for being exactly who I am.',
+    fact: 'Untamed by Glennon Doyle. It’s the book that taught me to trust my intuition and never apologise for being exactly who I am.',
   },
   {
     id: 'fun-fact-6',
     question: 'How do I stay grounded between intense coding sessions?',
-    fact: 'Tai Chi! It’s my favorite way to slow down and find my "zen" when life gets a little too fast.',
+    fact: 'Tai Chi! It’s my favourite way to slow down and find my "zen" when life gets a little too fast.',
   },
 ];
