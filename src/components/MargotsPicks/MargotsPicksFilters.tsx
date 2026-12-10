@@ -1,104 +1,49 @@
 import type React from 'react';
 
 import { cn } from '@/lib/cn';
-import {
-  PICK_STATUS_LABELS,
-  type PickCategoryFilter,
-  type PickCategoryFilterGroup,
-  type PickStatusFilter,
-} from '@/lib/picks';
-import type { PickStatus } from '@/types';
-
-const STATUS_ORDER: PickStatus[] = ['in-progress', 'completed', 'planned'];
-
-const chipClasses = cn(
-  'px-3 py-1.5 min-h-[36px] rounded-full text-xs font-medium border-2 cursor-pointer',
-  'border-soft',
-  'bg-soft',
-  'hover:border-pink/70 dark:hover:border-blue-100/70',
-  'focus-ring',
-  'transition-colors duration-200 touch-manipulation',
-  'aria-pressed:bg-pink/40 aria-pressed:border-pink',
-  'dark:aria-pressed:bg-blue-100/30 dark:aria-pressed:border-blue-100',
-);
-
-interface ChipGroupProps<T extends string> {
-  legend: string;
-  options: Array<{ value: T; label: string }>;
-  value: T;
-  onChange: (value: T) => void;
-}
-
-function ChipGroup<T extends string>({
-  legend,
-  options,
-  value,
-  onChange,
-}: ChipGroupProps<T>): React.JSX.Element {
-  return (
-    <fieldset>
-      <legend className="mb-1.5 text-xs font-medium text-text-primary/80 dark:text-text-primary-dark/80">
-        {legend}
-      </legend>
-      <div className="flex flex-wrap gap-2">
-        {options.map((option) => (
-          <button
-            key={option.value}
-            type="button"
-            aria-pressed={option.value === value}
-            onClick={() => onChange(option.value)}
-            className={chipClasses}
-          >
-            {option.label}
-          </button>
-        ))}
-      </div>
-    </fieldset>
-  );
-}
+import type { PickCategoryFilter, PickCategoryFilterGroup } from '@/lib/picks';
 
 export interface MargotsPicksFiltersProps {
   filters: PickCategoryFilterGroup[];
   category: PickCategoryFilter;
-  status: PickStatusFilter;
   onCategoryChange: (category: PickCategoryFilter) => void;
-  onStatusChange: (status: PickStatusFilter) => void;
 }
 
 export function MargotsPicksFilters({
   filters,
   category,
-  status,
   onCategoryChange,
-  onStatusChange,
 }: MargotsPicksFiltersProps): React.JSX.Element {
-  const categoryOptions: Array<{ value: PickCategoryFilter; label: string }> = [
+  const options: Array<{ value: PickCategoryFilter; label: string }> = [
     { value: 'all', label: 'All' },
     ...filters.map(({ value, label }) => ({ value, label })),
   ];
 
-  const statusOptions: Array<{ value: PickStatusFilter; label: string }> = [
-    { value: 'all', label: 'All' },
-    ...STATUS_ORDER.map((value) => ({
-      value,
-      label: PICK_STATUS_LABELS[value],
-    })),
-  ];
-
   return (
-    <div className="flex flex-col gap-3">
-      <ChipGroup
-        legend="Type"
-        options={categoryOptions}
-        value={category}
-        onChange={onCategoryChange}
-      />
-      <ChipGroup
-        legend="Status"
-        options={statusOptions}
-        value={status}
-        onChange={onStatusChange}
-      />
+    <div
+      role="group"
+      aria-label="Filter by type"
+      className="flex flex-wrap gap-1 rounded-3xl border-2 border-soft bg-soft p-1"
+    >
+      {options.map((option) => (
+        <button
+          key={option.value}
+          type="button"
+          aria-pressed={option.value === category}
+          onClick={() => onCategoryChange(option.value)}
+          className={cn(
+            // Wraps on a phone, each row filled, so no type hides off screen
+            'min-h-11 flex-auto rounded-full px-3 text-sm font-medium cursor-pointer touch-manipulation',
+            'text-text-primary/80 dark:text-text-primary-dark/80',
+            'hover:text-text-primary dark:hover:text-text-primary-dark',
+            'aria-pressed:bg-pink/40 aria-pressed:font-semibold aria-pressed:text-text-primary',
+            'dark:aria-pressed:bg-blue-100/30 dark:aria-pressed:text-text-primary-dark',
+            'focus-ring transition-colors duration-200',
+          )}
+        >
+          {option.label}
+        </button>
+      ))}
     </div>
   );
 }

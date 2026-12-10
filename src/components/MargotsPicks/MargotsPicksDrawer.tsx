@@ -15,6 +15,7 @@ import { getAvailableFilters } from '@/lib/picks';
 
 import { MargotsPicksFilters } from './MargotsPicksFilters';
 import { MargotsPicksSort } from './MargotsPicksSort';
+import { MargotsPicksStatus } from './MargotsPicksStatus';
 
 const focusRing = cn('focus-ring');
 
@@ -148,22 +149,25 @@ function MargotsPicksContent(): React.JSX.Element {
             <X size={20} aria-hidden="true" />
           </Dialog.Close>
         </div>
+      </div>
 
+      <div className="px-6 pt-4">
         <MargotsPicksFilters
           filters={filters}
           category={category}
-          status={status}
           onCategoryChange={setCategory}
-          onStatusChange={setStatus}
         />
       </div>
 
-      <div className="flex flex-col gap-4 px-6 py-6">
+      <div className="flex flex-col gap-4 px-6 py-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <p aria-live="polite" className="text-sm text-muted">
             {countLabel}
           </p>
-          <MargotsPicksSort sort={sort} onSortChange={setSort} />
+          <div className="flex items-center gap-2">
+            <MargotsPicksStatus status={status} onStatusChange={setStatus} />
+            <MargotsPicksSort sort={sort} onSortChange={setSort} />
+          </div>
         </div>
 
         {visible.length === 0 ? (
@@ -236,7 +240,7 @@ export default function MargotsPicksDrawer({
             document.getElementById(MARGOTS_PICKS.triggerId)?.focus();
           }}
           className={cn(
-            'fixed inset-y-0 right-0 z-50 w-full sm:max-w-md overflow-y-auto',
+            'fixed inset-y-0 right-0 z-50 w-full sm:max-w-lg overflow-y-auto',
             'glass-panel',
             // Thicker glass: text must clear 4.5:1 over any page content behind it
             'bg-white/80 supports-backdrop-filter:bg-white/80 dark:bg-blue-300/60',

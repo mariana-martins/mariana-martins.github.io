@@ -11,21 +11,28 @@ import {
 } from '@/lib/picks';
 import type { PickCategory, PickItem, PickStatus } from '@/types';
 
-const stampColors: Record<PickStatus, string> = {
+// UTC, so the server and the browser print the same month
+const FINISHED_FORMAT = new Intl.DateTimeFormat('en-AU', {
+  month: 'long',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
+
+const sealColors: Record<PickStatus, string> = {
   planned: 'text-blue-200 dark:text-blue-100',
   'in-progress': 'text-purple-200 dark:text-warm-400',
   completed: 'text-green-400 dark:text-green-100',
 };
 
 const categoryIcon: Record<PickCategory, React.ReactNode> = {
-  book: <BookOpen size={16} aria-hidden="true" />,
-  audiobook: <Headphones size={16} aria-hidden="true" />,
-  course: <GraduationCap size={16} aria-hidden="true" />,
-  movie: <Film size={16} aria-hidden="true" />,
-  series: <Tv size={16} aria-hidden="true" />,
+  book: <BookOpen size={20} aria-hidden="true" />,
+  audiobook: <Headphones size={20} aria-hidden="true" />,
+  course: <GraduationCap size={20} aria-hidden="true" />,
+  movie: <Film size={20} aria-hidden="true" />,
+  series: <Tv size={20} aria-hidden="true" />,
 };
 
-const spineColors: Record<PickCategory, string> = {
+const stubColors: Record<PickCategory, string> = {
   book: 'bg-warm-200',
   audiobook: 'bg-blue-100',
   course: 'bg-purple-50',
@@ -33,51 +40,21 @@ const spineColors: Record<PickCategory, string> = {
   series: 'bg-green-50',
 };
 
-function PickSpine({
-  category,
-}: {
-  category: PickCategory;
-}): React.JSX.Element {
-  return (
-    <div
-      className={cn(
-        'flex items-center gap-2.5 h-14 px-4',
-        '@sm:flex-col @sm:justify-center @sm:gap-1.5 @sm:h-auto @sm:w-18 @sm:px-0 @sm:py-3',
-        'text-text-primary',
-        'border-dashed border-text-primary/40 dark:border-indigo-50/50',
-        'border-b-2 @sm:border-b-0 @sm:border-r-2',
-        spineColors[category],
-      )}
-    >
-      <div className="relative grid place-items-center size-9 @sm:size-11">
-        <div
-          aria-hidden="true"
-          className={cn('absolute inset-0 shape-blob rotate-12 bg-warm-50/70')}
-        />
-        <span className="relative">{categoryIcon[category]}</span>
-      </div>
-      <span className="font-heading text-[11px] @sm:text-[9px] tracking-[0.12em] @sm:tracking-[0.08em] uppercase opacity-80">
-        {PICK_CATEGORY_LABELS[category]}
-      </span>
-    </div>
-  );
+// finishedAt is YYYY-MM, checked in data.test.js
+function formatFinishedAt(finishedAt: string): string {
+  return FINISHED_FORMAT.format(new Date(`${finishedAt}-01T00:00:00Z`));
 }
 
-function PickStatusStamp({
-  status,
-}: {
-  status: PickStatus;
-}): React.JSX.Element {
+function PickStatusSeal({ status }: { status: PickStatus }): React.JSX.Element {
   return (
     <span
       className={cn(
-        'self-end mt-auto pt-3 mb-3 -rotate-8',
-        'font-heading text-[11px] font-semibold tracking-[0.18em] uppercase',
-        'px-2.5 py-0.5 rounded',
-        'border-2 border-current outline outline-1 outline-current outline-offset-2',
-        stampColors[status],
+        'ml-auto inline-flex items-center gap-1.5 rounded-md border-2 border-current px-2 py-0.5',
+        'text-[10px] font-semibold uppercase tracking-[0.08em]',
+        sealColors[status],
       )}
     >
+      <span aria-hidden="true" className="size-1.5 rounded-full bg-current" />
       <span className="sr-only">Status: </span>
       {PICK_STATUS_LABELS[status]}
     </span>
@@ -86,7 +63,7 @@ function PickStatusStamp({
 
 function PickTitle({ item }: { item: PickItem }): React.JSX.Element {
   return (
-    <h3 className="font-medium text-base text-balance leading-snug">
+    <h3 className="font-semibold text-lg text-balance leading-snug">
       {item.link ? (
         <a
           href={item.link}
@@ -129,39 +106,67 @@ export function PickCard({
 }: PickCardProps): React.JSX.Element {
   const rating =
     showRating && item.status === 'completed' ? item.rating : undefined;
+  // The finish date sits with the rating, in the drawer only
+  const finishedAt = showRating ? item.finishedAt : undefined;
   const note = showNote ? item.note : undefined;
 
   return (
     <li
       className={cn(
-        'grow flex flex-col @container rounded-2xl ticket-lift',
+        'grow flex flex-col rounded-2xl ticket-lift',
         'motion-safe:transition-transform motion-safe:duration-300 motion-safe:hover:-translate-y-0.5',
         'focus-ring',
       )}
     >
       <div
         className={cn(
-          'ticket-card grow flex flex-col @sm:flex-row rounded-2xl',
+          'ticket-card grow flex rounded-2xl',
           'bg-white/70 dark:bg-indigo-200/80',
           'border border-indigo-200/10 dark:border-white/10',
         )}
       >
-        <PickSpine category={item.category} />
+        <div
+          aria-hidden="true"
+          className={cn(
+            'flex w-14 flex-none items-center justify-center text-text-primary',
+            stubColors[item.category],
+          )}
+        >
+          {categoryIcon[item.category]}
+        </div>
 
-        <div className="flex-1 flex flex-col gap-1 min-w-0 p-4 @sm:pl-[18px]">
+        <div className="flex-1 flex flex-col gap-1 min-w-0 p-4 pl-3">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="font-heading text-[11px] font-semibold tracking-[0.1em] uppercase text-muted">
+              {PICK_CATEGORY_LABELS[item.category]}
+            </span>
+            <PickStatusSeal status={item.status} />
+          </div>
+
           <PickTitle item={item} />
           <p className="text-sm text-text-primary/80 dark:text-text-primary-dark/80">
             {getPickSubtitle(item)}
           </p>
-          {rating !== undefined && (
-            <MargotRating rating={rating} className="my-3" />
+
+          {(rating !== undefined || finishedAt !== undefined) && (
+            <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1">
+              {rating !== undefined && <MargotRating rating={rating} />}
+              {finishedAt !== undefined && (
+                <span className="text-xs text-muted">
+                  Finished{' '}
+                  <time dateTime={finishedAt} className="tabular-nums">
+                    {formatFinishedAt(finishedAt)}
+                  </time>
+                </span>
+              )}
+            </div>
           )}
+
           {note && (
-            <p className="text-sm italic text-text-primary/80 dark:text-text-primary-dark/80 mb-3">
+            <p className="mt-2 mb-1 border-l-2 border-pink pl-2.5 text-sm italic text-text-primary/80 dark:text-text-primary-dark/80">
               {note}
             </p>
           )}
-          <PickStatusStamp status={item.status} />
         </div>
       </div>
     </li>
