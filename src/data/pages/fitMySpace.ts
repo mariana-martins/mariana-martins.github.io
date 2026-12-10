@@ -8,15 +8,15 @@ import type { FitMySpaceCaseStudy } from '@/types';
 export const fitMySpace: FitMySpaceCaseStudy = {
   eyebrow: 'Case study',
   title: 'Fit My Space',
-  lead: 'A search engine for home organisation products across stores, filtered by room and by store, and the design system I am building for it.',
+  lead: 'A search engine for home organisation products across stores, filtered by room and by store, and the design system every screen is built from.',
   status: {
     label: 'Work in progress',
-    text: 'The search app works end to end; the design system is what I am building now. At v0.7.0 it has 32 components and 22 patterns in Storybook, which is its source of truth; Figma holds the brand, the Button and the icons. The app is moving onto it one component at a time, in an order already written down. Every small legacy component is done, and so are six of the larger ones: the filter bar, the product card, the results grid, the header, the footer and the product page. Of the legacy components only the page layout is left; after it, the About page still has its own cards, icons and colours to move. The app already uses 18 of the 32 components.',
+    text: 'The search app works end to end, and every screen is now built from the design system. At v0.9.0 it has 33 components and 22 patterns in Storybook, which is its source of truth; Figma holds the brand, the Button and the icons. The app moved onto it one legacy component per pull request, in an order written down before the first one, and no legacy component is left. Then Tailwind went too: the layout of the pages moved into CSS Modules on the tokens, and the design system has its own reset in place of Preflight. The app uses 19 of the 33 components. Next: sorting and favourites.',
   },
   role: 'Design and frontend, end to end',
   builtWith:
-    'Next.js, TypeScript, Tailwind CSS, TanStack Query, Zod, Radix Primitives, Style Dictionary, Storybook, Playwright, Stylelint, GitHub Actions',
-  updated: '2026-12-08',
+    'Next.js, TypeScript, CSS Modules, TanStack Query, Zod, Radix Primitives, Style Dictionary, Storybook, Playwright, Stylelint, GitHub Actions',
+  updated: '2026-12-10',
   githubUrl: 'https://github.com/mariana-martins/FitMySpace',
   storybookUrl:
     'https://mariana-martins.github.io/FitMySpace/?path=/story/design-system-introduction--welcome',
@@ -50,6 +50,16 @@ export const fitMySpace: FitMySpaceCaseStudy = {
         title: 'Check the journeys before migrating',
         text: 'Before the first migration pull request, Playwright tests covered search, filters, pagination and the not-found page, with selectors on roles and names so they survive the swap. Every migration pull request runs them.',
       },
+      {
+        id: 'css-modules',
+        title: 'One way to style',
+        text: 'Tailwind’s utilities sit in a cascade layer, which loses to unlayered CSS Modules, so four times during the migration a class did nothing. Now every style is a CSS Module that reads the tokens, a size no token holds gets a tier-2 role first, and the pages matched pixel for pixel before and after Tailwind left.',
+      },
+      {
+        id: 'agent-docs',
+        title: 'Docs an agent can read',
+        text: 'The Storybook MCP gives an agent each component’s JSDoc, its props and its first stories, but never the docs written into the stories. So each component’s description lives in its JSDoc, with a summary, the import line, and where native props and the ref go.',
+      },
     ],
   },
   tokens: {
@@ -57,7 +67,7 @@ export const fitMySpace: FitMySpaceCaseStudy = {
     title: 'Three tiers of tokens',
     paragraphs: [
       'In the design system every visual decision lives in a token, and references only point one way. Primitives say which values exist, semantic tokens say what a value is for, and component tokens are the component’s own API: what the primary button uses when it is hovered, focused or disabled. I followed Brad Frost’s methodology for the split.',
-      'Style Dictionary turns the three tiers of JSON into 1,460 CSS custom properties. Because it keeps each reference as a `var()`, changing what “brand” means is a one-line change in tier 2, and every component follows.',
+      'Style Dictionary turns the three tiers of JSON into 1,476 CSS custom properties. Because it keeps each reference as a `var()`, changing what “brand” means is a one-line change in tier 2, and every component follows.',
       'It also writes every token, with its resolved value, to a JSON file that the Storybook foundation pages are built from: colour, spacing, size, radii, borders, shadow, layers, motion, focus and typography. The documentation cannot fall behind the tokens, because it is the tokens.',
     ],
     steps: [
@@ -143,13 +153,13 @@ export const fitMySpace: FitMySpaceCaseStudy = {
         id: 'tiers',
         rule: 'No component skips a tier',
         check:
-          'A test reads the token JSON and fails if a tier-3 token points past tier 2, and Stylelint rejects tier-1 tokens in component CSS.',
+          'A test reads the token JSON and fails if a tier-3 token points past tier 2, and Stylelint rejects tier-1 tokens in any CSS, in the app as in the design system.',
       },
       {
         id: 'contrast',
         rule: 'Every state meets WCAG 2.2 AA contrast',
         check:
-          'A test resolves the colour tokens of 25 components to hex and checks each pair in every interactive state: 4.5:1 for text, 3:1 for borders and focus rings. It needs no browser, so it covers the hover and active states axe never sees.',
+          'A test resolves the colour tokens of 26 components to hex and checks each pair in every interactive state: 4.5:1 for text, 3:1 for borders and focus rings. It needs no browser, so it covers the hover and active states axe never sees.',
       },
       {
         id: 'tokens',
@@ -172,10 +182,10 @@ export const fitMySpace: FitMySpaceCaseStudy = {
       'jest-axe checks cover the design system components, the app’s components and its not-found and error pages, alongside unit and integration tests with MSW standing in for the API. In Storybook, every story is checked with axe in a real browser, alongside its interaction tests. Playwright runs the app’s journeys in Chromium, WebKit and on a phone, and compares screenshots of the components with a baseline, so a token change that shifts a colour or a size fails the run. GitHub Actions runs them all on every pull request, with formatting, linting, types, the token checks and a production build.',
     ],
     stats: [
-      { value: '1,215', label: 'unit and integration tests' },
-      { value: '315', label: 'Storybook interaction and axe tests' },
-      { value: '1,460', label: 'generated CSS tokens' },
-      { value: '32', label: 'components, in 22 patterns' },
+      { value: '1,226', label: 'unit and integration tests' },
+      { value: '320', label: 'Storybook interaction and axe tests' },
+      { value: '1,476', label: 'generated CSS tokens' },
+      { value: '33', label: 'components, in 22 patterns' },
     ],
   },
 };

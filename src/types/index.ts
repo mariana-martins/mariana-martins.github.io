@@ -127,7 +127,12 @@ export interface TokenStep {
 }
 
 export type DecisionId =
-  'source-of-truth' | 'combobox' | 'smart-components' | 'journeys';
+  | 'source-of-truth'
+  | 'combobox'
+  | 'smart-components'
+  | 'journeys'
+  | 'css-modules'
+  | 'agent-docs';
 
 export interface CaseStudyNote {
   id: DecisionId;
