@@ -53,18 +53,23 @@ describe('PickCard', () => {
     expect(screen.getByText('Planned')).toBeInTheDocument();
   });
 
-  it('hides the rating and note by default', () => {
+  it('hides the rating, finish date and note by default', () => {
     renderCard(byCategory.book);
     expect(screen.queryByText(/out of 5 Margots/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Finished/)).not.toBeInTheDocument();
     expect(
       screen.queryByText('Still argue with chapter 3.'),
     ).not.toBeInTheDocument();
   });
 
-  it('shows the rating and note when asked', () => {
+  it('shows the rating, finish date and note when asked', () => {
     renderCard(byCategory.book, { showRating: true, showNote: true });
     expect(screen.getByText('Rated 4 out of 5 Margots')).toBeInTheDocument();
-    expect(screen.getByText('Still argue with chapter 3.')).toBeInTheDocument();
+    expect(screen.getByText('Still argue with chapter 3.')).toBeVisible();
+    const finished = screen.getByText('May 2023');
+    expect(finished.tagName).toBe('TIME');
+    expect(finished).toHaveAttribute('datetime', '2023-05');
+    expect(finished.parentElement).toHaveTextContent('Finished May 2023');
   });
 
   it('never shows a rating for unfinished picks', () => {

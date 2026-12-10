@@ -508,42 +508,24 @@
   }
 }
 
-/* Notches where the spine meets the body: top edge when stacked, left when side by side */
+/* Notches where the stub meets the body, on the top and bottom edges */
 @utility ticket-card {
   --ticket-notch: 9px;
   --ticket-edge: calc(var(--ticket-notch) + 1px);
-  /* Matches h-14 on the spine */
+  /* Matches w-14 on the stub */
   --ticket-seam: 3.5rem;
   mask:
     radial-gradient(
-      circle at 0 var(--ticket-seam),
+      circle at var(--ticket-seam) 0,
       transparent var(--ticket-notch),
       black var(--ticket-edge)
     ),
     radial-gradient(
-      circle at 100% var(--ticket-seam),
+      circle at var(--ticket-seam) 100%,
       transparent var(--ticket-notch),
       black var(--ticket-edge)
     );
   mask-composite: intersect;
-
-  @container (min-width: 24rem) {
-    /* Matches @sm:w-18 on the spine */
-    --ticket-seam: 4.5rem;
-    mask:
-      radial-gradient(
-        circle at var(--ticket-seam) 0,
-        transparent var(--ticket-notch),
-        black var(--ticket-edge)
-      ),
-      radial-gradient(
-        circle at var(--ticket-seam) 100%,
-        transparent var(--ticket-notch),
-        black var(--ticket-edge)
-      );
-    /* The mask shorthand resets this */
-    mask-composite: intersect;
-  }
 
   @supports (corner-shape: squircle) {
     corner-shape: squircle;
