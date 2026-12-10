@@ -14,6 +14,7 @@ import { ButtonLink } from '@components/ButtonLink/ButtonLink';
 import { PageShell } from '@components/PageShell/PageShell';
 import {
   ArrowDown,
+  Bot,
   Braces,
   Contrast,
   DoorClosed,
@@ -21,6 +22,7 @@ import {
   FileCode,
   Layers,
   type LucideIcon,
+  Paintbrush,
   Puzzle,
   Route,
   TextCursorInput,
@@ -59,6 +61,8 @@ const decisionIcons: Record<DecisionId, IconTile> = {
   combobox: { icon: TextCursorInput, tile: 'bg-blue-50' },
   'smart-components': { icon: Puzzle, tile: 'bg-purple-50' },
   journeys: { icon: Route, tile: 'bg-warm-400' },
+  'css-modules': { icon: Paintbrush, tile: 'bg-green-50' },
+  'agent-docs': { icon: Bot, tile: 'bg-blue-50' },
 };
 
 interface IconCard extends IconTile {

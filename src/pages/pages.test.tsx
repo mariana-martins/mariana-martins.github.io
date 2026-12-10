@@ -159,7 +159,7 @@ describe('Fit My Space decisions', () => {
     const records = within(section as HTMLElement).getAllByRole('heading', {
       level: 3,
     });
-    expect(records).toHaveLength(4);
+    expect(records).toHaveLength(6);
   });
 });
 

@@ -151,7 +151,7 @@ test.describe('stat cards', () => {
       await expect(number).toHaveText('0');
 
       await number.scrollIntoViewIfNeeded();
-      await expect(number).toHaveText('1,215');
+      await expect(number).toHaveText('1,226');
     });
   });
 });
