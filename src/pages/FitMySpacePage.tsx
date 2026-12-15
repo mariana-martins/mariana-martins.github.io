@@ -177,9 +177,19 @@ export default function FitMySpacePage(): React.JSX.Element {
           </dl>
           <div className="flex flex-wrap gap-3 pt-2">
             <ButtonLink
+              href={fitMySpace.appUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              icon={ExternalLink}
+            >
+              Try the app
+              <span className="sr-only"> (opens in a new tab)</span>
+            </ButtonLink>
+            <ButtonLink
               href={fitMySpace.storybookUrl}
               target="_blank"
               rel="noopener noreferrer"
+              variant="secondary"
               icon={ExternalLink}
             >
               Explore the live Storybook

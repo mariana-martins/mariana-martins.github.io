@@ -163,6 +163,7 @@ export interface FitMySpaceCaseStudy {
   builtWith: string;
   /** ISO date, e.g. 2026-11-11 */
   updated: string;
+  appUrl: string;
   githubUrl: string;
   storybookUrl: string;
   figmaUrl: string;

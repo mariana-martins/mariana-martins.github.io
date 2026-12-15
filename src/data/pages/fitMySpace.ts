@@ -18,6 +18,7 @@ export const fitMySpace: FitMySpaceCaseStudy = {
   builtWith:
     'Next.js, TypeScript, CSS Modules, TanStack Query, Zod, Radix Primitives, Style Dictionary, Storybook, Playwright, Stylelint, GitHub Actions',
   updated: '2026-12-15',
+  appUrl: 'https://fitmyspace.vercel.app/',
   githubUrl: 'https://github.com/mariana-martins/FitMySpace',
   storybookUrl:
     'https://mariana-martins.github.io/FitMySpace/?path=/story/design-system-introduction--welcome',
