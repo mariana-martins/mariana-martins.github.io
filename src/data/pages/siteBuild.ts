@@ -111,7 +111,6 @@ export const siteBuild: SiteHistory = {
       'Hover over my name and it scrambles into “I LOVE TIRAMISU”. Each frame is a new text node, which never counts as a layout shift, and screen readers only ever hear my name.',
       'At the end of the page, the email button copies my address and confirms in its own label, with a tick. Both labels share one grid cell, so the button never changes width.',
       'Click the photo to say hello to Margot, and reveal every fun fact for a burst of confetti.',
-      'On wide screens a rail of dots follows the page, and lights two at once where sections sit side by side.',
       'Every animation respects reduced motion, from the scroll reveals to the fun fact cards.',
     ],
   },

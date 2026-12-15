@@ -431,7 +431,7 @@
   @apply underline underline-offset-4 decoration-1 hover:decoration-2;
 }
 
-/* Small floating label: the section rail and the copy email fallback */
+/* Small floating label: the copy email fallback */
 @utility tooltip-surface {
   @apply rounded-md px-2 py-1 text-sm text-body bg-warm-50 shadow-sm dark:bg-indigo-100;
 }
