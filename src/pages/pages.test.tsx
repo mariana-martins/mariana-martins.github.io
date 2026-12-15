@@ -163,6 +163,25 @@ describe('Fit My Space decisions', () => {
   });
 });
 
+describe('Fit My Space catalogue', () => {
+  it('says nothing is for sale and shows the home page', () => {
+    render(
+      <ThemeProvider>
+        <FitMySpacePage />
+      </ThemeProvider>,
+    );
+
+    expect(
+      screen.getByRole('heading', {
+        name: 'A catalogue with nothing for sale',
+      }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('img', { name: /^The Fit My Space home page/ }),
+    ).toBeInTheDocument();
+  });
+});
+
 describe('Fit My Space last updated', () => {
   it('prints the date as day, month and year, with a machine-readable copy', () => {
     render(

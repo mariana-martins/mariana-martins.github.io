@@ -34,7 +34,8 @@ import { buttonTypes, tokenOutputs } from '@/data/pages/snippets.generated';
 import { cn } from '@/lib/cn';
 import type { DecisionId, GuardrailId, Paragraph } from '@/types';
 
-const { decisions, tokens, types, guardrails, quality } = fitMySpace;
+const { product, decisions, tokens, types, guardrails, agents, quality } =
+  fitMySpace;
 
 // UTC, so the server and the browser print the same day
 const UPDATED_FORMAT = new Intl.DateTimeFormat('en-AU', {
@@ -207,6 +208,14 @@ export default function FitMySpacePage(): React.JSX.Element {
           </div>
         </ArticleHeader>
 
+        <ArticleSection id={product.id} title={product.title}>
+          <Paragraphs paragraphs={product.paragraphs} />
+          <ImageFigure
+            caption={product.figure.caption}
+            images={[product.figure.image]}
+          />
+        </ArticleSection>
+
         <ArticleSection id={decisions.id} title={decisions.title}>
           <Paragraphs paragraphs={decisions.paragraphs} />
           <IconCards
@@ -250,6 +259,10 @@ export default function FitMySpacePage(): React.JSX.Element {
               ...guardrailIcons[id],
             }))}
           />
+        </ArticleSection>
+
+        <ArticleSection id={agents.id} title={agents.title}>
+          <Paragraphs paragraphs={agents.paragraphs} />
         </ArticleSection>
 
         <ArticleSection id={quality.id} title={quality.title}>

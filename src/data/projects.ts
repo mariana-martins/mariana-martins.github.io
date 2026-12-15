@@ -6,7 +6,7 @@ export const projects: Project[] = [
     id: 'fit-my-space',
     title: 'Fit My Space',
     description:
-      'A search engine for home organisation products: find organisers across stores like IKEA and Target, filtered by room and store. Designed in Figma and built on the Next.js App Router. Every screen is built from its own design system: three tiers of tokens generated with Style Dictionary, and 33 components on Radix Primitives, documented in Storybook with 22 patterns from the app, with accessibility enforced by the types and by contrast and axe checks in CI. The app moved onto it one component at a time, then off Tailwind: every style is now a CSS Module that reads the tokens.',
+      'A search engine for home organisation products: find organisers by room and store, in a sample catalogue with AI-generated product images. Designed in Figma and built on the Next.js App Router. Every screen is built from its own design system: three tiers of tokens generated with Style Dictionary, and 33 components on Radix Primitives, documented in Storybook with 22 patterns from the app, with accessibility enforced by the types and by contrast and axe checks in CI. The app moved onto it one component at a time, then off Tailwind: every style is now a CSS Module that reads the tokens. Its docs are indexed for AI agents too.',
     technologies: [
       'React',
       'TypeScript',
