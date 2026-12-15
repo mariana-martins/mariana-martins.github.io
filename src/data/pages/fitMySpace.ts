@@ -1,4 +1,5 @@
 import fillVariants from '@/assets/fitmyspace/fill-variants.webp';
+import homePage from '@/assets/fitmyspace/home.webp';
 import outlineVariants from '@/assets/fitmyspace/outline-variants.webp';
 import pseudoStates from '@/assets/fitmyspace/pseudo-states.webp';
 import sagePalette from '@/assets/fitmyspace/sage.webp';
@@ -11,17 +12,35 @@ export const fitMySpace: FitMySpaceCaseStudy = {
   lead: 'A search engine for home organisation products across stores, filtered by room and by store, and the design system every screen is built from.',
   status: {
     label: 'Work in progress',
-    text: 'The search app works end to end, and every screen is now built from the design system. At v0.9.0 it has 33 components and 22 patterns in Storybook, which is its source of truth; Figma holds the brand, the Button and the icons. The app moved onto it one legacy component per pull request, in an order written down before the first one, and no legacy component is left. Then Tailwind went too: the layout of the pages moved into CSS Modules on the tokens, and the design system has its own reset in place of Preflight. The app uses 19 of the 33 components. Next: sorting and favourites.',
+    text: 'The search app works end to end, and every screen is built from the design system. At v0.10.0 it has 33 components and 22 patterns in Storybook, which is its source of truth, and all 33 components are in Figma too. The app moved onto it one legacy component per pull request, then off Tailwind, and uses 19 of the 33. The newest work is documentation an AI agent can build from, and product images for the sample catalogue. Next: a screen reader test plan, screenshots for more components, sorting and favourites.',
   },
   role: 'Design and frontend, end to end',
   builtWith:
     'Next.js, TypeScript, CSS Modules, TanStack Query, Zod, Radix Primitives, Style Dictionary, Storybook, Playwright, Stylelint, GitHub Actions',
-  updated: '2026-12-10',
+  updated: '2026-12-15',
   githubUrl: 'https://github.com/mariana-martins/FitMySpace',
   storybookUrl:
     'https://mariana-martins.github.io/FitMySpace/?path=/story/design-system-introduction--welcome',
   figmaUrl:
     'https://www.figma.com/design/2vgKu1CEc6b79vwFHLYcFM/FitMySpace-Design-System?node-id=0-1',
+  product: {
+    id: 'product',
+    title: 'A catalogue with nothing for sale',
+    paragraphs: [
+      'Fit My Space is a portfolio project, not a store. The 20 products are sample data, the store names only label the listings, and the footer of every page says so.',
+      'The product images are AI-generated. I ran the image model, FLUX.2 [klein], on my own machine, with one prompt per product. The prompts share a style, with soft daylight, a square crop and a calm mood, so 20 separate images read as one catalogue, and the prompts are in the repository with the code.',
+    ],
+    figure: {
+      caption:
+        'The home page. Everything on it is built from the design system, and the product images are AI-generated.',
+      image: {
+        src: homePage,
+        alt: 'The Fit My Space home page: the heading “Everything in its place.”, a search field, room filters from Kitchen to Laundry, a store filter, and the first four of 20 products, each with an image, room, store, size and price.',
+        width: 1280,
+        height: 1060,
+      },
+    },
+  },
   decisions: {
     id: 'decisions',
     title: 'Decisions written down',
@@ -33,7 +52,7 @@ export const fitMySpace: FitMySpaceCaseStudy = {
       {
         id: 'source-of-truth',
         title: 'Code is the source of truth',
-        text: 'Storybook is where design review happens. Figma holds the brand and exploration and is not expected to mirror every component, so a gap there is a choice, not drift.',
+        text: 'Storybook is where design review happens. Figma follows the code: each component’s stories link to its node in the file, and a script lists the tokens that changed since the last sync. A gap there is a choice, not drift.',
       },
       {
         id: 'combobox',
@@ -58,7 +77,7 @@ export const fitMySpace: FitMySpaceCaseStudy = {
       {
         id: 'agent-docs',
         title: 'Docs an agent can read',
-        text: 'The Storybook MCP gives an agent each component’s JSDoc, its props and its first stories, but never the docs written into the stories. So each component’s description lives in its JSDoc, with a summary, the import line, and where native props and the ref go.',
+        text: 'The Storybook MCP gives an agent each component’s JSDoc, its props and its first stories, but never the docs set in a story’s parameters. So each component’s description lives in its JSDoc, with a summary, the import line, and where native props and the ref go.',
       },
     ],
   },
@@ -67,7 +86,7 @@ export const fitMySpace: FitMySpaceCaseStudy = {
     title: 'Three tiers of tokens',
     paragraphs: [
       'In the design system every visual decision lives in a token, and references only point one way. Primitives say which values exist, semantic tokens say what a value is for, and component tokens are the component’s own API: what the primary button uses when it is hovered, focused or disabled. I followed Brad Frost’s methodology for the split.',
-      'Style Dictionary turns the three tiers of JSON into 1,476 CSS custom properties. Because it keeps each reference as a `var()`, changing what “brand” means is a one-line change in tier 2, and every component follows.',
+      'Style Dictionary turns the three tiers of JSON into 1,478 CSS custom properties. Because it keeps each reference as a `var()`, changing what “brand” means is a one-line change in tier 2, and every component follows.',
       'It also writes every token, with its resolved value, to a JSON file that the Storybook foundation pages are built from: colour, spacing, size, radii, borders, shadow, layers, motion, focus and typography. The documentation cannot fall behind the tokens, because it is the tokens.',
     ],
     steps: [
@@ -146,7 +165,7 @@ export const fitMySpace: FitMySpaceCaseStudy = {
     id: 'guardrails',
     title: 'Rules the pipeline enforces',
     paragraphs: [
-      'A rule in a README holds until someone is in a hurry. So each rule of the design system has a check that fails the commit or the CI run, and the Storybook on GitHub Pages only publishes once every CI job has passed.',
+      'A rule in a README holds until someone is in a hurry. So each rule of the design system has a check that fails the commit or the CI run, and the Storybook on GitHub Pages only publishes once every CI job has passed. The main branch is protected: a change goes through a pull request, and five CI jobs must pass before it can merge.',
     ],
     checks: [
       {
@@ -175,16 +194,24 @@ export const fitMySpace: FitMySpaceCaseStudy = {
       },
     ],
   },
+  agents: {
+    id: 'agents',
+    title: 'Documentation an agent can build from',
+    paragraphs: [
+      'AI agents write interface code now, and one that cannot find the right component invents it. So the design system has an index made for them: `llms.txt` lists every component, pattern and foundation page with a link, and `manifest.json` holds each component’s props and accessibility notes. Both are generated from the stories, the types and the pattern pages, and CI fails when they fall behind.',
+      'I test the documentation by giving it to an agent with no access to the component source. In the latest run, on 14 December, it built a preferences form with the right components and real props, and the types and linting passed. It also showed where the docs fell short: examples with import paths the app does not allow, parts missing from the index, and a few layout choices it had to guess. Those are fixed, and the next run will show whether the fixes work.',
+    ],
+  },
   quality: {
     id: 'quality',
     title: 'Tested like a product',
     paragraphs: [
-      'jest-axe checks cover the design system components, the app’s components and its not-found and error pages, alongside unit and integration tests with MSW standing in for the API. In Storybook, every story is checked with axe in a real browser, alongside its interaction tests. Playwright runs the app’s journeys in Chromium, WebKit and on a phone, and compares screenshots of the components with a baseline, so a token change that shifts a colour or a size fails the run. GitHub Actions runs them all on every pull request, with formatting, linting, types, the token checks and a production build.',
+      'jest-axe checks cover the design system components, the app’s components and its not-found and error pages, alongside unit and integration tests with MSW standing in for the API. In Storybook, every story is checked with axe in a real browser, alongside its interaction tests. Playwright runs the app’s journeys in Chromium, with the keyboard path in WebKit too and the layout checked at phone size. They include a search the server never answers, and its “Try again”. Playwright also compares screenshots of 11 of the components with a baseline, so a token change that shifts a colour or a size fails the run. GitHub Actions runs them all on every pull request, with formatting, linting, types, the token and manifest checks and a production build.',
     ],
     stats: [
-      { value: '1,226', label: 'unit and integration tests' },
+      { value: '1,241', label: 'unit and integration tests' },
       { value: '320', label: 'Storybook interaction and axe tests' },
-      { value: '1,476', label: 'generated CSS tokens' },
+      { value: '1,478', label: 'generated CSS tokens' },
       { value: '33', label: 'components, in 22 patterns' },
     ],
   },

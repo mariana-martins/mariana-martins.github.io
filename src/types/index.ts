@@ -166,6 +166,9 @@ export interface FitMySpaceCaseStudy {
   githubUrl: string;
   storybookUrl: string;
   figmaUrl: string;
+  product: CaseStudySection & {
+    figure: { caption: string; image: FigureImage };
+  };
   decisions: CaseStudySection & { records: CaseStudyNote[] };
   tokens: CaseStudySection & {
     steps: TokenStep[];
@@ -178,6 +181,7 @@ export interface FitMySpaceCaseStudy {
     field: { paragraphs: Paragraph[]; caption: string; image: FigureImage };
   };
   guardrails: CaseStudySection & { checks: Guardrail[] };
+  agents: CaseStudySection;
   quality: CaseStudySection & { stats: Stat[] };
 }
 
