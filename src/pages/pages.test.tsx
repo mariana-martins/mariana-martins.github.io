@@ -107,6 +107,20 @@ describe('Fit My Space case study', () => {
 });
 
 describe('Fit My Space links', () => {
+  it('opens the live app in a new tab', () => {
+    render(
+      <ThemeProvider>
+        <FitMySpacePage />
+      </ThemeProvider>,
+    );
+
+    const link = screen.getByRole('link', {
+      name: 'Try the app (opens in a new tab)',
+    });
+    expect(link).toHaveAttribute('href', 'https://fitmyspace.vercel.app/');
+    expect(link).toHaveAttribute('target', '_blank');
+  });
+
   it('opens the live Storybook in a new tab', () => {
     render(
       <ThemeProvider>
