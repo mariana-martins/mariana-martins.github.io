@@ -6,6 +6,7 @@ export interface Project {
   technologies: string[];
   githubUrl?: string;
   storybookUrl?: string;
+  appUrl?: string;
   caseStudyPath?: string;
 }
 
@@ -126,16 +127,15 @@ export interface TokenStep {
   token: string;
 }
 
-export type DecisionId =
-  | 'source-of-truth'
-  | 'combobox'
-  | 'smart-components'
-  | 'journeys'
-  | 'css-modules'
-  | 'agent-docs';
+export type DesignDecisionId =
+  'source-of-truth' | 'combobox' | 'css-modules' | 'agent-docs';
 
-export interface CaseStudyNote {
-  id: DecisionId;
+export type AgentRuleId = 'review' | 'scope' | 'consistency' | 'sources';
+
+export type MigrationDecisionId = 'smart-components' | 'journeys';
+
+export interface CaseStudyNote<Id extends string> {
+  id: Id;
   title: string;
   text: Paragraph;
 }
@@ -154,7 +154,95 @@ export interface CaseStudySection {
   paragraphs: Paragraph[];
 }
 
-export interface FitMySpaceCaseStudy {
+export type FlowIcon =
+  | 'design'
+  | 'agent'
+  | 'model'
+  | 'tokens'
+  | 'component'
+  | 'docs'
+  | 'index'
+  | 'rules';
+
+export interface FlowNode {
+  id: string;
+  icon: FlowIcon;
+  title: string;
+  detail: Paragraph;
+  /** Ids of the nodes in the stage before that lead here */
+  from?: string[];
+}
+
+export interface FlowStage {
+  id: string;
+  label: string;
+  /** The line shown while this stage is lit */
+  step: Paragraph;
+  nodes: FlowNode[];
+}
+
+export interface DecisionRule {
+  id: string;
+  job: string;
+  use: string;
+  not: string;
+}
+
+export type DecisionStepId =
+  'brief' | 'text' | 'choice' | 'setting' | 'save' | 'checks';
+
+export interface DecisionMapScene {
+  caption: Paragraph;
+  title: string;
+  columns: [job: string, use: string, not: string];
+  rules: DecisionRule[];
+  /** `rule` is the id of the row that answers this step */
+  steps: Array<{ id: DecisionStepId; text: Paragraph; rule?: string }>;
+}
+
+export type MigrationStepId =
+  | 'before'
+  | 'drop-ins'
+  | 'forms'
+  | 'page-parts'
+  | 'layout'
+  | 'styles'
+  | 'images'
+  | 'live';
+
+export interface MigrationScene {
+  caption: Paragraph;
+  planTitle: string;
+  modelsTitle: string;
+  models: Array<{ id: string; name: string; role: string }>;
+  products: Array<{ id: string; src: string }>;
+  /** `task` is its line in the plan; `models` names who works on it */
+  steps: Array<{
+    id: MigrationStepId;
+    text: Paragraph;
+    task?: string;
+    models?: string[];
+  }>;
+}
+
+export interface Flow {
+  caption: string;
+  stages: FlowStage[];
+}
+
+/** The first cell of each row is its header */
+export interface Comparison {
+  caption: string;
+  columns: string[];
+  rows: Paragraph[][];
+}
+
+export interface CaseStudyLink {
+  label: string;
+  href: string;
+}
+
+export interface CaseStudyIntro {
   eyebrow: string;
   title: string;
   lead: string;
@@ -163,14 +251,26 @@ export interface FitMySpaceCaseStudy {
   builtWith: string;
   /** ISO date, e.g. 2026-11-11 */
   updated: string;
-  appUrl: string;
-  githubUrl: string;
-  storybookUrl: string;
-  figmaUrl: string;
-  product: CaseStudySection & {
-    figure: { caption: string; image: FigureImage };
+  /** The first one is the primary action */
+  links: CaseStudyLink[];
+}
+
+export interface GuideStep {
+  id: string;
+  title: string;
+  text: Paragraph;
+  /** Marks the step that stands out */
+  badge?: string;
+  checklist?: Array<{ term: string; text: Paragraph }>;
+}
+
+export interface DesignSystemCaseStudy extends CaseStudyIntro {
+  workflow: CaseStudySection & { flow: Flow };
+  ai: CaseStudySection & { stats: Stat[]; roles: Comparison };
+  building: CaseStudySection & {
+    tools: Comparison;
+    rules: Array<CaseStudyNote<AgentRuleId>>;
   };
-  decisions: CaseStudySection & { records: CaseStudyNote[] };
   tokens: CaseStudySection & {
     steps: TokenStep[];
     flowCaption: Paragraph;
@@ -182,7 +282,32 @@ export interface FitMySpaceCaseStudy {
     field: { paragraphs: Paragraph[]; caption: string; image: FigureImage };
   };
   guardrails: CaseStudySection & { checks: Guardrail[] };
-  agents: CaseStudySection;
+  decisions: CaseStudySection & {
+    records: Array<CaseStudyNote<DesignDecisionId>>;
+  };
+  agents: CaseStudySection & {
+    sources: Comparison;
+    choosing: Paragraph[];
+    map: DecisionMapScene;
+  };
+  lessons: CaseStudySection & { fixes: Comparison; closing: Paragraph[] };
+  inspection: CaseStudySection & { scores: Comparison; closing: Paragraph[] };
+  quality: CaseStudySection & { stats: Stat[] };
+  steps: CaseStudySection & { items: GuideStep[] };
+}
+
+export interface FitMySpaceCaseStudy extends CaseStudyIntro {
+  product: CaseStudySection & {
+    figure: { caption: string; image: FigureImage };
+  };
+  workflow: CaseStudySection & { scene: MigrationScene };
+  migration: CaseStudySection & {
+    plan: Comparison;
+    records: Array<CaseStudyNote<MigrationDecisionId>>;
+    outcome: Comparison;
+    closing: Paragraph[];
+  };
+  localModels: CaseStudySection & { tradeoffs: Comparison; models: Comparison };
   quality: CaseStudySection & { stats: Stat[] };
 }
 

@@ -24,9 +24,9 @@ const projectDecorations: Record<
     color: 'violet' | 'blue' | 'green';
   }
 > = {
-  'fit-my-space': { shape: 'blob', color: 'violet' },
+  'design-system': { shape: 'blob', color: 'violet' },
+  'fit-my-space': { shape: 'diagonal', color: 'green' },
   'accessibility-code-reviewer': { shape: 'wave', color: 'blue' },
-  'contact-app': { shape: 'diagonal', color: 'green' },
 };
 
 interface ExternalCardLinkProps {
@@ -152,6 +152,13 @@ export function ProjectCard({
           </ButtonLink>
         )}
         <div className="flex flex-wrap gap-x-4">
+          {project.appUrl && (
+            <ExternalCardLink
+              href={project.appUrl}
+              label="Live app"
+              projectTitle={project.title}
+            />
+          )}
           {project.storybookUrl && (
             <ExternalCardLink
               href={project.storybookUrl}

@@ -56,7 +56,7 @@ test.describe("Margot's Picks code", () => {
 test.describe('featured project card', () => {
   test('only navigates from its links, not the card', async ({ page }) => {
     await page.goto('/');
-    const title = page.locator('#project-fit-my-space-title');
+    const title = page.locator('#project-design-system-title');
     const card = title.locator(
       'xpath=ancestor::div[contains(@class,"rounded-xl")][1]',
     );
@@ -77,16 +77,18 @@ test.describe('featured project card', () => {
   test('opens the case study from its button', async ({ page }) => {
     await page.goto('/');
     await page
-      .getByRole('link', { name: 'Read the case study of Fit My Space' })
+      .getByRole('link', {
+        name: 'Read the case study of Nook UI Design System',
+      })
       .click();
-    await expect(page).toHaveURL(/\/projects\/fit-my-space\/$/);
+    await expect(page).toHaveURL(/\/projects\/design-system\/$/);
   });
 
   test('opens the live Storybook from its own link', async ({ page }) => {
     await page.goto('/');
     const popup = page.waitForEvent('popup');
     await page
-      .getByRole('link', { name: /Live Storybook for Fit My Space/ })
+      .getByRole('link', { name: /Live Storybook for Nook UI Design System/ })
       .click();
     expect((await popup).url()).toContain(
       'mariana-martins.github.io/FitMySpace/',
@@ -97,7 +99,7 @@ test.describe('featured project card', () => {
     await page.goto('/');
     const popup = page.waitForEvent('popup');
     await page
-      .getByRole('link', { name: /Code on GitHub for Fit My Space/ })
+      .getByRole('link', { name: /Code on GitHub for Nook UI Design System/ })
       .click();
     expect((await popup).url()).toContain(
       'github.com/mariana-martins/FitMySpace',
@@ -151,9 +153,71 @@ test.describe('stat cards', () => {
       await expect(number).toHaveText('0');
 
       await number.scrollIntoViewIfNeeded();
-      await expect(number).toHaveText('1,241');
+      await expect(number).toHaveText('1,245');
     });
   });
+});
+
+test.describe('case study scenes', () => {
+  const PAGES = ['/projects/design-system/', '/projects/fit-my-space/'];
+
+  for (const path of PAGES) {
+    test.describe(`${path} with motion on`, () => {
+      test.use({ reducedMotion: 'no-preference' });
+
+      test('plays while on screen, and stops when paused', async ({ page }) => {
+        await page.goto(path);
+        const scene = page.locator('figure[data-step]').first();
+        await expect(scene).toHaveAttribute('data-step', '0');
+
+        await scene.scrollIntoViewIfNeeded();
+        await expect(scene).toHaveAttribute('data-step', '1');
+
+        await scene.getByRole('button', { name: 'Pause' }).click();
+        const paused = await scene.getAttribute('data-step');
+        // Longer than one step
+        await page.waitForTimeout(3600);
+        await expect(scene).toHaveAttribute('data-step', paused ?? '');
+      });
+
+      // Endless animations each hold a compositor layer, and scrolling flickers
+      test('leaves no animation running in the background', async ({
+        page,
+      }) => {
+        await page.goto(path);
+        await page
+          .locator('figure[data-step]')
+          .first()
+          .scrollIntoViewIfNeeded();
+        expect(
+          await page.evaluate(
+            () =>
+              document
+                .getAnimations()
+                .filter(
+                  (animation) =>
+                    animation.effect?.getComputedTiming().iterations ===
+                    Infinity,
+                ).length,
+          ),
+        ).toBe(0);
+      });
+    });
+
+    test(`${path} with reduced motion shows each scene finished, moved by hand`, async ({
+      page,
+    }) => {
+      await page.goto(path);
+      const scene = page.locator('figure[data-step]').first();
+      await scene.scrollIntoViewIfNeeded();
+      const last = Number(await scene.getAttribute('data-step'));
+      expect(last).toBeGreaterThan(0);
+
+      await expect(scene.getByRole('button', { name: 'Play' })).toBeHidden();
+      await scene.getByRole('button', { name: 'Previous step' }).click();
+      await expect(scene).toHaveAttribute('data-step', String(last - 1));
+    });
+  }
 });
 
 test('the email button in "Let’s talk" copies the address and says so', async ({

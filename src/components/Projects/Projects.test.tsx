@@ -138,6 +138,27 @@ describe('Projects', () => {
     ).toHaveAttribute('href', 'https://github.com/example/case');
   });
 
+  it('links to the live app when a project has one', () => {
+    render(
+      <ProjectCard
+        project={{
+          id: 'app',
+          title: 'App Project',
+          description: 'A project you can open.',
+          technologies: ['React'],
+          appUrl: 'https://example.vercel.app/',
+        }}
+        isFeatured={false}
+      />,
+    );
+
+    expect(
+      screen.getByRole('link', {
+        name: 'Live app for App Project (opens in a new tab)',
+      }),
+    ).toHaveAttribute('href', 'https://example.vercel.app/');
+  });
+
   it('leaves out the Storybook link when a project has none', () => {
     render(
       <ProjectCard

@@ -29,6 +29,7 @@ export const CV = {
 
 export const PATHS = {
   home: '/',
+  designSystem: '/projects/design-system/',
   fitMySpace: '/projects/fit-my-space/',
   siteBuild: '/how-this-site-was-built/',
   notFound: '/404.html',

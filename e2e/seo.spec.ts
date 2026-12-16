@@ -34,7 +34,9 @@ test.describe('before JavaScript runs', () => {
       page.getByText('Frontend & Design Engineer').first(),
     ).toBeVisible();
     await expect(
-      page.getByRole('link', { name: 'Read the case study of Fit My Space' }),
+      page.getByRole('link', {
+        name: 'Read the case study of Nook UI Design System',
+      }),
     ).toBeVisible();
   });
 
@@ -154,6 +156,10 @@ test.describe('each page', () => {
       title: 'Mariana Martins Menezes | Frontend & Design Engineer',
     },
     {
+      path: '/projects/design-system/',
+      title: 'Nook UI Design System case study | Mariana Martins Menezes',
+    },
+    {
       path: '/projects/fit-my-space/',
       title: 'Fit My Space case study | Mariana Martins Menezes',
     },
@@ -222,7 +228,12 @@ test.describe('an unknown address', () => {
 test('every page loads the analytics script, pinned by its hash', async ({
   page,
 }) => {
-  for (const path of ['/', '/projects/fit-my-space/', '/404.html']) {
+  for (const path of [
+    '/',
+    '/projects/design-system/',
+    '/projects/fit-my-space/',
+    '/404.html',
+  ]) {
     await page.goto(path);
     const script = page.locator('script[data-goatcounter]');
     await expect(script, path).toHaveAttribute(

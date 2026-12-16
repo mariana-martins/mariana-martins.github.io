@@ -3,30 +3,49 @@ import type { Project } from '@/types';
 
 export const projects: Project[] = [
   {
-    id: 'fit-my-space',
-    title: 'Fit My Space',
+    id: 'design-system',
+    title: 'Nook UI Design System',
     description:
-      'A search engine for home organisation products: find organisers by room and store, in a sample catalogue with AI-generated product images. Designed in Figma and built on the Next.js App Router. Every screen is built from its own design system: three tiers of tokens generated with Style Dictionary, and 33 components on Radix Primitives, documented in Storybook with 22 patterns from the app, with accessibility enforced by the types and by contrast and axe checks in CI. The app moved onto it one component at a time, then off Tailwind: every style is now a CSS Module that reads the tokens. Its docs are indexed for AI agents too.',
+      'The design system behind Fit My Space. AI agents do much of the build, inside rules I wrote, and each change is reviewed before it is committed. Three tiers of tokens are generated with Style Dictionary, and 33 components on Radix Primitives are documented in Storybook with 22 patterns from the app. Accessibility is enforced by the types, and by contrast and axe checks in CI. Agents use it too: a generated manifest and an llms.txt index tell them what exists, and I test the docs by asking a fresh agent to build from them.',
     technologies: [
       'React',
       'TypeScript',
-      'Next.js',
       'CSS Modules',
-      'TanStack Query',
-      'Zod',
       'Radix Primitives',
       'Style Dictionary',
       'Storybook',
-      'Jest',
+      'Figma MCP',
+      'Claude Code',
       'Vitest',
-      'React Testing Library',
-      'MSW',
       'Playwright',
       'Axe',
     ],
     githubUrl: 'https://github.com/mariana-martins/FitMySpace',
     storybookUrl:
       'https://mariana-martins.github.io/FitMySpace/?path=/story/design-system-introduction--welcome',
+    caseStudyPath: PATHS.designSystem,
+  },
+  {
+    id: 'fit-my-space',
+    title: 'Fit My Space',
+    description:
+      'A search engine for home organisation products: find organisers by room and store, in a sample catalogue with product images generated on my own machine. Built on the Next.js App Router, it moved onto its design system one component at a time, following a Markdown plan with Claude Code and local models.',
+    summary:
+      'A search engine for home organisation products, moved onto its design system from a written plan, with Claude Code and local AI models.',
+    technologies: [
+      'Next.js',
+      'TypeScript',
+      'Claude Code',
+      'React',
+      'CSS Modules',
+      'TanStack Query',
+      'Zod',
+      'MSW',
+      'Playwright',
+      'MLX-Serve',
+    ],
+    githubUrl: 'https://github.com/mariana-martins/FitMySpace',
+    appUrl: 'https://fitmyspace.vercel.app/',
     caseStudyPath: PATHS.fitMySpace,
   },
   {
@@ -47,24 +66,5 @@ export const projects: Project[] = [
       'axe-core',
     ],
     githubUrl: 'https://github.com/mariana-martins/a11y-review-agent',
-  },
-  {
-    id: 'contact-app',
-    title: 'Contact App',
-    description:
-      'An accessible address book: add and edit contacts with real-time validation, mark favourites and filter by them, and keep everything in local storage. The layout switches from a data table on larger screens to a card list on mobile, and destructive actions confirm through a Radix AlertDialog that restores focus afterwards.',
-    summary:
-      'An accessible address book with favourites, live validation, and a table that turns into cards on mobile.',
-    technologies: [
-      'React',
-      'JavaScript',
-      'Vite',
-      'Tailwind CSS',
-      'React Router',
-      'Radix Primitives',
-      'Vitest',
-      'React Testing Library',
-    ],
-    githubUrl: 'https://github.com/mariana-martins/contact-app',
   },
 ];
