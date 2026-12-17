@@ -161,7 +161,7 @@ test.describe('each page', () => {
     },
     {
       path: '/projects/working-with-ai-agents/',
-      title: 'Working with AI agents case study | Mariana Martins Menezes',
+      title: 'Working with AI agents | Mariana Martins Menezes',
     },
     {
       path: '/projects/fit-my-space/',

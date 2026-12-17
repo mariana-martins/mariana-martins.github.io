@@ -319,6 +319,7 @@ export interface AgentsCaseStudy extends CaseStudyIntro {
     briefCaption: Paragraph;
     closing: Paragraph[];
   };
+  wrapUp: CaseStudySection;
 }
 
 /** A search address, explained part by part */
@@ -347,7 +348,8 @@ export interface FitMySpaceCaseStudy extends CaseStudyIntro {
     outcome: BeforeAfter;
     closing: Paragraph[];
   };
-  quality: CaseStudySection & { stats: Stat[]; closing: Paragraph[] };
+  quality: CaseStudySection & { stats: Stat[] };
+  wrapUp: CaseStudySection;
 }
 
 export interface NotFoundContent {

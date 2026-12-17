@@ -191,4 +191,13 @@ export const workingWithAgents: AgentsCaseStudy = {
       'It’s tempting to blame the robot. But a new teammate would have got stuck on the very same things, and been too polite to tell me. So I fixed the docs, not the agent. Those fixes are in v0.11.0, and the next run will show whether they work.',
     ],
   },
+  wrapUp: {
+    id: 'wrap-up',
+    title: 'Still a one-person project, on paper',
+    paragraphs: [
+      'So that’s the team. Antigravity and Claude help with the plan, a local model writes the first draft, Claude reviews it, and an agent that has never seen the project tells me whether the docs make sense.',
+      'The models will keep changing, and some already have. What stays is everything around them: a clear brief, the rules in `AGENTS.md`, docs that people and agents can both read, and checks that never get tired. All of it lives in the repository, so the next model can pick up where the last one stopped.',
+      'My part has changed as well. I write less of the code myself and spend more time deciding what to build, explaining it clearly and checking what comes back.',
+    ],
+  },
 };

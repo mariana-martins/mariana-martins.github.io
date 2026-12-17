@@ -20,12 +20,12 @@ const MAX_VISIBLE_TECHNOLOGIES = 3;
 const projectDecorations: Record<
   string,
   {
-    shape: 'blob' | 'wave' | 'diagonal';
+    shape: 'blob' | 'wave' | 'diagonal' | 'team';
     color: 'violet' | 'blue' | 'green' | 'yellow';
   }
 > = {
   'design-system': { shape: 'blob', color: 'violet' },
-  'working-with-ai-agents': { shape: 'blob', color: 'yellow' },
+  'working-with-ai-agents': { shape: 'team', color: 'yellow' },
   'fit-my-space': { shape: 'diagonal', color: 'green' },
   'accessibility-code-reviewer': { shape: 'wave', color: 'blue' },
 };

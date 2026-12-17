@@ -16,7 +16,7 @@ import { PROJECTS_CRUMB } from '@/constants';
 import { agentRules, testBrief } from '@/data/pages/snippets.generated';
 import { workingWithAgents } from '@/data/pages/workingWithAgents';
 
-const { intro, models, jobs, prompts, rules, docs, docsTest } =
+const { intro, models, jobs, prompts, rules, docs, docsTest, wrapUp } =
   workingWithAgents;
 
 export default function WorkingWithAgentsPage(): React.JSX.Element {
@@ -62,6 +62,10 @@ export default function WorkingWithAgentsPage(): React.JSX.Element {
           <Paragraphs paragraphs={docsTest.paragraphs} />
           <CodeBlock caption={docsTest.briefCaption} lines={testBrief} />
           <Paragraphs paragraphs={docsTest.closing} />
+        </ArticleSection>
+
+        <ArticleSection id={wrapUp.id} title={wrapUp.title}>
+          <Paragraphs paragraphs={wrapUp.paragraphs} />
         </ArticleSection>
       </article>
     </PageShell>

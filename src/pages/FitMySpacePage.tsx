@@ -18,7 +18,8 @@ import { PROJECTS_CRUMB } from '@/constants';
 import { fitMySpace } from '@/data/pages/fitMySpace';
 import { searchSchema } from '@/data/pages/snippets.generated';
 
-const { product, search, pictures, workflow, migration, quality } = fitMySpace;
+const { product, search, pictures, workflow, migration, quality, wrapUp } =
+  fitMySpace;
 
 export default function FitMySpacePage(): React.JSX.Element {
   return (
@@ -61,7 +62,10 @@ export default function FitMySpacePage(): React.JSX.Element {
         <ArticleSection id={quality.id} title={quality.title}>
           <StatList stats={quality.stats} />
           <Paragraphs paragraphs={quality.paragraphs} />
-          <Paragraphs paragraphs={quality.closing} />
+        </ArticleSection>
+
+        <ArticleSection id={wrapUp.id} title={wrapUp.title}>
+          <Paragraphs paragraphs={wrapUp.paragraphs} />
         </ArticleSection>
       </article>
     </PageShell>

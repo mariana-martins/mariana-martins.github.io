@@ -645,6 +645,15 @@
     clip-path: polygon(60% 0, 100% 0, 100% 100%, 0 100%);
   }
 
+  /* One big circle and the small ones around it: me and the agents */
+  .mask-team {
+    mask:
+      radial-gradient(circle at 78% 20%, #000 39%, #0000 40%),
+      radial-gradient(circle at 18% 22%, #000 11%, #0000 12%),
+      radial-gradient(circle at 34% 68%, #000 14%, #0000 15%),
+      radial-gradient(circle at 82% 84%, #000 9%, #0000 10%);
+  }
+
   .shape-blob {
     border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
   }

@@ -209,8 +209,14 @@ export const fitMySpace: FitMySpaceCaseStudy = {
       { value: '0', label: 'legacy components left' },
       { value: '20', label: 'AI-generated product images' },
     ],
-    closing: [
-      'Next on the list: sorting and favourites, for the truly committed organisers.',
+  },
+  wrapUp: {
+    id: 'wrap-up',
+    title: 'Everything in its place',
+    paragraphs: [
+      'Fit My Space started with a small problem: finding the right basket shouldn’t take ten open tabs. Now one search covers every room and every store in the catalogue, and the whole search fits in a link you can send to a friend.',
+      'Behind that search, the app swapped its old components for Nook UI and left Tailwind behind, and it kept working the whole way through. There was no secret to it: a written plan, one component at a time, and tests that use the page the way a person does. Nook UI got something out of it, too. A component can look perfect in Storybook, but it takes a real page to find the badge that fills a whole column.',
+      'What’s missing is the one thing I can’t generate on my Mac: real stores with real products. When they arrive, there is a single data layer to replace. Until then, sorting and favourites are next on the list, for the truly committed organisers.',
     ],
   },
 };

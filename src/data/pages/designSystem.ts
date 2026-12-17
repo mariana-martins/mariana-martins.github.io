@@ -340,7 +340,9 @@ export const designSystem: DesignSystemCaseStudy = {
     id: 'steps',
     title: 'Five steps for starting a design system',
     paragraphs: [
-      'This is what I’d do if I started again tomorrow, with everything Nook UI has taught me. The second one wouldn’t have made the list a few years ago. Now I’d never leave it for later.',
+      'Nook UI began with about ninety questions in a chat. Today it has 33 components, rules that people and agents can both follow, and a real app that depends on it. Looking back, the components were the quick part. Most of them were built in a single month, and that only worked because the plan, the tokens and the rules were already there.',
+      'The same idea runs through all of it: make a decision once, write it down, and put it where something can check it. A colour gets its meaning in one tier of tokens. A missing label is an error in the editor. A skipped layer fails a test. That’s what lets me hand so much of the work to agents and still know what to look for when it comes back.',
+      'If I started another design system tomorrow, these are the five things I’d do first. Four of them could have been on my list years ago. The second one is new: agents read the docs now too, so I’d write for them from day one.',
     ],
     items: [
       {

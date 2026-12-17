@@ -31,7 +31,7 @@ export const routes: Route[] = [
   },
   {
     path: PATHS.workingWithAgents,
-    title: `Working with AI agents case study | ${SITE_NAME}`,
+    title: `Working with AI agents | ${SITE_NAME}`,
     description:
       'How I build a design system with cloud and local AI models: who does what, better prompts for small models, rules in AGENTS.md, and docs tested on an agent that has never seen the project.',
     load: () => import('@/pages/WorkingWithAgentsPage'),

@@ -125,13 +125,14 @@ const CardFooter = React.forwardRef<HTMLDivElement, CardFooterProps>(
 
 CardFooter.displayName = 'CardFooter';
 
-type DecorationShape = 'blob' | 'wave' | 'diagonal';
+type DecorationShape = 'blob' | 'wave' | 'diagonal' | 'team';
 type DecorationColor = 'violet' | 'blue' | 'green' | 'pink' | 'yellow';
 
 const decorationShapes: Record<DecorationShape, string> = {
   blob: 'clip-path-blob',
   wave: 'clip-path-wave',
   diagonal: 'clip-path-diagonal',
+  team: 'mask-team',
 };
 
 const decorationColors: Record<DecorationColor, string> = {
