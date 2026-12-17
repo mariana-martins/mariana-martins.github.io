@@ -39,6 +39,9 @@ export async function findWeakFocusIndicators(
       if (!active || active === document.body) {
         return null;
       }
+      // WebKit on Linux scrolls to the focused element late: measured too soon,
+      // it is still off screen
+      active.scrollIntoView({ block: 'center', behavior: 'instant' });
       // A link that wraps has one box, and one ring, per line
       const boxes = [...active.getClientRects()];
       const name =
@@ -57,8 +60,13 @@ export async function findWeakFocusIndicators(
           height: Math.min(window.innerHeight, bounds.bottom + margin) - top,
         },
         element: `${active.tagName.toLowerCase()}: ${name}`,
+        // Rings on neighbouring lines overlap, so never more than one ring
+        // around the whole element
         requiredPixels: Math.round(
-          boxes.reduce((sum, box) => sum + 2 * (box.width + box.height), 0),
+          Math.min(
+            boxes.reduce((sum, box) => sum + 2 * (box.width + box.height), 0),
+            2 * (bounds.width + bounds.height),
+          ),
         ),
       };
     }, RING_MARGIN_PX);
