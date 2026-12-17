@@ -82,6 +82,8 @@ for (const theme of ['light', 'dark'] as const) {
     test('every Tab stop shows a focus indicator with 3:1 contrast', async ({
       page,
     }) => {
+      // Two screenshots for each of almost 40 stops, on a slow CI machine
+      test.slow();
       expect(await findWeakFocusIndicators(page)).toEqual([]);
     });
 
