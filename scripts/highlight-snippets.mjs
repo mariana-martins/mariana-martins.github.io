@@ -41,6 +41,42 @@ const TOKEN_OUTPUTS = [
   '.fill-primary { background-color: var(--ds-component-button-primary-fill-background-default); }',
 ];
 
+// Shortened from the prompt of the first generation test, 10 December 2026
+const TEST_BRIEF = `You play a developer who knows NOTHING about this codebase
+except what the Storybook MCP tells you.
+
+## Hard rules
+
+- Your ONLY source of information is the Storybook MCP:
+  docs-list, docs-show and docs-show-story.
+- Do NOT read any file in the repository.
+- Where the docs did not tell you something, write your best
+  guess and mark it: // GUESS: <what and why>
+
+## Task
+
+Build an account settings form and a product grid, using
+design-system components wherever one fits.`;
+
+// From FitMySpace: src/lib/parseSearchFilters.ts, with its constants inlined
+const SEARCH_SCHEMA = `const searchFilters = z.object({
+  query: z.string().catch(''),
+  store: z.string().min(1).optional().catch(undefined),
+  room: RoomSchema.optional().catch(undefined),
+  page: z.coerce.number().int().min(1).catch(1),
+  limit: z.coerce.number().int().min(1).max(48).catch(12),
+});`;
+
+// From FitMySpace: AGENTS.md, shortened
+const AGENT_RULES = `## Working with Mariana
+
+- She writes in Portuguese: answer in Portuguese.
+- Do not commit or push until she asks.
+- Stay inside the requested scope. If you find a problem
+  outside it, report it and ask before fixing it.
+- Before deciding how something should look or work, check
+  how the codebase already does it. Consistency beats novelty.`;
+
 /** Lines of [text, colour], with neighbouring same-colour tokens merged */
 async function highlight(code, lang) {
   const { tokens } = await codeToTokens(code, { lang, theme: THEME });
@@ -67,6 +103,9 @@ async function highlightCssLine(line) {
 }
 
 const buttonTypes = await highlight(BUTTON_TYPES, 'tsx');
+const searchSchema = await highlight(SEARCH_SCHEMA, 'tsx');
+const testBrief = await highlight(TEST_BRIEF, 'markdown');
+const agentRules = await highlight(AGENT_RULES, 'markdown');
 const tokenOutputs = await Promise.all(TOKEN_OUTPUTS.map(highlightCssLine));
 
 await writeFile(
@@ -75,6 +114,12 @@ await writeFile(
 import type { CodeLine } from '@/types';
 
 export const buttonTypes: CodeLine[] = ${JSON.stringify(buttonTypes)};
+
+export const searchSchema: CodeLine[] = ${JSON.stringify(searchSchema)};
+
+export const testBrief: CodeLine[] = ${JSON.stringify(testBrief)};
+
+export const agentRules: CodeLine[] = ${JSON.stringify(agentRules)};
 
 export const tokenOutputs: CodeLine[] = ${JSON.stringify(tokenOutputs)};
 `,

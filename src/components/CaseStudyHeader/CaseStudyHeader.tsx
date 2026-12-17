@@ -4,7 +4,6 @@ import { ArticleHeader } from '@components/Article/Article';
 import { ButtonLink } from '@components/ButtonLink/ButtonLink';
 import { ArrowRight, ExternalLink } from 'lucide-react';
 
-import { cn } from '@/lib/cn';
 import type { CaseStudyIntro, CaseStudyLink } from '@/types';
 
 // UTC, so the server and the browser print the same day
@@ -47,15 +46,6 @@ export function CaseStudyHeader({
       title={intro.title}
       lead={intro.lead}
     >
-      <p
-        className={cn(
-          'max-w-[65ch] p-4 rounded-xl text-base/7 text-pretty',
-          'border-2 border-dashed border-accent',
-        )}
-      >
-        <strong className="font-semibold">{intro.status.label}.</strong>{' '}
-        {intro.status.text}
-      </p>
       <dl className="grid gap-x-8 gap-y-3 sm:grid-cols-[auto_1fr] text-base">
         <dt className="font-medium">Role</dt>
         <dd>{intro.role}</dd>
@@ -68,7 +58,7 @@ export function CaseStudyHeader({
           </time>
         </dd>
       </dl>
-      <div className="flex flex-wrap gap-3 pt-2">
+      <div className="flex flex-wrap gap-3">
         {intro.links.map((link, index) => (
           <HeaderLink key={link.href} link={link} isPrimary={index === 0} />
         ))}

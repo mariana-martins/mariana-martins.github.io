@@ -10,7 +10,10 @@ import type {
 } from '@/types';
 
 const FADE =
-  'transition-[opacity,visibility] duration-500 motion-reduce:transition-none';
+  'transition-[opacity,visibility] duration-300 motion-reduce:transition-none';
+
+/** Eight small steps, so each is shorter than in the other scenes */
+const STEP_MS = 1500;
 
 type Progress = (id: MigrationStepId) => boolean;
 
@@ -27,7 +30,7 @@ function Part({
   return (
     <span
       className={cn(
-        'block rounded border transition-colors duration-500 motion-reduce:transition-none',
+        'block rounded border transition-colors duration-300 motion-reduce:transition-none',
         isDone
           ? 'border-green-300 bg-green-50 dark:border-green-100 dark:bg-green-400'
           : 'border-dashed border-text-primary/50 dark:border-white/50',
@@ -160,7 +163,11 @@ export function MigrationScene({
   );
 
   return (
-    <Scene caption={caption} steps={steps.map((step) => step.text)}>
+    <Scene
+      caption={caption}
+      steps={steps.map((step) => step.text)}
+      stepMs={STEP_MS}
+    >
       {(step) => (
         <div
           className={cn(
@@ -177,7 +184,7 @@ export function MigrationScene({
                     key={id}
                     className={cn(
                       'flex items-center gap-2 px-2 py-1 rounded-md text-sm/5',
-                      'transition-colors duration-500 motion-reduce:transition-none',
+                      'transition-colors duration-300 motion-reduce:transition-none',
                       index === step && 'bg-purple-50 text-text-primary',
                     )}
                   >
@@ -213,7 +220,7 @@ export function MigrationScene({
                       key={model.id}
                       className={cn(
                         'flex justify-between gap-x-2 px-2 py-0.5 rounded-md',
-                        'transition-colors duration-500 motion-reduce:transition-none',
+                        'transition-colors duration-300 motion-reduce:transition-none',
                         isWorking && 'bg-warm-400 text-text-primary',
                       )}
                     >

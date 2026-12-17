@@ -1,6 +1,6 @@
 import type React from 'react';
 
-import { InlineText } from '@components/Article/Article';
+import { FigureCaption, InlineText } from '@components/Article/Article';
 import {
   ChevronLeft,
   ChevronRight,
@@ -17,12 +17,10 @@ function SceneButton({
   label,
   icon: Icon,
   onClick,
-  className,
 }: {
   label: string;
   icon: LucideIcon;
   onClick: () => void;
-  className?: string;
 }): React.JSX.Element {
   return (
     <button
@@ -32,7 +30,6 @@ function SceneButton({
       className={cn(
         'grid place-items-center size-11 rounded-full cursor-pointer touch-manipulation',
         'hover:bg-warm-100 dark:hover:bg-white/10 focus-ring',
-        className,
       )}
     >
       <Icon size={18} aria-hidden="true" />
@@ -44,22 +41,19 @@ function SceneButton({
 export function Scene({
   caption,
   steps,
-  className,
+  stepMs,
   children,
 }: {
   caption: Paragraph;
   steps: Paragraph[];
-  className?: string;
+  stepMs?: number;
   children: (step: number) => React.ReactNode;
 }): React.JSX.Element {
-  const { ref, step, isPlaying, toggle, move } = useScene(steps.length);
+  const { ref, step, isPlaying, toggle, move } = useScene(steps.length, stepMs);
+  const PlayIcon = isPlaying ? Pause : Play;
 
   return (
-    <figure
-      ref={ref}
-      data-step={step}
-      className={cn('flex flex-col gap-4', className)}
-    >
+    <figure ref={ref} data-step={step} className="flex flex-col gap-4">
       {children(step)}
       <div className="flex flex-col gap-2">
         <div aria-hidden="true" className="flex gap-1">
@@ -99,13 +93,18 @@ export function Scene({
               icon={ChevronLeft}
               onClick={() => move(-1)}
             />
-            {/* Motion that starts by itself needs a way to stop it (WCAG 2.2.2) */}
-            <SceneButton
-              label={isPlaying ? 'Pause' : 'Play'}
-              icon={isPlaying ? Pause : Play}
+            <button
+              type="button"
               onClick={toggle}
-              className="motion-reduce:hidden"
-            />
+              className={cn(
+                'inline-flex items-center justify-center gap-2 w-24 h-11 rounded-full text-sm font-medium',
+                'border-2 border-accent cursor-pointer touch-manipulation',
+                'hover:bg-warm-100 dark:hover:bg-white/10 focus-ring motion-reduce:hidden',
+              )}
+            >
+              <PlayIcon size={16} aria-hidden="true" />
+              {isPlaying ? 'Pause' : 'Play'}
+            </button>
             <SceneButton
               label="Next step"
               icon={ChevronRight}
@@ -118,9 +117,7 @@ export function Scene({
           Step {step + 1} of {steps.length}: {steps[step].replace(/`/g, '')}
         </p>
       </div>
-      <figcaption className="text-sm">
-        <InlineText text={caption} />
-      </figcaption>
+      <FigureCaption text={caption} />
     </figure>
   );
 }

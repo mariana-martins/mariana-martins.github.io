@@ -2,7 +2,6 @@ export interface Project {
   id: string;
   title: string;
   description: string;
-  summary?: string;
   technologies: string[];
   githubUrl?: string;
   storybookUrl?: string;
@@ -127,17 +126,10 @@ export interface TokenStep {
   token: string;
 }
 
-export type DesignDecisionId =
-  'source-of-truth' | 'combobox' | 'css-modules' | 'agent-docs';
-
-export type AgentRuleId = 'review' | 'scope' | 'consistency' | 'sources';
-
-export type MigrationDecisionId = 'smart-components' | 'journeys';
-
-export interface CaseStudyNote<Id extends string> {
-  id: Id;
-  title: string;
-  text: Paragraph;
+export interface Tiramisu {
+  caption: string;
+  /** From the top layer down */
+  layers: Array<{ tier: string; ingredient: string; text: Paragraph }>;
 }
 
 export type GuardrailId = 'tiers' | 'contrast' | 'tokens' | 'imports';
@@ -155,6 +147,7 @@ export interface CaseStudySection {
 }
 
 export type FlowIcon =
+  | 'plan'
   | 'design'
   | 'agent'
   | 'model'
@@ -181,23 +174,42 @@ export interface FlowStage {
   nodes: FlowNode[];
 }
 
-export interface DecisionRule {
-  id: string;
-  job: string;
-  use: string;
-  not: string;
+export interface Comic {
+  lines: Array<{ from: 'agent' | 'margot'; text: string }>;
+  caption: string;
 }
 
-export type DecisionStepId =
-  'brief' | 'text' | 'choice' | 'setting' | 'save' | 'checks';
+export type Teammate =
+  'me' | 'antigravity' | 'local' | 'claude' | 'storybook' | 'figma' | 'fresh';
 
-export interface DecisionMapScene {
-  caption: Paragraph;
-  title: string;
-  columns: [job: string, use: string, not: string];
-  rules: DecisionRule[];
-  /** `rule` is the id of the row that answers this step */
-  steps: Array<{ id: DecisionStepId; text: Paragraph; rule?: string }>;
+export interface JobTable {
+  caption: string;
+  jobs: Array<{ job: string; who: Teammate[]; text: Paragraph }>;
+}
+
+export interface PromptNotes {
+  before: { title: string; text: string };
+  after: {
+    title: string;
+    /** What each line of the prompt is there to do */
+    parts: Array<{ label: string; text: string }>;
+  };
+}
+
+export interface TokenAppetite {
+  read: { count: number; label: string };
+  written: { count: number; label: string };
+  caption: string;
+}
+
+export interface ScoreCard {
+  caption: string;
+  scores: Array<{
+    label: string;
+    before: number;
+    after: number;
+    outOf: number;
+  }>;
 }
 
 export type MigrationStepId =
@@ -246,7 +258,6 @@ export interface CaseStudyIntro {
   eyebrow: string;
   title: string;
   lead: string;
-  status: { label: string; text: string };
   role: string;
   builtWith: string;
   /** ISO date, e.g. 2026-11-11 */
@@ -264,51 +275,75 @@ export interface GuideStep {
   checklist?: Array<{ term: string; text: Paragraph }>;
 }
 
+export interface Figure {
+  caption: Paragraph;
+  image: FigureImage;
+}
+
 export interface DesignSystemCaseStudy extends CaseStudyIntro {
-  workflow: CaseStudySection & { flow: Flow };
-  ai: CaseStudySection & { stats: Stat[]; roles: Comparison };
-  building: CaseStudySection & {
-    tools: Comparison;
-    rules: Array<CaseStudyNote<AgentRuleId>>;
-  };
+  cover: Figure;
+  ai: CaseStudySection & { comic: Comic; closing: Paragraph[] };
+  team: CaseStudySection & { link: CaseStudyLink };
+  workflow: CaseStudySection & { flow: Flow; closing: Paragraph[] };
   tokens: CaseStudySection & {
+    tiramisu: Tiramisu;
+    build: Paragraph[];
     steps: TokenStep[];
     flowCaption: Paragraph;
-    palette: { caption: string; image: FigureImage };
+    palette: Figure;
   };
   types: CaseStudySection & {
     codeCaption: string;
-    states: { caption: string; images: FigureImage[] };
     field: { paragraphs: Paragraph[]; caption: string; image: FigureImage };
+    closing: Paragraph[];
   };
-  guardrails: CaseStudySection & { checks: Guardrail[] };
-  decisions: CaseStudySection & {
-    records: Array<CaseStudyNote<DesignDecisionId>>;
+  guardrails: CaseStudySection & {
+    checks: Guardrail[];
   };
-  agents: CaseStudySection & {
-    sources: Comparison;
-    choosing: Paragraph[];
-    map: DecisionMapScene;
-  };
-  lessons: CaseStudySection & { fixes: Comparison; closing: Paragraph[] };
-  inspection: CaseStudySection & { scores: Comparison; closing: Paragraph[] };
   quality: CaseStudySection & { stats: Stat[] };
+  inspection: CaseStudySection & { scores: ScoreCard; closing: Paragraph[] };
   steps: CaseStudySection & { items: GuideStep[] };
 }
 
-export interface FitMySpaceCaseStudy extends CaseStudyIntro {
-  product: CaseStudySection & {
-    figure: { caption: string; image: FigureImage };
-  };
-  workflow: CaseStudySection & { scene: MigrationScene };
-  migration: CaseStudySection & {
-    plan: Comparison;
-    records: Array<CaseStudyNote<MigrationDecisionId>>;
-    outcome: Comparison;
+export interface AgentsCaseStudy extends CaseStudyIntro {
+  models: CaseStudySection & { appetite: TokenAppetite };
+  jobs: CaseStudySection & { table: JobTable };
+  prompts: CaseStudySection & { notes: PromptNotes };
+  rules: CaseStudySection & { rulesCaption: Paragraph; closing: Paragraph[] };
+  docs: CaseStudySection & { sources: Comparison; choosing: Paragraph[] };
+  docsTest: CaseStudySection & {
+    briefCaption: Paragraph;
     closing: Paragraph[];
   };
-  localModels: CaseStudySection & { tradeoffs: Comparison; models: Comparison };
-  quality: CaseStudySection & { stats: Stat[] };
+}
+
+/** A search address, explained part by part */
+export interface SearchUrl {
+  origin: string;
+  parts: Array<{ name: string; value: string; text: string }>;
+  caption: string;
+}
+
+export interface BeforeAfter {
+  caption: string;
+  rows: Array<{ what: string; before: string; after: string }>;
+}
+
+export interface FitMySpaceCaseStudy extends CaseStudyIntro {
+  product: CaseStudySection & { figure: Figure };
+  search: CaseStudySection & {
+    url: SearchUrl;
+    validation: Paragraph[];
+    codeCaption: Paragraph;
+    closing: Paragraph[];
+  };
+  pictures: CaseStudySection & { figure: Figure };
+  workflow: CaseStudySection & { scene: MigrationScene };
+  migration: CaseStudySection & {
+    outcome: BeforeAfter;
+    closing: Paragraph[];
+  };
+  quality: CaseStudySection & { stats: Stat[]; closing: Paragraph[] };
 }
 
 export interface NotFoundContent {

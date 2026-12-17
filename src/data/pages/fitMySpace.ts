@@ -3,39 +3,36 @@ import baskets from '@/assets/fitmyspace/product-baskets.webp';
 import deskOrganiser from '@/assets/fitmyspace/product-desk-organiser.webp';
 import shoeRack from '@/assets/fitmyspace/product-shoe-rack.webp';
 import spiceRack from '@/assets/fitmyspace/product-spice-rack.webp';
+import products from '@/assets/fitmyspace/products.webp';
 import { PATHS } from '@/constants';
 import type { FitMySpaceCaseStudy } from '@/types';
 
 export const fitMySpace: FitMySpaceCaseStudy = {
   eyebrow: 'Case study',
   title: 'Fit My Space',
-  lead: 'A search engine for home organisation products, filtered by room and by store. Its screens moved onto my design system one component at a time, following a plan written in Markdown and carried out with Claude Code and models on my own machine.',
-  status: {
-    label: 'Work in progress',
-    text: 'The search app is live and works end to end, and every screen is built from Nook UI, now at v0.11.0, the design system with a case study of its own. Next: sorting and favourites.',
-  },
+  lead: 'A search engine for people who get excited about drawer dividers. It finds home organisation products by room and by store, so tidying a bedroom or a pantry starts with one search instead of ten open tabs. The long-term idea is to partner with stores and show their real products. For now, it’s live with a sample catalogue.',
   role: 'Design and frontend, end to end',
   builtWith:
     'Next.js, TypeScript, CSS Modules, TanStack Query, Zod, MSW, Playwright, Claude Code, MLX-Serve, FLUX.2 [klein], GitHub Actions, Vercel',
-  updated: '2026-12-16',
+  updated: '2026-12-17',
   links: [
     { label: 'Try the app', href: 'https://fitmyspace.vercel.app/' },
-    { label: 'Read the design system case study', href: PATHS.designSystem },
+    { label: 'Meet the design system', href: PATHS.designSystem },
     {
-      label: 'View the code on GitHub',
+      label: 'Code on GitHub',
       href: 'https://github.com/mariana-martins/FitMySpace',
     },
   ],
   product: {
     id: 'product',
-    title: 'A catalogue with nothing for sale',
+    title: 'A working search over a sample catalogue',
     paragraphs: [
-      'Fit My Space is a portfolio project, not a store. The 20 products are sample data, the store names only label the listings, and the footer of every page says so.',
-      'The product images are AI-generated. I ran the image model, FLUX.2 [klein], on my own machine, with one prompt per product. The prompts share a style, with soft daylight, a square crop and a calm mood, so 20 separate images read as one catalogue, and the prompts are in the repository with the code.',
+      'Please don’t fall in love with the shoe rack. It doesn’t exist 😂 Until there are partners on board, the 20 products are sample data, the store names are only labels, and the footer of every page says so.',
+      'Everything else is real. You can search, filter by room or store, open a product, check its measurements and share a link to exactly what you found.',
     ],
     figure: {
       caption:
-        'The home page. Everything on it is built from the design system, and the product images are AI-generated.',
+        'The home page, built from Nook UI from the search field to the last product card.',
       image: {
         src: homePage,
         alt: 'The Fit My Space home page: the heading “Everything in its place.”, a search field, room filters from Kitchen to Laundry, a store filter, and the first four of 20 products, each with an image, room, store, size and price.',
@@ -44,11 +41,61 @@ export const fitMySpace: FitMySpaceCaseStudy = {
       },
     },
   },
+  search: {
+    id: 'search',
+    title: 'How the search works',
+    paragraphs: [
+      'Every search lives in the URL. When you type a word, choose a room or pick a store, the app changes the address instead of hiding the choice in React state. That’s why you can bookmark a search, send it to a friend or undo it with the Back button.',
+    ],
+    url: {
+      origin: 'fitmyspace.vercel.app',
+      parts: [
+        {
+          name: 'query',
+          value: 'organizer',
+          text: 'The words to look for in the name and the description.',
+        },
+        { name: 'room', value: 'kitchen', text: 'One of nine rooms.' },
+        { name: 'store', value: '5', text: 'The store, by its id.' },
+      ],
+      caption: 'A real search. Go on, click it.',
+    },
+    validation: [
+      'Anyone can edit a URL, though, so the app doesn’t trust it. Zod checks every part before it is used, and a bad value falls back to a sensible one. A room that doesn’t exist is ignored, page -1 becomes page 1, and nobody can ask for a million products at once.',
+    ],
+    codeCaption:
+      'Simplified from `parseSearchFilters.ts`. Each `catch` is what happens when the URL makes no sense.',
+    closing: [
+      'Zod checks what comes back from the API as well, so a product without a price causes an error the app can handle, not a strange card on the page. The TypeScript types come from the same schemas, which means the types and the checks can’t disagree.',
+      'The server starts the search as soon as the request arrives and streams the results in, so the page can appear before they are ready. TanStack Query then passes them to the browser, which doesn’t have to fetch them again.',
+      'And where do the products come from, with no real store behind the app? From one small data layer that reads the sample catalogue. The API routes use it, and so does MSW (Mock Service Worker), which answers the requests while I develop on my machine. Both give the same results, with the same filters and the same order. When real product data arrives, that layer is the part to replace, and the search page can stay as it is.',
+    ],
+  },
+  pictures: {
+    id: 'pictures',
+    title: 'Generating 20 product images with AI',
+    paragraphs: [
+      'Real shops own their product photos, so borrowing them was out of the question. For a while every product was a grey placeholder, which is not how you make anyone dream about a tidy pantry.',
+      'So I made my own, with FLUX.2 [klein], an image model running on my Mac. A local language model wrote one prompt per product. They all ask for the same soft daylight, square crop and calm mood, so 20 separate pictures look like they belong in one shop.',
+      'It wasn’t always love at first prompt. Take the under-sink organiser. The first try came back as an ordinary cupboard with things in it. The second was just a shelf. For the third, the prompt described the sink, the pipe and the wire baskets around them, and the model finally understood where it was.',
+    ],
+    figure: {
+      caption:
+        'The whole catalogue, made on my Mac. The organiser under the sink, first in the second row, took three tries.',
+      image: {
+        src: products,
+        alt: 'A grid of 20 AI-generated product images in soft daylight, among them stacked pantry boxes, rainbow drawer dividers, a spice rack, an organiser under a sink, woven baskets, a garage wall with tools and a tall shoe rack.',
+        width: 1280,
+        height: 1021,
+      },
+    },
+  },
   workflow: {
     id: 'workflow',
-    title: 'From a written plan to a live app',
+    title: 'Migrating to Nook UI without breaking the app',
     paragraphs: [
-      'The migration and the product images followed the same route: a specification in Markdown, a model to carry it out, and a result that had to pass its checks before it shipped.',
+      'The app already worked when I started moving it to Nook UI, and I wanted it to keep working the whole way through. So I treated it like renovating a house you still live in: one room at a time, and never turn off the water.',
+      'The plan came first, in Markdown. Then a model took each job, and nothing moved in until it had passed its checks.',
     ],
     scene: {
       caption:
@@ -57,6 +104,7 @@ export const fitMySpace: FitMySpaceCaseStudy = {
       modelsTitle: 'The models',
       models: [
         { id: 'claude', name: 'Claude Code', role: 'Cloud' },
+        { id: 'flash', name: 'Qwen3.8-Flash-Next', role: 'Local' },
         { id: 'qwen', name: 'Qwen3.8-27B', role: 'Local' },
         { id: 'swift', name: 'Swift-1.5-Qwen3.8-27B', role: 'Local' },
         { id: 'qwen-4', name: 'Qwen4-35B-A3B', role: 'Local' },
@@ -71,42 +119,42 @@ export const fitMySpace: FitMySpaceCaseStudy = {
       steps: [
         {
           id: 'before',
-          text: 'The app works, on its own components and Tailwind. The plan for replacing them is written first.',
+          text: 'The plan is written first.',
         },
         {
           id: 'drop-ins',
           task: 'Swap the drop-ins',
-          text: 'Small parts first: breadcrumbs, badges, pagination and loading states.',
+          text: 'Small parts first: breadcrumbs, badges, pagination.',
           models: ['claude', 'qwen', 'swift', 'qwen-4'],
         },
         {
           id: 'forms',
           task: 'Replace the form controls',
-          text: 'Then the controls: the search field, the buttons and the store select.',
+          text: 'Then the search field, the buttons and the select.',
           models: ['claude', 'qwen', 'swift', 'qwen-4'],
         },
         {
           id: 'page-parts',
           task: 'Rebuild the page parts',
-          text: 'Then the larger parts: navigation, filters, product cards and footer.',
-          models: ['claude', 'qwen', 'swift', 'qwen-4'],
+          text: 'Then navigation, filters, product cards and footer.',
+          models: ['claude', 'flash', 'qwen', 'swift', 'qwen-4'],
         },
         {
           id: 'layout',
           task: 'Move the layout',
-          text: 'The page layout is the last legacy component to go.',
+          text: 'The page layout goes last.',
           models: ['claude', 'qwen', 'swift', 'qwen-4'],
         },
         {
           id: 'styles',
           task: 'Remove Tailwind',
-          text: 'With every part moved, the styles become CSS Modules that read the tokens.',
+          text: 'CSS Modules that read the tokens replace Tailwind.',
           models: ['claude', 'qwen', 'swift', 'qwen-4'],
         },
         {
           id: 'images',
           task: 'Generate the product images',
-          text: 'FLUX.2 draws the 20 product images on my machine, from one prompt each.',
+          text: 'FLUX.2 draws 20 product images on my machine.',
           models: ['flux'],
         },
         {
@@ -119,124 +167,50 @@ export const fitMySpace: FitMySpaceCaseStudy = {
   },
   migration: {
     id: 'migration',
-    title: 'A migration run from a specification',
+    title: 'One component per pull request',
     paragraphs: [
-      'Before the first migration pull request, `docs/migration-plan.md` set out the work: the order, what replaces each legacy component, and the checks every pull request must pass. Claude Code worked through that plan, one row at a time.',
-      'The rule was one legacy component per pull request, replaced across the whole app and deleted in the same change. The design system was never bent to fit an old screen: a gap became a design system pull request of its own. That is how the migration found real faults, such as a badge that stretched to fill its column.',
-    ],
-    plan: {
-      caption: 'The order of the migration',
-      columns: ['Step', 'Legacy components', 'What happened'],
-      rows: [
-        [
-          '1. Drop-ins',
-          'SkipLink, Pagination, Breadcrumbs, EmptyState, Skeleton, Badge',
-          'Swapped for the Nook UI component that does the same job',
-        ],
-        [
-          '2. Forms',
-          'Button, Input, SearchInput, Select, CustomLink',
-          'Became `Button`, `SearchField`, `Select` and `Link`',
-        ],
-        [
-          '3. Page parts',
-          'Filters, product card, grid and detail, search results, navigation, footer',
-          'Rebuilt from components such as `Chip`, `Sheet` and `Card`, following the patterns in Storybook',
-        ],
-        [
-          '4. Layout',
-          'PageLayout',
-          'Moved into the Next.js root layout and deleted',
-        ],
-      ],
-    },
-    records: [
-      {
-        id: 'smart-components',
-        title: 'Smart components stay in the app',
-        text: 'The design system holds no app state and fetches nothing, so a component that reads the URL, the search results or the app’s routes is not deleted when it migrates. It stays in the app, built only from design-system components, the way its pattern in Storybook shows it.',
-      },
-      {
-        id: 'journeys',
-        title: 'Check the journeys before migrating',
-        text: 'Before the first migration pull request, Playwright tests covered search, filters, pagination and the not-found page, with selectors on roles and names so they survive the swap. Every migration pull request runs them.',
-      },
+      'The house rule was simple: one old component per pull request, replaced across the whole app and deleted on the way out. No “I’ll clean that up later”. We all know how that ends.',
+      'Most of them ran as a relay. A local model wrote the draft, Claude reviewed it, and I chose what to fix before it merged. The safety net was there before any of them started: Playwright tests for search, filters, pagination and the not-found page. They look for roles and names, the way a person would, so they kept working while everything underneath them changed.',
+      'When an old screen and the design system disagreed, I didn’t bend the design system to fit. If something was missing, it got a pull request of its own. That’s how I met a badge that stretched to fill its whole column. Very confident, for a badge.',
+      'Not everything moved out, though. Nook UI doesn’t think: it holds no app state and fetches nothing. So the parts with a brain, such as the ones that read the URL or the search results, stayed in the app and got a new wardrobe.',
     ],
     outcome: {
       caption: 'Before and after',
-      columns: ['What changed', 'Before', 'After'],
       rows: [
-        ['Legacy components, by the adoption script', '14', '0'],
-        ['Design system components in use', '0 of 32', '19 of 33'],
-        ['Styling', 'Tailwind utilities', 'CSS Modules that read the tokens'],
-        [
-          'Product images',
-          'SVG placeholders',
-          '20 AI-generated images, made on my machine',
-        ],
+        { what: 'Old components', before: '14', after: '0' },
+        { what: 'Nook UI components', before: '0 of 32', after: '19 of 33' },
+        {
+          what: 'Styling',
+          before: 'Tailwind utilities',
+          after: 'CSS Modules that read the tokens',
+        },
+        {
+          what: 'Product images',
+          before: 'Grey placeholders',
+          after: '20 pictures, made on my Mac with AI',
+        },
       ],
     },
     closing: [
-      'Tailwind left last, in four stacked pull requests. The pages matched pixel for pixel before and after, at four widths from phone to desktop.',
+      'Tailwind was the last to leave. It had served the app well, but once Nook UI was in place there were two sets of rules in the same house. Tailwind has its own sizes, spacing and typography, and by then I had mine. As long as both were there, nothing stopped someone from using a Tailwind text class instead of the typography from the design system. They even argued with each other: four times during the migration, a Tailwind class did nothing, because the CSS Modules always won.',
+      'So the app moved to CSS Modules too, in four pull requests. I compared the pages before and after, at four widths from phone to desktop, and they matched pixel for pixel. Weeks of work, and nobody could tell. Best compliment a renovation can get.',
     ],
-  },
-  localModels: {
-    id: 'local-models',
-    title: 'Local models beside Claude Code',
-    paragraphs: [
-      'Not every task needs a cloud model. I run four models on my own machine with MLX-Serve: three language models for migration and logic, and an image model for the catalogue. It is a practical split: each side is better at something.',
-    ],
-    tradeoffs: {
-      caption: 'Cloud and local, side by side',
-      columns: ['What matters', 'Claude Code', 'Local models'],
-      rows: [
-        [
-          'Privacy',
-          'Prompts and code go to a cloud service',
-          'Prompts, code and images stay on the machine',
-        ],
-        [
-          'Cost',
-          'Every request uses tokens',
-          'No token bill: the cost is the hardware I already have',
-        ],
-        [
-          'Speed',
-          'Depends on the network and on usage limits',
-          'Depends on my machine, with no network wait or usage limit',
-        ],
-        [
-          'Used for',
-          'The migration plan, and drafting the image prompts',
-          'Migration and logic tasks, and every product image',
-        ],
-      ],
-    },
-    models: {
-      caption: 'The models on MLX-Serve',
-      columns: ['Model', 'Used for'],
-      rows: [
-        ['`Qwen3.8-27B`, 8-bit', 'Migration and logic'],
-        ['`Swift-1.5-Qwen3.8-27B`, 8-bit', 'Migration and logic'],
-        ['`Qwen4-35B-A3B`', 'Migration and logic'],
-        [
-          '`FLUX.2 [klein] 4B`, 4-bit',
-          'The 20 product images, already live in the app',
-        ],
-      ],
-    },
   },
   quality: {
     id: 'quality',
-    title: 'Checked on every pull request',
+    title: 'Testing the app the way people use it',
     paragraphs: [
-      'Playwright runs the app’s journeys in Chromium, with the keyboard path in WebKit too and the layout checked at phone size. They include a search the server never answers, and its “Try again”. jest-axe checks cover the app’s components and its not-found and error pages, alongside unit and integration tests with MSW standing in for the API. GitHub Actions runs them all, with a production build, and the main branch only accepts a change once five CI jobs have passed.',
+      'On every pull request, Playwright uses the app like a person would: in Chromium, with only the keyboard in WebKit, and at phone size. It even runs a search that the server never answers, to make sure “Try again” is there when you need it.',
+      'Unit, integration and accessibility tests run beside it, and the main branch only opens its door once five CI jobs are green.',
     ],
     stats: [
       { value: '1,245', label: 'unit and integration tests' },
       { value: '19', label: 'design system components in use' },
       { value: '0', label: 'legacy components left' },
       { value: '20', label: 'AI-generated product images' },
+    ],
+    closing: [
+      'Next on the list: sorting and favourites, for the truly committed organisers.',
     ],
   },
 };

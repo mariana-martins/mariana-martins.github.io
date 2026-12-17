@@ -160,6 +160,10 @@ test.describe('each page', () => {
       title: 'Nook UI Design System case study | Mariana Martins Menezes',
     },
     {
+      path: '/projects/working-with-ai-agents/',
+      title: 'Working with AI agents case study | Mariana Martins Menezes',
+    },
+    {
       path: '/projects/fit-my-space/',
       title: 'Fit My Space case study | Mariana Martins Menezes',
     },
@@ -231,6 +235,7 @@ test('every page loads the analytics script, pinned by its hash', async ({
   for (const path of [
     '/',
     '/projects/design-system/',
+    '/projects/working-with-ai-agents/',
     '/projects/fit-my-space/',
     '/404.html',
   ]) {

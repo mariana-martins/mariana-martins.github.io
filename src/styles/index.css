@@ -312,6 +312,8 @@
 
   body {
     background: var(--bg-gradient-light);
+    /* What shows while fast scrolling waits for paint */
+    background-color: var(--color-blue-50);
     position: relative;
     min-height: 100vh;
     isolation: isolate; /* Ensures z-index context */
@@ -327,6 +329,7 @@
 
   .dark body {
     background: var(--bg-gradient-dark);
+    background-color: var(--color-indigo-50);
   }
 
   body,
@@ -450,8 +453,10 @@
   @apply border-pink/60 dark:border-blue-100/50;
 }
 
+/* No backdrop blur: a page-tall blurred layer outgrows the GPU's texture limit,
+   and the background behind it is a smooth gradient anyway */
 @utility glass-panel {
-  @apply bg-white/50 backdrop-blur-md supports-backdrop-filter:bg-white/40;
+  @apply bg-white/40;
   @apply ring-1 ring-slate-900/10 shadow-lg;
   @variant dark {
     @apply bg-white/10 ring-white/10 shadow-black/20;

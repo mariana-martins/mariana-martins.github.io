@@ -59,26 +59,34 @@ describe('Scene', () => {
       Reflect.deleteProperty(window, 'IntersectionObserver');
     });
 
-    it('waits at the first step until it is on screen, then plays', () => {
+    it('waits for Play, then runs once and stops finished', () => {
       renderScene();
-      act(() => show(false));
+      act(() => show(true));
+      act(() => jest.advanceTimersByTime(10_000));
+      expect(screen.getByText('Drawing 2')).toBeInTheDocument();
+
+      fireEvent.click(screen.getByRole('button', { name: 'Play' }));
       expect(screen.getByText('Drawing 0')).toBeInTheDocument();
+      act(() => jest.advanceTimersByTime(2000));
+      expect(screen.getByText('Drawing 1')).toBeInTheDocument();
+      act(() => jest.advanceTimersByTime(2000));
+      act(() => jest.advanceTimersByTime(10_000));
+      expect(screen.getByText('Drawing 2')).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: 'Play' })).toBeInTheDocument();
+    });
+
+    it('holds its step when paused or off screen', () => {
+      renderScene();
+      act(() => show(true));
+      fireEvent.click(screen.getByRole('button', { name: 'Play' }));
+      act(() => show(false));
       act(() => jest.advanceTimersByTime(10_000));
       expect(screen.getByText('Drawing 0')).toBeInTheDocument();
 
-      act(() => show(true));
-      act(() => jest.advanceTimersByTime(3200));
-      expect(screen.getByText('Drawing 1')).toBeInTheDocument();
-    });
-
-    it('stops when paused', () => {
-      renderScene();
       act(() => show(true));
       fireEvent.click(screen.getByRole('button', { name: 'Pause' }));
       act(() => jest.advanceTimersByTime(10_000));
-
       expect(screen.getByText('Drawing 0')).toBeInTheDocument();
-      expect(screen.getByRole('button', { name: 'Play' })).toBeInTheDocument();
     });
   });
 });

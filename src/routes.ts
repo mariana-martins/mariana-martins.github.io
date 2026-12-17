@@ -26,8 +26,15 @@ export const routes: Route[] = [
     path: PATHS.designSystem,
     title: `Nook UI Design System case study | ${SITE_NAME}`,
     description:
-      'How Nook UI was built with Claude Code and the Figma MCP: three tiers of design tokens, components with accessibility enforced by the types, documentation AI agents can build from, and six steps for starting a design system today.',
+      'How Nook UI was built: three tiers of design tokens, components with accessibility enforced by the types, checks that catch mistakes early, and five steps for starting a design system today.',
     load: () => import('@/pages/DesignSystemPage'),
+  },
+  {
+    path: PATHS.workingWithAgents,
+    title: `Working with AI agents case study | ${SITE_NAME}`,
+    description:
+      'How I build a design system with cloud and local AI models: who does what, better prompts for small models, rules in AGENTS.md, and docs tested on an agent that has never seen the project.',
+    load: () => import('@/pages/WorkingWithAgentsPage'),
   },
   {
     path: PATHS.fitMySpace,

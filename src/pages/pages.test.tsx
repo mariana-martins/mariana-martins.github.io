@@ -7,17 +7,24 @@ import { axe } from 'jest-axe';
 import { ThemeProvider } from '@/contexts/ThemeContext';
 import { designSystem } from '@/data/pages/designSystem';
 import { fitMySpace } from '@/data/pages/fitMySpace';
+import { workingWithAgents } from '@/data/pages/workingWithAgents';
 
 import DesignSystemPage from './DesignSystemPage';
 import FitMySpacePage from './FitMySpacePage';
 import NotFoundPage from './NotFoundPage';
 import SiteBuildPage from './SiteBuildPage';
+import WorkingWithAgentsPage from './WorkingWithAgentsPage';
 
 const pages = [
   {
     name: 'Design system case study',
     Page: DesignSystemPage,
     h1: 'Nook UI Design System',
+  },
+  {
+    name: 'AI agents case study',
+    Page: WorkingWithAgentsPage,
+    h1: 'Working with AI agents',
   },
   { name: 'Fit My Space case study', Page: FitMySpacePage, h1: 'Fit My Space' },
   {
@@ -108,6 +115,7 @@ function sectionNamed(name: string): HTMLElement {
 
 describe.each([
   { name: 'Design system', Page: DesignSystemPage },
+  { name: 'AI agents', Page: WorkingWithAgentsPage },
   { name: 'Fit My Space', Page: FitMySpacePage },
 ])('$name case study header', ({ Page }) => {
   it('prints the date as day, month and year, with a machine-readable copy', () => {
@@ -120,12 +128,6 @@ describe.each([
       expect.stringMatching(/^\d{4}-\d{2}-\d{2}$/),
     );
   });
-
-  it('says the project is still in progress', () => {
-    renderCaseStudy(Page);
-
-    expect(screen.getByText('Work in progress.')).toBeInTheDocument();
-  });
 });
 
 describe('Design system case study', () => {
@@ -133,13 +135,23 @@ describe('Design system case study', () => {
     renderCaseStudy(DesignSystemPage);
 
     const link = screen.getByRole('link', {
-      name: 'Explore the live Storybook (opens in a new tab)',
+      name: 'Explore Storybook (opens in a new tab)',
     });
     expect(link).toHaveAttribute(
       'href',
       expect.stringContaining('mariana-martins.github.io/FitMySpace/'),
     );
     expect(link).toHaveAttribute('target', '_blank');
+  });
+
+  it('hands the AI story over to its own page, in the same tab', () => {
+    renderCaseStudy(DesignSystemPage);
+
+    const link = screen.getByRole('link', {
+      name: 'Read how I work with AI agents',
+    });
+    expect(link).toHaveAttribute('href', '/projects/working-with-ai-agents/');
+    expect(link).not.toHaveAttribute('target');
   });
 
   it('walks a token through all three tiers in order', () => {
@@ -159,15 +171,26 @@ describe('Design system case study', () => {
   });
 
   it.each([
-    ['Rules the pipeline enforces', 4],
-    ['Decisions written down', 4],
-    ['6 steps I would take starting a design system today', 6],
+    ['Guardrails that catch mistakes early', 4],
+    ['Five steps for starting a design system', 5],
   ])('gives each item of “%s” its own heading', (name, count) => {
     renderCaseStudy(DesignSystemPage);
 
     expect(
       within(sectionNamed(name)).getAllByRole('heading', { level: 3 }),
     ).toHaveLength(count);
+  });
+
+  it('serves the token tiers from the top layer down', () => {
+    renderCaseStudy(DesignSystemPage);
+
+    const slice = screen.getByRole('img', { name: /slice of tiramisu/ });
+    const layers = within(slice.closest('figure') as HTMLElement)
+      .getAllByRole('listitem')
+      .map((layer) => layer.textContent);
+    expect(layers).toHaveLength(3);
+    expect(layers[0]).toMatch(/^Tier 3: component/);
+    expect(layers[2]).toMatch(/^Tier 1: primitive/);
   });
 
   it('marks agent readiness as a day 1 step, with what it takes', () => {
@@ -182,17 +205,33 @@ describe('Design system case study', () => {
 });
 
 describe('Case study scenes', () => {
-  it('reads the decision map as a table, and points each step at a real rule', () => {
+  it('tells the whole joke before it plays, and names who is talking', () => {
     renderCaseStudy(DesignSystemPage);
 
-    const table = screen.getByRole('table', { name: 'Decision map' });
-    const { rules, steps } = designSystem.agents.map;
-    expect(within(table).getAllByRole('rowheader')).toHaveLength(rules.length);
-    for (const { rule } of steps) {
-      if (rule !== undefined) {
-        expect(rules.map(({ id }) => id)).toContain(rule);
-      }
+    const figure = screen
+      .getByText(/head of code review/)
+      .closest('figure') as HTMLElement;
+    const lines = within(figure).getAllByRole('listitem');
+    expect(lines).toHaveLength(designSystem.ai.comic.lines.length);
+    expect(lines[0]).toHaveTextContent(/^AI agent:/);
+    expect(lines[1]).toHaveTextContent(/^Margot:/);
+    for (const line of lines) {
+      expect(line).not.toHaveClass('invisible');
     }
+  });
+
+  it('gives every job a name, who does it and what happens', () => {
+    renderCaseStudy(WorkingWithAgentsPage);
+
+    const table = screen.getByRole('table', {
+      name: 'From the first idea to the merge',
+    });
+    const [header, ...jobs] = within(table).getAllByRole('row');
+    expect(within(header).getAllByRole('columnheader')).toHaveLength(3);
+    expect(jobs).toHaveLength(workingWithAgents.jobs.table.jobs.length);
+    expect(
+      within(table).getByRole('row', { name: /^Docs lookup Storybook MCP/ }),
+    ).toBeInTheDocument();
   });
 
   it('lists the plan and every model beside the sketched app', () => {
@@ -228,7 +267,7 @@ describe('Fit My Space case study', () => {
     renderCaseStudy(FitMySpacePage);
 
     const link = screen.getByRole('link', {
-      name: 'Read the design system case study',
+      name: 'Meet the design system',
     });
     expect(link).toHaveAttribute('href', '/projects/design-system/');
     expect(link).not.toHaveAttribute('target');
@@ -239,7 +278,7 @@ describe('Fit My Space case study', () => {
 
     expect(
       screen.getByRole('heading', {
-        name: 'A catalogue with nothing for sale',
+        name: 'A working search over a sample catalogue',
       }),
     ).toBeInTheDocument();
     expect(
@@ -247,22 +286,27 @@ describe('Fit My Space case study', () => {
     ).toBeInTheDocument();
   });
 
-  it('names every local model', () => {
+  it('links to the search it explains, part by part', () => {
     renderCaseStudy(FitMySpacePage);
 
-    const table = screen.getByRole('table', {
-      name: 'The models on MLX-Serve',
-    });
     expect(
-      within(table)
-        .getAllByRole('rowheader')
-        .map((header) => header.textContent),
-    ).toEqual([
-      'Qwen3.8-27B, 8-bit',
-      'Swift-1.5-Qwen3.8-27B, 8-bit',
-      'Qwen4-35B-A3B',
-      'FLUX.2 [klein] 4B, 4-bit',
-    ]);
+      screen.getByRole('link', {
+        name: /^fitmyspace\.vercel\.app.*opens in a new tab/,
+      }),
+    ).toHaveAttribute(
+      'href',
+      'https://fitmyspace.vercel.app/?query=organizer&room=kitchen&store=5',
+    );
+  });
+
+  it('compares the app before and after the migration', () => {
+    renderCaseStudy(FitMySpacePage);
+
+    const table = screen.getByRole('table', { name: 'Before and after' });
+    expect(within(table).getAllByRole('columnheader')).toHaveLength(3);
+    expect(within(table).getAllByRole('rowheader')).toHaveLength(
+      fitMySpace.migration.outcome.rows.length,
+    );
   });
 });
 

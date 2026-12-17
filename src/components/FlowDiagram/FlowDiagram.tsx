@@ -6,6 +6,7 @@ import {
   BookOpen,
   Bot,
   Braces,
+  ClipboardList,
   Component,
   Cpu,
   Frame,
@@ -25,6 +26,7 @@ import {
 } from './flowGeometry';
 
 const icons: Record<FlowIcon, LucideIcon> = {
+  plan: ClipboardList,
   design: Frame,
   agent: Bot,
   model: Cpu,
@@ -37,7 +39,7 @@ const icons: Record<FlowIcon, LucideIcon> = {
 
 const stageTiles = ['bg-blue-50', 'bg-purple-50', 'bg-warm-400', 'bg-green-50'];
 
-const FADE = 'transition-opacity duration-500 motion-reduce:transition-none';
+const FADE = 'transition-opacity duration-300 motion-reduce:transition-none';
 
 function Connector({
   previous,
@@ -156,10 +158,9 @@ export function FlowDiagram({ flow }: { flow: Flow }): React.JSX.Element {
     <Scene
       caption={flow.caption}
       steps={flow.stages.map((stage) => stage.step)}
-      className="lg:-mx-6"
     >
       {(step) => (
-        <ol className="flex flex-col lg:flex-row lg:items-end">
+        <ol className="flex flex-col lg:flex-row lg:items-end lg:-mx-6">
           {flow.stages.map((stage, index) => (
             <li
               key={stage.id}

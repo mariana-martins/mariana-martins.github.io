@@ -30,6 +30,7 @@ export const CV = {
 export const PATHS = {
   home: '/',
   designSystem: '/projects/design-system/',
+  workingWithAgents: '/projects/working-with-ai-agents/',
   fitMySpace: '/projects/fit-my-space/',
   siteBuild: '/how-this-site-was-built/',
   notFound: '/404.html',

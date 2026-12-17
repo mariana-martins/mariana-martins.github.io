@@ -165,19 +165,26 @@ test.describe('case study scenes', () => {
     test.describe(`${path} with motion on`, () => {
       test.use({ reducedMotion: 'no-preference' });
 
-      test('plays while on screen, and stops when paused', async ({ page }) => {
+      test('waits for Play, pauses, and stops at the end', async ({ page }) => {
         await page.goto(path);
         const scene = page.locator('figure[data-step]').first();
-        await expect(scene).toHaveAttribute('data-step', '0');
-
         await scene.scrollIntoViewIfNeeded();
+        const last = (await scene.getAttribute('data-step')) ?? '';
+        // Longer than one step: nothing moves on its own
+        await page.waitForTimeout(2500);
+        await expect(scene).toHaveAttribute('data-step', last);
+
+        await scene.getByRole('button', { name: 'Play' }).click();
+        await expect(scene).toHaveAttribute('data-step', '1');
+        await scene.getByRole('button', { name: 'Pause' }).click();
+        await page.waitForTimeout(2500);
         await expect(scene).toHaveAttribute('data-step', '1');
 
-        await scene.getByRole('button', { name: 'Pause' }).click();
-        const paused = await scene.getAttribute('data-step');
-        // Longer than one step
-        await page.waitForTimeout(3600);
-        await expect(scene).toHaveAttribute('data-step', paused ?? '');
+        await scene.getByRole('button', { name: 'Play' }).click();
+        await expect(scene).toHaveAttribute('data-step', last, {
+          timeout: 15_000,
+        });
+        await expect(scene.getByRole('button', { name: 'Play' })).toBeVisible();
       });
 
       // Endless animations each hold a compositor layer, and scrolling flickers

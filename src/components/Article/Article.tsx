@@ -3,7 +3,7 @@ import React from 'react';
 import { CountUp } from '@components/CountUp/CountUp';
 
 import { cn } from '@/lib/cn';
-import type { CodeLine, FigureImage, Paragraph, Stat } from '@/types';
+import type { CodeLine, Figure, FigureImage, Paragraph, Stat } from '@/types';
 
 export function ArticleHeader({
   eyebrow,
@@ -21,14 +21,18 @@ export function ArticleHeader({
   return (
     <div
       className={cn(
-        'flex flex-col gap-4 pb-10',
+        'flex flex-col gap-8 pb-10',
         divider && 'border-b-dashed-custom',
       )}
     >
-      <p className="text-sm font-medium tracking-widest uppercase">{eyebrow}</p>
-      <h1 className="font-heading text-4xl md:text-5xl font-medium text-balance">
-        {title}
-      </h1>
+      <div className="flex flex-col gap-4">
+        <p className="text-sm font-medium tracking-widest uppercase">
+          {eyebrow}
+        </p>
+        <h1 className="font-heading text-4xl md:text-5xl font-medium text-balance">
+          {title}
+        </h1>
+      </div>
       <p className="text-lg/8 md:text-xl/9 max-w-[60ch] text-pretty">{lead}</p>
       {children}
     </div>
@@ -126,11 +130,23 @@ export function HighlightedCode({
   );
 }
 
+export function FigureCaption({
+  text,
+}: {
+  text: Paragraph;
+}): React.JSX.Element {
+  return (
+    <figcaption className="px-6 sm:px-16 text-sm text-center text-pretty">
+      <InlineText text={text} />
+    </figcaption>
+  );
+}
+
 export function CodeBlock({
   caption,
   lines,
 }: {
-  caption: string;
+  caption: Paragraph;
   lines: CodeLine[];
 }): React.JSX.Element {
   return (
@@ -148,7 +164,30 @@ export function CodeBlock({
           <HighlightedCode lines={lines} />
         </code>
       </pre>
-      <figcaption className="text-sm">{caption}</figcaption>
+      <FigureCaption text={caption} />
+    </figure>
+  );
+}
+
+/** A picture on its own, edge to edge: no frame, only rounded corners */
+export function PictureFigure({
+  figure: { image, caption },
+  isCover = false,
+}: {
+  figure: Figure;
+  isCover?: boolean;
+}): React.JSX.Element {
+  return (
+    <figure className="flex flex-col gap-3">
+      <img
+        src={image.src}
+        alt={image.alt}
+        width={image.width}
+        height={image.height}
+        loading={isCover ? 'eager' : 'lazy'}
+        className="block w-full h-auto rounded-2xl"
+      />
+      <FigureCaption text={caption} />
     </figure>
   );
 }
@@ -158,7 +197,7 @@ export function ImageFigure({
   caption,
 }: {
   images: FigureImage[];
-  caption: string;
+  caption: Paragraph;
 }): React.JSX.Element {
   return (
     <figure className="flex flex-col gap-2">
@@ -180,7 +219,7 @@ export function ImageFigure({
           />
         ))}
       </div>
-      <figcaption className="text-sm">{caption}</figcaption>
+      <FigureCaption text={caption} />
     </figure>
   );
 }

@@ -3,6 +3,7 @@ import type React from 'react';
 import {
   ArticleHeader,
   ArticleSection,
+  FigureCaption,
   Paragraphs,
   StatList,
 } from '@components/Article/Article';
@@ -42,7 +43,7 @@ function Screenshot({ src, alt, when }: ScreenshotProps): React.JSX.Element {
           className="block w-full h-auto"
         />
       </div>
-      <figcaption className="text-sm">The site in {when}</figcaption>
+      <FigureCaption text={`The site in ${when}`} />
     </figure>
   );
 }

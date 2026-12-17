@@ -11,6 +11,7 @@ const WCAG_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 
 const SUBPAGES = [
   '/projects/design-system/',
+  '/projects/working-with-ai-agents/',
   '/projects/fit-my-space/',
   '/how-this-site-was-built/',
   '/a-page-that-does-not-exist/',

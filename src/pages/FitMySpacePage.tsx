@@ -2,27 +2,23 @@ import type React from 'react';
 
 import {
   ArticleSection,
+  CodeBlock,
   ImageFigure,
   Paragraphs,
+  PictureFigure,
   StatList,
 } from '@components/Article/Article';
+import { BeforeAfter } from '@components/BeforeAfter/BeforeAfter';
 import { CaseStudyHeader } from '@components/CaseStudyHeader/CaseStudyHeader';
-import { ComparisonTable } from '@components/ComparisonTable/ComparisonTable';
-import { IconCards, type IconTile } from '@components/IconCards/IconCards';
 import { MigrationScene } from '@components/MigrationScene/MigrationScene';
 import { PageShell } from '@components/PageShell/PageShell';
-import { Puzzle, Route } from 'lucide-react';
+import { SearchUrl } from '@components/SearchUrl/SearchUrl';
 
 import { PROJECTS_CRUMB } from '@/constants';
 import { fitMySpace } from '@/data/pages/fitMySpace';
-import type { MigrationDecisionId } from '@/types';
+import { searchSchema } from '@/data/pages/snippets.generated';
 
-const { product, workflow, migration, localModels, quality } = fitMySpace;
-
-const decisionIcons: Record<MigrationDecisionId, IconTile> = {
-  'smart-components': { icon: Puzzle, tile: 'bg-purple-50' },
-  journeys: { icon: Route, tile: 'bg-warm-400' },
-};
+const { product, search, pictures, workflow, migration, quality } = fitMySpace;
 
 export default function FitMySpacePage(): React.JSX.Element {
   return (
@@ -38,6 +34,19 @@ export default function FitMySpacePage(): React.JSX.Element {
           />
         </ArticleSection>
 
+        <ArticleSection id={search.id} title={search.title}>
+          <Paragraphs paragraphs={search.paragraphs} />
+          <SearchUrl search={search.url} />
+          <Paragraphs paragraphs={search.validation} />
+          <CodeBlock caption={search.codeCaption} lines={searchSchema} />
+          <Paragraphs paragraphs={search.closing} />
+        </ArticleSection>
+
+        <ArticleSection id={pictures.id} title={pictures.title}>
+          <Paragraphs paragraphs={pictures.paragraphs} />
+          <PictureFigure figure={pictures.figure} />
+        </ArticleSection>
+
         <ArticleSection id={workflow.id} title={workflow.title}>
           <Paragraphs paragraphs={workflow.paragraphs} />
           <MigrationScene scene={workflow.scene} />
@@ -45,26 +54,14 @@ export default function FitMySpacePage(): React.JSX.Element {
 
         <ArticleSection id={migration.id} title={migration.title}>
           <Paragraphs paragraphs={migration.paragraphs} />
-          <ComparisonTable comparison={migration.plan} />
-          <IconCards
-            cards={migration.records.map((record) => ({
-              ...record,
-              ...decisionIcons[record.id],
-            }))}
-          />
-          <ComparisonTable comparison={migration.outcome} />
+          <BeforeAfter changes={migration.outcome} />
           <Paragraphs paragraphs={migration.closing} />
-        </ArticleSection>
-
-        <ArticleSection id={localModels.id} title={localModels.title}>
-          <Paragraphs paragraphs={localModels.paragraphs} />
-          <ComparisonTable comparison={localModels.tradeoffs} />
-          <ComparisonTable comparison={localModels.models} />
         </ArticleSection>
 
         <ArticleSection id={quality.id} title={quality.title}>
           <StatList stats={quality.stats} />
           <Paragraphs paragraphs={quality.paragraphs} />
+          <Paragraphs paragraphs={quality.closing} />
         </ArticleSection>
       </article>
     </PageShell>

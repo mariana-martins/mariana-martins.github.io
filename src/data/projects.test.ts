@@ -5,17 +5,18 @@ import { routes } from '@/routes';
 import { projects } from './projects';
 
 describe('projects', () => {
-  it('shows three, with the design system first, where the card is featured', () => {
+  it('shows four, with the design system first, where the card has the badge', () => {
     expect(projects.map((project) => project.id)).toEqual([
       'design-system',
+      'working-with-ai-agents',
       'fit-my-space',
       'accessibility-code-reviewer',
     ]);
   });
 
-  it('gives every smaller card a summary', () => {
-    for (const project of projects.slice(1)) {
-      expect(project.summary).toBeTruthy();
+  it('keeps every description short enough for a card', () => {
+    for (const { description } of projects) {
+      expect(description.length).toBeLessThanOrEqual(180);
     }
   });
 

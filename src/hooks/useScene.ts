@@ -1,10 +1,7 @@
 import { type RefObject, useEffect, useRef, useState } from 'react';
 
-import { prefersReducedMotion } from '@/lib/reducedMotion';
-
-const STEP_MS = 3200;
-/** The finished picture stays longer before the scene starts again */
-const LAST_STEP_MS = 5000;
+/** Long enough for one short line; the buttons are for reading slower */
+const STEP_MS = 2000;
 const VISIBLE_SHARE = 0.35;
 
 export interface Scene {
@@ -17,12 +14,11 @@ export interface Scene {
 }
 
 /**
- * Steps through a drawn scene while it is on screen. It renders finished, so
- * the prerendered page, reduced motion and no JavaScript all show the whole
- * picture. Timed steps, not looping CSS: an endless animation keeps a
- * compositor layer per part, and the page flickered while scrolling.
+ * Steps through a drawn scene once, when someone presses play. It renders
+ * finished, so it reads as a picture until then, and nothing repaints the page
+ * while it scrolls.
  */
-export function useScene(count: number): Scene {
+export function useScene(count: number, stepMs = STEP_MS): Scene {
   const ref = useRef<HTMLElement>(null);
   const [step, setStep] = useState(count - 1);
   const [isPlaying, setIsPlaying] = useState(false);
@@ -30,45 +26,40 @@ export function useScene(count: number): Scene {
 
   useEffect(() => {
     const element = ref.current;
-    if (
-      !element ||
-      prefersReducedMotion() ||
-      typeof IntersectionObserver === 'undefined'
-    ) {
+    if (!element || typeof IntersectionObserver === 'undefined') {
       return;
     }
-    let hasStarted = false;
     const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!hasStarted) {
-          hasStarted = true;
-          setStep(0);
-          setIsPlaying(true);
-        }
-        setIsVisible(entry.isIntersecting);
-      },
+      ([entry]) => setIsVisible(entry.isIntersecting),
       { threshold: VISIBLE_SHARE },
     );
     observer.observe(element);
     return () => observer.disconnect();
   }, []);
 
+  const last = count - 1;
+
   useEffect(() => {
     if (!isPlaying || !isVisible) {
       return;
     }
-    const timer = window.setTimeout(
-      () => setStep((current) => (current + 1) % count),
-      step === count - 1 ? LAST_STEP_MS : STEP_MS,
-    );
+    const timer = window.setTimeout(() => {
+      setStep(step + 1);
+      setIsPlaying(step + 1 < last);
+    }, stepMs);
     return () => window.clearTimeout(timer);
-  }, [count, isPlaying, isVisible, step]);
+  }, [isPlaying, isVisible, last, step, stepMs]);
 
   return {
     ref,
     step,
     isPlaying,
-    toggle: () => setIsPlaying((playing) => !playing),
+    toggle: () => {
+      if (!isPlaying && step === last) {
+        setStep(0);
+      }
+      setIsPlaying(!isPlaying);
+    },
     move: (by) => {
       setIsPlaying(false);
       setStep((current) => (current + by + count) % count);
