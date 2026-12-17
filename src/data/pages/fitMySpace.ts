@@ -99,7 +99,7 @@ export const fitMySpace: FitMySpaceCaseStudy = {
     ],
     scene: {
       caption:
-        'A sketch of the search page. Dashed parts are the first version of the app, and green parts are built from Nook UI.',
+        'A sketch of the search page. Dashed parts are the first version of the app, and green parts are built from Nook UI. The steps come from [the migration plan](https://github.com/mariana-martins/FitMySpace/blob/main/docs/migration-plan.md) and the Git history. For the models, I matched the dates with MLX-Serve’s usage log and my Claude Code sessions.',
       planTitle: 'From plan to live',
       modelsTitle: 'The models',
       models: [
@@ -125,13 +125,13 @@ export const fitMySpace: FitMySpaceCaseStudy = {
           id: 'drop-ins',
           task: 'Swap the drop-ins',
           text: 'Small parts first: breadcrumbs, badges, pagination.',
-          models: ['claude', 'qwen', 'swift', 'qwen-4'],
+          models: ['claude', 'qwen', 'swift'],
         },
         {
           id: 'forms',
           task: 'Replace the form controls',
           text: 'Then the search field, the buttons and the select.',
-          models: ['claude', 'qwen', 'swift', 'qwen-4'],
+          models: ['claude', 'qwen', 'swift'],
         },
         {
           id: 'page-parts',
@@ -143,13 +143,13 @@ export const fitMySpace: FitMySpaceCaseStudy = {
           id: 'layout',
           task: 'Move the layout',
           text: 'The page layout goes last.',
-          models: ['claude', 'qwen', 'swift', 'qwen-4'],
+          models: ['claude', 'qwen-4'],
         },
         {
           id: 'styles',
           task: 'Remove Tailwind',
           text: 'CSS Modules that read the tokens replace Tailwind.',
-          models: ['claude', 'qwen', 'swift', 'qwen-4'],
+          models: ['claude'],
         },
         {
           id: 'images',
