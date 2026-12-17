@@ -229,9 +229,7 @@ test.describe('case study scenes', () => {
 
 test('the email button in "Let’s talk" copies the address and says so', async ({
   page,
-  context,
 }) => {
-  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   await page.goto('/');
   const contact = page.getByRole('region', { name: 'Let’s talk' });
   // Matches both labels: the name changes on click
@@ -250,12 +248,18 @@ test('the email button in "Let’s talk" copies the address and says so', async 
       hasText: 'Email address copied to the clipboard',
     }),
   ).toHaveCount(1);
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toMatch(
-    /^\S+@\S+$/,
-  );
   await expect(contact.getByRole('button', { name: 'Copy email' })).toBeVisible(
     { timeout: 4000 },
   );
+
+  // Pasted, because WebKit never lets a page read the clipboard
+  await page.evaluate(() => {
+    const field = document.createElement('textarea');
+    document.body.append(field);
+    field.focus();
+  });
+  await page.keyboard.press('ControlOrMeta+V');
+  await expect(page.locator('body > textarea')).toHaveValue(/^\S+@\S+$/);
 });
 
 test.describe('header name scramble', () => {
@@ -280,11 +284,14 @@ test.describe('header name scramble', () => {
 
     // The visible frame; the hidden copies only reserve the space
     const shown = heading.locator('[data-scramble-display]');
-    await shown.hover();
+    await heading.hover();
     await expect(shown).toHaveText('I LOVE TIRAMISU');
     await expect(shown).toHaveText('Mariana Martins Menezes', {
       timeout: 4000,
     });
+    // Safari sends a late hover for a replaced node; the pointer hasn't moved
+    await page.waitForTimeout(600);
+    await expect(shown).toHaveText('Mariana Martins Menezes');
 
     expect(await heading.boundingBox()).toEqual(before);
     expect(

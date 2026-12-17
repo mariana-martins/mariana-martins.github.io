@@ -157,7 +157,7 @@ export const designSystem: DesignSystemCaseStudy = {
               id: 'storybook',
               icon: 'docs',
               title: 'Storybook',
-              detail: 'For people, and for agents through its MCP',
+              detail: 'For people, plus an MCP for agents',
               from: ['tokens', 'components'],
             },
             {

@@ -8,6 +8,7 @@ import { ThemeProvider } from '@/contexts/ThemeContext';
 import { designSystem } from '@/data/pages/designSystem';
 import { fitMySpace } from '@/data/pages/fitMySpace';
 import { workingWithAgents } from '@/data/pages/workingWithAgents';
+import { routes } from '@/routes';
 
 import DesignSystemPage from './DesignSystemPage';
 import FitMySpacePage from './FitMySpacePage';
@@ -91,6 +92,28 @@ describe.each(pages)('$name', ({ Page, h1 }) => {
     for (const link of screen.getAllByRole('link')) {
       if (link.getAttribute('target') === '_blank') {
         expect(link).toHaveAccessibleName(/opens in a new tab/);
+      }
+    }
+  });
+
+  it('leaves no link or code markup showing in the text', () => {
+    const { container } = renderPage();
+
+    // Code samples may contain either on purpose
+    container.querySelectorAll('pre').forEach((sample) => sample.remove());
+    expect(container.textContent).not.toMatch(/`|\]\(/);
+  });
+
+  it('links only to pages of this site that exist', () => {
+    renderPage();
+
+    const paths = routes.map((route) => route.path);
+    for (const link of screen.getAllByRole('link')) {
+      const href = link.getAttribute('href') ?? '';
+      if (href.startsWith('/') && !/\.\w+$/.test(href)) {
+        expect(paths).toContain(href.split('#')[0]);
+      } else {
+        expect(href).toMatch(/^(https:\/\/|mailto:|#|\/[^/]+\.\w+$)/);
       }
     }
   });

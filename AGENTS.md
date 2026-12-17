@@ -93,8 +93,10 @@ Playwright specs import `test` from `e2e/fixtures.ts`, which blocks it.
 
 - `npm run build:check`: types, ESLint, Stylelint and unit tests.
 - `npm run test:e2e`: builds, then measures contrast, focus, overflow and
-  hydration in a real browser, on desktop and mobile. Run it for any visual or
-  accessibility change: jsdom never sees colour.
+  hydration in Chromium and WebKit (the engine of Safari and of every iPhone
+  browser), on desktop and mobile. Run it for any visual, motion or
+  accessibility change: jsdom never sees colour. Don't drop a browser from
+  `playwright.config.ts` or skip a test in one to make a run pass.
 - `npm run size`: the gzipped budgets for HTML, JavaScript, CSS and fonts.
 - CI (`.github/workflows/ci.yml`) runs all of the above on every pull request;
   the site deploys only after CI passes on `master`.
