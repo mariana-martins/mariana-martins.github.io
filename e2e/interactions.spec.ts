@@ -1,3 +1,5 @@
+import type { Page } from '@playwright/test';
+
 import { expect, test } from './fixtures';
 
 const DRAWER_CHUNK = /\/assets\/MargotsPicksDrawer-[\w-]+\.js$/;
@@ -161,12 +163,37 @@ test.describe('stat cards', () => {
 test.describe('case study scenes', () => {
   const PAGES = ['/projects/design-system/', '/projects/fit-my-space/'];
 
+  // The design system's diagram only moves on wide screens
+  async function openScene(page: Page, path: string): Promise<void> {
+    if (path === '/projects/design-system/') {
+      await page.setViewportSize({ width: 1280, height: 800 });
+    }
+    await page.goto(path);
+  }
+
+  for (const width of [360, 768, 1023]) {
+    test(`the design system diagram is a still picture at ${width}px`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto('/projects/design-system/');
+      const scene = page.locator('figure[data-step]').first();
+      await scene.scrollIntoViewIfNeeded();
+
+      await expect(scene.getByText('Agent rules')).toBeVisible();
+      await expect(scene.getByRole('button')).toHaveCount(0);
+      await expect(scene.locator('svg.lucide-arrow-down:visible')).toHaveCount(
+        3,
+      );
+    });
+  }
+
   for (const path of PAGES) {
     test.describe(`${path} with motion on`, () => {
       test.use({ reducedMotion: 'no-preference' });
 
       test('waits for Play, pauses, and stops at the end', async ({ page }) => {
-        await page.goto(path);
+        await openScene(page, path);
         const scene = page.locator('figure[data-step]').first();
         await scene.scrollIntoViewIfNeeded();
         const last = (await scene.getAttribute('data-step')) ?? '';
@@ -194,7 +221,7 @@ test.describe('case study scenes', () => {
       test('leaves no animation running in the background', async ({
         page,
       }) => {
-        await page.goto(path);
+        await openScene(page, path);
         await page
           .locator('figure[data-step]')
           .first()
@@ -217,7 +244,7 @@ test.describe('case study scenes', () => {
     test(`${path} with reduced motion shows each scene finished, moved by hand`, async ({
       page,
     }) => {
-      await page.goto(path);
+      await openScene(page, path);
       const scene = page.locator('figure[data-step]').first();
       await scene.scrollIntoViewIfNeeded();
       const last = Number(await scene.getAttribute('data-step'));

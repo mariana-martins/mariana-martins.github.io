@@ -3,6 +3,7 @@ import type React from 'react';
 import { InlineText } from '@components/Article/Article';
 import { Scene } from '@components/Scene/Scene';
 import {
+  ArrowDown,
   BookOpen,
   Bot,
   Braces,
@@ -120,23 +121,11 @@ function Connector({
           })}
         </g>
       </svg>
-      <svg
+      <ArrowDown
+        size={18}
         aria-hidden="true"
-        viewBox="0 0 16 36"
-        className="lg:hidden w-4 h-9 self-center shrink-0"
-      >
-        <path
-          d="M8 0V36"
-          strokeWidth={1.5}
-          strokeDasharray="4 4"
-          className={planned}
-        />
-        <path
-          d="M8 0V36"
-          strokeWidth={2}
-          className={cn(drawn, FADE, drawnCount === 0 && 'opacity-0')}
-        />
-      </svg>
+        className="lg:hidden self-center my-2"
+      />
     </>
   );
 }
@@ -161,7 +150,7 @@ function Node({
       <span
         aria-hidden="true"
         className={cn(
-          'absolute -inset-px rounded-xl border-2 border-purple-100 dark:border-pink',
+          'hidden lg:block absolute -inset-px rounded-xl border-2 border-purple-100 dark:border-pink',
           FADE,
           !isCurrent && 'opacity-0',
         )}
@@ -186,8 +175,9 @@ function Node({
 }
 
 /**
- * Stages side by side on wide screens and stacked on narrow ones. The text is
- * real HTML, so it wraps, zooms and reads in order; the SVG only draws lines.
+ * Stages side by side on wide screens, where the lines draw themselves. Stacked,
+ * they are taller than a phone, so it stays a still picture. The text is real
+ * HTML, so it wraps, zooms and reads in order; the SVG only draws lines.
  */
 export function FlowDiagram({ flow }: { flow: Flow }): React.JSX.Element {
   const edges = flow.stages.map((stage, index) =>
@@ -199,6 +189,7 @@ export function FlowDiagram({ flow }: { flow: Flow }): React.JSX.Element {
       caption={flow.caption}
       steps={flow.stages.map((stage) => stage.step)}
       startMs={START_MS}
+      wideOnly
       // One line at a time, then a beat with the whole stage at rest
       beats={edges.map((lines) => lines.length + 1)}
     >
@@ -234,7 +225,7 @@ export function FlowDiagram({ flow }: { flow: Flow }): React.JSX.Element {
                   />
                 )}
                 <div className="flex flex-col gap-2 flex-1 min-w-0">
-                  <p className="text-xs font-medium tracking-widest uppercase lg:text-center">
+                  <p className="text-xs font-medium tracking-widest uppercase text-center">
                     {stage.label}
                   </p>
                   <ul className="grid gap-3 sm:auto-cols-fr sm:grid-flow-col lg:grid-flow-row lg:auto-cols-auto lg:auto-rows-fr lg:h-80">
