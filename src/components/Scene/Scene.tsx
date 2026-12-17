@@ -44,6 +44,7 @@ export function Scene({
   stepMs,
   startMs,
   beats,
+  wideOnly = false,
   children,
 }: {
   caption: Paragraph;
@@ -53,6 +54,8 @@ export function Scene({
   startMs?: number;
   /** Smaller moves inside each step; one each by default */
   beats?: number[];
+  /** No controls below `lg`, for a drawing that only moves on wide screens */
+  wideOnly?: boolean;
   children: (step: number, beat: number) => React.ReactNode;
 }): React.JSX.Element {
   const { ref, step, beat, isPlaying, toggle, move } = useScene(
@@ -65,7 +68,7 @@ export function Scene({
   return (
     <figure ref={ref} data-step={step} className="flex flex-col gap-4">
       {children(step, beat)}
-      <div className="flex flex-col gap-2">
+      <div className={cn('flex flex-col gap-2', wideOnly && 'hidden lg:flex')}>
         <div aria-hidden="true" className="flex gap-1">
           {steps.map((text, index) => (
             <span
