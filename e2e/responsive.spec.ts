@@ -2,6 +2,8 @@ import { expect, test } from './fixtures';
 
 const PAGES = [
   '/',
+  '/projects/design-system/',
+  '/projects/working-with-ai-agents/',
   '/projects/fit-my-space/',
   '/how-this-site-was-built/',
   '/a-page-that-does-not-exist/',

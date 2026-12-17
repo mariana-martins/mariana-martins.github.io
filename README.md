@@ -14,8 +14,9 @@ Personal site of a Frontend & Design Engineer in Melbourne.
   hash, today's date) go through `useSyncExternalStore`, and a test fails on
   any hydration mismatch.
 - **Accessibility measured, not assumed.** Playwright checks every page in
-  light and dark mode, on desktop and mobile: axe, text contrast measured on
-  the rendered pixels, and a 3:1 change for every focus indicator.
+  light and dark mode, on desktop and mobile, in Chromium and WebKit (Safari's
+  engine): axe, text contrast measured on the rendered pixels, and a 3:1 change
+  for every focus indicator.
 - **Small first visit.** About 100 kB of JavaScript (gzipped), self-hosted
   variable fonts, Margot's Picks loaded on demand, and a size budget in CI.
 - **No animation library.** CSS transitions and the Web Animations API, all

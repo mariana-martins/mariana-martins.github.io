@@ -138,6 +138,47 @@ describe('Projects', () => {
     ).toHaveAttribute('href', 'https://github.com/example/case');
   });
 
+  it("uses the project's own button text when it has one", () => {
+    render(
+      <ProjectCard
+        project={{
+          id: 'story',
+          title: 'Story Project',
+          description: 'A project told as a story.',
+          technologies: ['React'],
+          caseStudyPath: '/projects/story/',
+          caseStudyLabel: 'Read the story',
+        }}
+        isFeatured={false}
+      />,
+    );
+
+    expect(
+      screen.getByRole('link', { name: 'Read the story of Story Project' }),
+    ).toHaveAttribute('href', '/projects/story/');
+  });
+
+  it('links to the live app when a project has one', () => {
+    render(
+      <ProjectCard
+        project={{
+          id: 'app',
+          title: 'App Project',
+          description: 'A project you can open.',
+          technologies: ['React'],
+          appUrl: 'https://example.vercel.app/',
+        }}
+        isFeatured={false}
+      />,
+    );
+
+    expect(
+      screen.getByRole('link', {
+        name: 'Try the app for App Project (opens in a new tab)',
+      }),
+    ).toHaveAttribute('href', 'https://example.vercel.app/');
+  });
+
   it('leaves out the Storybook link when a project has none', () => {
     render(
       <ProjectCard
@@ -166,22 +207,21 @@ describe('Projects', () => {
     ).toHaveAttribute('href', '/how-this-site-was-built/');
   });
 
-  it('shows the one-line summary, not the full description, on smaller cards', () => {
+  it('collapses the tags after the third on every card', () => {
     render(
       <ProjectCard
         project={{
-          id: 'small',
-          title: 'Small Project',
-          description: 'The long description.',
-          summary: 'The one-line summary.',
-          technologies: ['React'],
-          githubUrl: 'https://github.com/example/small',
+          id: 'tags',
+          title: 'Tagged Project',
+          description: 'A project with many tags.',
+          technologies: ['React', 'TypeScript', 'Zod', 'MSW', 'Vitest'],
         }}
-        isFeatured={false}
+        isFeatured
       />,
     );
 
-    expect(screen.getByText('The one-line summary.')).toBeInTheDocument();
-    expect(screen.queryByText('The long description.')).not.toBeInTheDocument();
+    expect(screen.getByText('Featured')).toBeInTheDocument();
+    expect(screen.getByText('+2')).toBeInTheDocument();
+    expect(screen.getByText('MSW, Vitest')).toHaveClass('sr-only');
   });
 });

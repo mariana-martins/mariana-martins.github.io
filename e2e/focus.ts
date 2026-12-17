@@ -1,4 +1,5 @@
 import type { Page } from '@playwright/test';
+import { platform } from 'node:os';
 
 /**
  * Tabs through the page and diffs focused vs blurred screenshots; only pixels
@@ -13,6 +14,8 @@ export interface WeakFocusIndicator {
 
 const FOCUS_CHANGE_RATIO = 3;
 const MAX_TAB_STOPS = 80;
+/** Room around the element for the ring and its offset */
+const RING_MARGIN_PX = 16;
 
 const NO_TRANSITIONS_CSS = `
   *, *::before, *::after { transition: none !important; }
@@ -23,37 +26,66 @@ export async function findWeakFocusIndicators(
 ): Promise<WeakFocusIndicator[]> {
   const noTransitions = await page.addStyleTag({ content: NO_TRANSITIONS_CSS });
   const weak: WeakFocusIndicator[] = [];
+  const isWebKit = page.context().browser()?.browserType().name() === 'webkit';
+  // On a Mac, Safari's plain Tab skips links; Option+Tab visits them all
+  const tabKey = isWebKit && platform() === 'darwin' ? 'Alt+Tab' : 'Tab';
+  let visited = 0;
 
   for (let stop = 0; stop < MAX_TAB_STOPS; stop++) {
-    await page.keyboard.press('Tab');
+    await page.keyboard.press(tabKey);
 
-    const target = await page.evaluate(() => {
+    const target = await page.evaluate((margin) => {
       const active = document.activeElement;
       if (!active || active === document.body) {
         return null;
       }
-      const box = active.getBoundingClientRect();
+      // WebKit on Linux scrolls to the focused element late: measured too soon,
+      // it is still off screen
+      active.scrollIntoView({ block: 'center', behavior: 'instant' });
+      // A link that wraps has one box, and one ring, per line
+      const boxes = [...active.getClientRects()];
       const name =
         active.getAttribute('aria-label') ??
         active.textContent?.trim().replace(/\s+/g, ' ').slice(0, 40) ??
         '';
+      const bounds = active.getBoundingClientRect();
+      const left = Math.max(0, Math.floor(bounds.left - margin));
+      const top = Math.max(0, Math.floor(bounds.top - margin));
       return {
+        // Only the area around the element: whole screenshots time out in CI
+        clip: {
+          x: left,
+          y: top,
+          width: Math.min(window.innerWidth, bounds.right + margin) - left,
+          height: Math.min(window.innerHeight, bounds.bottom + margin) - top,
+        },
         element: `${active.tagName.toLowerCase()}: ${name}`,
-        requiredPixels: Math.round(2 * (box.width + box.height)),
+        // Rings on neighbouring lines overlap, so never more than one ring
+        // around the whole element
+        requiredPixels: Math.round(
+          Math.min(
+            boxes.reduce((sum, box) => sum + 2 * (box.width + box.height), 0),
+            2 * (bounds.width + bounds.height),
+          ),
+        ),
       };
-    });
+    }, RING_MARGIN_PX);
 
     if (target === null) {
       break;
     }
+    visited++;
+    const { clip, ...indicator } = target;
 
     const focused = await page.screenshot({
+      clip,
       scale: 'css',
       animations: 'disabled',
     });
     const active = await page.evaluateHandle(() => document.activeElement);
     await active.evaluate((element) => (element as HTMLElement).blur());
     const blurred = await page.screenshot({
+      clip,
       scale: 'css',
       animations: 'disabled',
     });
@@ -66,12 +98,29 @@ export async function findWeakFocusIndicators(
       ratio: FOCUS_CHANGE_RATIO,
     });
 
-    if (changedPixels < target.requiredPixels) {
-      weak.push({ ...target, changedPixels });
+    if (changedPixels < indicator.requiredPixels) {
+      weak.push({ ...indicator, changedPixels });
     }
   }
 
   await noTransitions.evaluate((element) => (element as Element).remove());
+
+  // Without this, a browser whose Tab key skips links would pass unchecked
+  const focusable = await page.evaluate(
+    () =>
+      [
+        ...document.querySelectorAll(
+          'a[href], button, summary, [tabindex="0"]',
+        ),
+      ].filter(
+        (element) => element.checkVisibility() && !element.closest('[inert]'),
+      ).length,
+  );
+  if (visited < focusable) {
+    throw new Error(
+      `Tab reached ${visited} of ${focusable} focusable elements`,
+    );
+  }
   return weak;
 }
 

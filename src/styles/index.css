@@ -10,6 +10,7 @@
   --font-heading: 'Fredoka Variable', ui-sans-serif, system-ui, sans-serif;
   --font-body: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
 
+  --color-blue-25: color-mix(in oklab, var(--color-blue-50) 50%, white);
   --color-blue-50: hsl(205 36% 87%);
   --color-blue-100: hsl(200 57% 84%);
   --color-blue-200: hsl(205 92% 36%);
@@ -29,6 +30,7 @@
   --color-warm-500: hsl(35 86% 69%);
   --color-warm-600: hsl(38 90% 30%);
 
+  --color-green-25: color-mix(in oklab, var(--color-green-50) 50%, white);
   --color-green-50: hsl(168 37% 85%);
   --color-green-100: hsl(168 45% 65%);
   --color-green-200: hsl(168 60% 50%);
@@ -37,6 +39,8 @@
 
   --color-purple-25: color-mix(in oklab, var(--color-purple-50) 50%, white);
   --color-purple-50: hsl(325 34% 87%);
+  /* Lines in the diagrams: the softest that keeps 3:1 on the light panel */
+  --color-purple-100: hsl(325 38% 55%);
   --color-purple-200: hsl(325 74% 42%);
 
   --color-text-primary: var(--color-blue-300);
@@ -312,6 +316,8 @@
 
   body {
     background: var(--bg-gradient-light);
+    /* What shows while fast scrolling waits for paint */
+    background-color: var(--color-blue-50);
     position: relative;
     min-height: 100vh;
     isolation: isolate; /* Ensures z-index context */
@@ -327,6 +333,7 @@
 
   .dark body {
     background: var(--bg-gradient-dark);
+    background-color: var(--color-indigo-50);
   }
 
   body,
@@ -361,9 +368,10 @@
   @apply text-text-primary dark:text-text-primary-dark;
 }
 
-/* The one look for every section h2 */
+/* The one look for every section h2. No ring: links move focus here, and Safari
+   would draw the browser's own around the title after a mouse click too */
 @utility section-heading {
-  @apply font-heading text-2xl md:text-3xl font-medium;
+  @apply font-heading text-2xl md:text-3xl font-medium focus:outline-none;
 }
 
 /* One burst per mount; every piece is placed by its nth-child, no JS values */
@@ -445,13 +453,24 @@
   @apply border-pink/30 dark:border-blue-100/30;
 }
 
+/* Figures and cards in the articles. White, because bg-soft's peach turns grey
+   over the blue part of the page */
+@utility figure-panel {
+  @apply border bg-white/50 border-white/80;
+  @variant dark {
+    @apply bg-indigo-50/30 border-blue-100/30;
+  }
+}
+
 /* The dashed timeline rail and accent outlines */
 @utility border-accent {
   @apply border-pink/60 dark:border-blue-100/50;
 }
 
+/* No backdrop blur: a page-tall blurred layer outgrows the GPU's texture limit,
+   and the background behind it is a smooth gradient anyway */
 @utility glass-panel {
-  @apply bg-white/50 backdrop-blur-md supports-backdrop-filter:bg-white/40;
+  @apply bg-white/40;
   @apply ring-1 ring-slate-900/10 shadow-lg;
   @variant dark {
     @apply bg-white/10 ring-white/10 shadow-black/20;
@@ -625,6 +644,15 @@
 
   .clip-path-diagonal {
     clip-path: polygon(60% 0, 100% 0, 100% 100%, 0 100%);
+  }
+
+  /* One big circle and the small ones around it: me and the agents */
+  .mask-team {
+    mask:
+      radial-gradient(circle at 78% 20%, #000 39%, #0000 40%),
+      radial-gradient(circle at 18% 22%, #000 11%, #0000 12%),
+      radial-gradient(circle at 34% 68%, #000 14%, #0000 15%),
+      radial-gradient(circle at 82% 84%, #000 9%, #0000 10%);
   }
 
   .shape-blob {

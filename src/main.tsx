@@ -1,3 +1,5 @@
+import { flushSync } from 'react-dom';
+
 import ReactDOM from 'react-dom/client';
 
 import { Root } from '@/Root';
@@ -35,7 +37,11 @@ async function start(root: HTMLElement): Promise<void> {
   if (root.hasChildNodes()) {
     ReactDOM.hydrateRoot(root, <Root page={Page} />);
   } else {
-    ReactDOM.createRoot(root).render(<Root page={Page} />);
+    flushSync(() => ReactDOM.createRoot(root).render(<Root page={Page} />));
+    // The browser looked for the #section while the root was still empty
+    if (window.location.hash) {
+      window.location.replace(window.location.href);
+    }
   }
 }
 

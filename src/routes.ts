@@ -23,10 +23,24 @@ export const routes: Route[] = [
     load: () => Promise.resolve({ default: App }),
   },
   {
+    path: PATHS.designSystem,
+    title: `Nook UI Design System case study | ${SITE_NAME}`,
+    description:
+      'How Nook UI was built: three tiers of design tokens, components with accessibility enforced by the types, checks that catch mistakes early, and five steps for starting a design system today.',
+    load: () => import('@/pages/DesignSystemPage'),
+  },
+  {
+    path: PATHS.workingWithAgents,
+    title: `Working with AI agents | ${SITE_NAME}`,
+    description:
+      'How I build a design system with cloud and local AI models: who does what, better prompts for small models, rules in AGENTS.md, and docs tested on an agent that has never seen the project.',
+    load: () => import('@/pages/WorkingWithAgentsPage'),
+  },
+  {
     path: PATHS.fitMySpace,
     title: `Fit My Space case study | ${SITE_NAME}`,
     description:
-      'How Fit My Space was built: a three-tier design token pipeline with Style Dictionary, Radix-based components with accessibility enforced by the types, and an app that moved onto the design system one component at a time, then off Tailwind.',
+      'How Fit My Space moved onto its design system one component at a time: a migration run from a Markdown plan with Claude Code, and local language and image models on MLX-Serve.',
     load: () => import('@/pages/FitMySpacePage'),
   },
   {
