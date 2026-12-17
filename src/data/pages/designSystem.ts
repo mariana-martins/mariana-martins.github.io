@@ -44,7 +44,7 @@ export const designSystem: DesignSystemCaseStudy = {
       'At first I asked about one topic at a time. Then I changed the question: “What if we decide everything before touching the code?” From there, the chat became a planning session. We worked through the token architecture, the folder structure and the rules for component APIs, and it all went into a `PLANNING.md` file before any code was written.',
       'The plan also said who would do what. Antigravity, a coding agent, would generate the first tier of tokens, the raw values. I kept the other two tiers for myself, because they decide what a colour means and where it is used, and I wanted to make those calls.',
       'Styling was my call too. Gemini suggested several options, and I chose Tailwind because I wanted more experience with it. Then I noticed that Tailwind had already made its own choices about type, spacing and colour, and I was busy making mine. It also left the rules loose. What would stop a developer, a year from now, from using a Tailwind text class instead of the typography the design system offers? Nothing. I could have replaced Tailwind’s theme with my tokens, but one-off values like `text-[13px]` would still get through without another lint rule.',
-      'CSS Modules don’t bring opinions of their own, so the design tokens can set the rules, and a linter can check that they are followed. The design system moved over in June, and the app followed in December.',
+      `CSS Modules don’t bring opinions of their own, so the design tokens can set the rules, and a linter can check that they are followed. The design system moved over in June, and [Fit My Space](${PATHS.fitMySpace}), the app built on it, followed in December.`,
     ],
     comic: {
       lines: [
@@ -179,7 +179,7 @@ export const designSystem: DesignSystemCaseStudy = {
       ],
     },
     closing: [
-      'Then a real product puts it to work. Fit My Space, my search app for home organisation products, was the first one built on Nook UI. When the app needs something the system doesn’t have, the change is made in Nook UI first, in a pull request of its own.',
+      'Then a real product puts it to work. Fit My Space, my search app for home organisation products, was the first one built on Nook UI, and you can [try a search in the live app](https://fitmyspace.vercel.app/). When the app needs something the system doesn’t have, the change is made in Nook UI first, in a pull request of its own.',
     ],
   },
   tokens: {

@@ -57,13 +57,13 @@ describe('data object', () => {
         expect(project).toHaveProperty('title');
         expect(project).toHaveProperty('description');
         expect(project).toHaveProperty('technologies');
-        expect(project).toHaveProperty('githubUrl');
+        // Something to open: its code, its case study or both
+        expect(project.githubUrl ?? project.caseStudyPath).toBeTruthy();
 
         expect(typeof project.id).toBe('string');
         expect(typeof project.title).toBe('string');
         expect(typeof project.description).toBe('string');
         expect(Array.isArray(project.technologies)).toBe(true);
-        expect(typeof project.githubUrl).toBe('string');
       });
     });
 

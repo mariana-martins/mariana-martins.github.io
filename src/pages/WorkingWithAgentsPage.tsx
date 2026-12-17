@@ -16,7 +16,8 @@ import { PROJECTS_CRUMB } from '@/constants';
 import { agentRules, testBrief } from '@/data/pages/snippets.generated';
 import { workingWithAgents } from '@/data/pages/workingWithAgents';
 
-const { models, jobs, prompts, rules, docs, docsTest } = workingWithAgents;
+const { intro, models, jobs, prompts, rules, docs, docsTest } =
+  workingWithAgents;
 
 export default function WorkingWithAgentsPage(): React.JSX.Element {
   return (
@@ -25,6 +26,10 @@ export default function WorkingWithAgentsPage(): React.JSX.Element {
     >
       <article>
         <CaseStudyHeader intro={workingWithAgents} />
+
+        <ArticleSection id={intro.id} title={intro.title}>
+          <Paragraphs paragraphs={intro.paragraphs} />
+        </ArticleSection>
 
         <ArticleSection id={models.id} title={models.title}>
           <Paragraphs paragraphs={models.paragraphs} />

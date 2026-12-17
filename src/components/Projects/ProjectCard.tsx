@@ -21,11 +21,11 @@ const projectDecorations: Record<
   string,
   {
     shape: 'blob' | 'wave' | 'diagonal';
-    color: 'violet' | 'blue' | 'green';
+    color: 'violet' | 'blue' | 'green' | 'yellow';
   }
 > = {
   'design-system': { shape: 'blob', color: 'violet' },
-  'working-with-ai-agents': { shape: 'blob', color: 'blue' },
+  'working-with-ai-agents': { shape: 'blob', color: 'yellow' },
   'fit-my-space': { shape: 'diagonal', color: 'green' },
   'accessibility-code-reviewer': { shape: 'wave', color: 'blue' },
 };
@@ -71,7 +71,7 @@ export function ProjectCard({
     shape: 'blob' as const,
     color: 'violet' as const,
   };
-  const { caseStudyPath } = project;
+  const { caseStudyPath, caseStudyLabel = 'Read the case study' } = project;
 
   return (
     <Card
@@ -130,7 +130,7 @@ export function ProjectCard({
       <div className="relative z-10 flex flex-col items-start gap-1 pt-4 mt-auto">
         {caseStudyPath !== undefined && (
           <ButtonLink href={caseStudyPath} className="group/cta">
-            Read the case study
+            {caseStudyLabel}
             <ArrowRight
               size={16}
               aria-hidden="true"
@@ -139,7 +139,8 @@ export function ProjectCard({
             <span className="sr-only"> of {project.title}</span>
           </ButtonLink>
         )}
-        <div className="flex flex-wrap gap-x-4">
+        {/* Kept even when empty, so the buttons in a row line up */}
+        <div className="flex flex-wrap gap-x-4 lg:min-h-11">
           {project.appUrl && (
             <ExternalCardLink
               href={project.appUrl}

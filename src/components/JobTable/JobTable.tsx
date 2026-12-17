@@ -55,7 +55,7 @@ export function JobTable({
             key={job}
             role="row"
             className={cn(
-              'grid gap-3 items-center p-4 rounded-xl bg-soft border border-soft',
+              'grid gap-3 items-center p-4 rounded-xl figure-panel',
               'md:grid-cols-[9rem_8.5rem_1fr]',
             )}
           >

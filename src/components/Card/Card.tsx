@@ -126,7 +126,7 @@ const CardFooter = React.forwardRef<HTMLDivElement, CardFooterProps>(
 CardFooter.displayName = 'CardFooter';
 
 type DecorationShape = 'blob' | 'wave' | 'diagonal';
-type DecorationColor = 'violet' | 'blue' | 'green' | 'pink';
+type DecorationColor = 'violet' | 'blue' | 'green' | 'pink' | 'yellow';
 
 const decorationShapes: Record<DecorationShape, string> = {
   blob: 'clip-path-blob',
@@ -139,6 +139,7 @@ const decorationColors: Record<DecorationColor, string> = {
   blue: 'bg-gradient-to-br from-highlight-blue to-blue-100',
   green: 'bg-gradient-to-br from-highlight-green to-green-50',
   pink: 'bg-gradient-to-br from-highlight-red to-pink',
+  yellow: 'bg-gradient-to-br from-highlight-yellow to-warm-400',
 };
 
 export interface CardDecorationProps extends React.HTMLAttributes<HTMLDivElement> {

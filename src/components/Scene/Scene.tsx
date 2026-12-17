@@ -63,7 +63,7 @@ export function Scene({
               className={cn(
                 'h-1 flex-1 rounded-full transition-colors duration-300 motion-reduce:transition-none',
                 index <= step
-                  ? 'bg-purple-200 dark:bg-pink'
+                  ? 'bg-purple-100 dark:bg-pink'
                   : 'bg-text-primary/20 dark:bg-text-primary-dark/25',
               )}
             />

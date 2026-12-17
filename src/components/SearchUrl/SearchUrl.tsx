@@ -16,7 +16,7 @@ export function SearchUrl({
   const query = parts.map(({ name, value }) => `${name}=${value}`).join('&');
   return (
     <figure className="flex flex-col gap-3">
-      <div className="flex flex-col gap-4 p-5 rounded-2xl bg-soft border border-soft">
+      <div className="flex flex-col gap-4 p-5 rounded-2xl figure-panel">
         <a
           href={`https://${origin}/?${query}`}
           target="_blank"

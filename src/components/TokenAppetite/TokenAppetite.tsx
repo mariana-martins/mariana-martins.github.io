@@ -48,17 +48,11 @@ export function TokenAppetite({
 }): React.JSX.Element {
   return (
     <figure className="flex flex-col gap-3">
-      <div className="flex flex-col gap-2 p-5 rounded-2xl bg-soft border border-soft text-sm font-medium">
+      <div className="flex flex-col gap-2 p-5 rounded-2xl figure-panel text-sm font-medium">
         <p>{read.label}</p>
-        <Dots
-          count={read.count}
-          className="text-green-400 dark:text-green-100"
-        />
+        <Dots count={read.count} className="text-green-100" />
         <p className="pt-2">{written.label}</p>
-        <Dots
-          count={written.count}
-          className="text-purple-200 dark:text-pink"
-        />
+        <Dots count={written.count} className="text-pink" />
       </div>
       <FigureCaption text={caption} />
     </figure>

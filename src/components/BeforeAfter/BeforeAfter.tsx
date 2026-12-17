@@ -29,7 +29,7 @@ export function BeforeAfter({
           <tr
             key={what}
             role="row"
-            className="grid sm:grid-cols-3 gap-3 items-center p-4 rounded-xl bg-soft border border-soft"
+            className="grid sm:grid-cols-3 gap-3 items-center p-4 rounded-xl figure-panel"
           >
             <th
               role="rowheader"
@@ -49,7 +49,7 @@ export function BeforeAfter({
             </td>
             <td
               role="cell"
-              className="h-full px-4 py-2.5 rounded-xl bg-green-50 text-text-primary text-sm/6 font-medium"
+              className="h-full px-4 py-2.5 rounded-xl bg-green-50/70 dark:bg-green-50 text-text-primary text-sm/6 font-medium"
             >
               <span aria-hidden="true" className="block text-xs font-medium">
                 After

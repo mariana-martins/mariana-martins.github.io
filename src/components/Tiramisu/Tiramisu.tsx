@@ -14,7 +14,7 @@ export function Tiramisu({
 }): React.JSX.Element {
   return (
     <figure className="flex flex-col gap-3">
-      <div className="grid sm:grid-cols-2 gap-4 p-5 rounded-2xl bg-blue-50 text-text-primary">
+      <div className="grid sm:grid-cols-2 gap-4 p-5 rounded-2xl bg-blue-25 dark:bg-blue-50 text-text-primary">
         <TiramisuSlice />
         <ul className="grid grid-rows-3 gap-3 sm:gap-0">
           {layers.map(({ ingredient, tier, text }) => (

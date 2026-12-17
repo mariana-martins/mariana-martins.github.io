@@ -138,6 +138,26 @@ describe('Projects', () => {
     ).toHaveAttribute('href', 'https://github.com/example/case');
   });
 
+  it("uses the project's own button text when it has one", () => {
+    render(
+      <ProjectCard
+        project={{
+          id: 'story',
+          title: 'Story Project',
+          description: 'A project told as a story.',
+          technologies: ['React'],
+          caseStudyPath: '/projects/story/',
+          caseStudyLabel: 'Read the story',
+        }}
+        isFeatured={false}
+      />,
+    );
+
+    expect(
+      screen.getByRole('link', { name: 'Read the story of Story Project' }),
+    ).toHaveAttribute('href', '/projects/story/');
+  });
+
   it('links to the live app when a project has one', () => {
     render(
       <ProjectCard

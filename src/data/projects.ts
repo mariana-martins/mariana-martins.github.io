@@ -37,8 +37,8 @@ export const projects: Project[] = [
       'Storybook MCP',
       'Figma MCP',
     ],
-    githubUrl: 'https://github.com/mariana-martins/FitMySpace',
     caseStudyPath: PATHS.workingWithAgents,
+    caseStudyLabel: 'Read the story',
   },
   {
     id: 'fit-my-space',

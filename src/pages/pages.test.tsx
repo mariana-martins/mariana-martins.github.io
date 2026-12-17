@@ -154,6 +154,20 @@ describe('Design system case study', () => {
     expect(link).not.toHaveAttribute('target');
   });
 
+  it('links to Fit My Space where the text brings it up', () => {
+    renderCaseStudy(DesignSystemPage);
+
+    expect(screen.getByRole('link', { name: 'Fit My Space' })).toHaveAttribute(
+      'href',
+      '/projects/fit-my-space/',
+    );
+    expect(
+      screen.getByRole('link', {
+        name: 'try a search in the live app (opens in a new tab)',
+      }),
+    ).toHaveAttribute('href', 'https://fitmyspace.vercel.app/');
+  });
+
   it('walks a token through all three tiers in order', () => {
     renderCaseStudy(DesignSystemPage);
 

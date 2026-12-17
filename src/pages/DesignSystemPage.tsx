@@ -61,7 +61,7 @@ function TokenFlow(): React.JSX.Element {
             {index > 0 && <ArrowDown size={18} aria-hidden="true" />}
             <div
               className={
-                'w-full flex flex-col gap-1.5 p-4 rounded-xl bg-soft border border-soft'
+                'w-full flex flex-col gap-1.5 p-4 rounded-xl figure-panel'
               }
             >
               <p className="text-xs font-medium tracking-widest uppercase">

@@ -10,6 +10,7 @@
   --font-heading: 'Fredoka Variable', ui-sans-serif, system-ui, sans-serif;
   --font-body: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
 
+  --color-blue-25: color-mix(in oklab, var(--color-blue-50) 50%, white);
   --color-blue-50: hsl(205 36% 87%);
   --color-blue-100: hsl(200 57% 84%);
   --color-blue-200: hsl(205 92% 36%);
@@ -29,6 +30,7 @@
   --color-warm-500: hsl(35 86% 69%);
   --color-warm-600: hsl(38 90% 30%);
 
+  --color-green-25: color-mix(in oklab, var(--color-green-50) 50%, white);
   --color-green-50: hsl(168 37% 85%);
   --color-green-100: hsl(168 45% 65%);
   --color-green-200: hsl(168 60% 50%);
@@ -37,6 +39,8 @@
 
   --color-purple-25: color-mix(in oklab, var(--color-purple-50) 50%, white);
   --color-purple-50: hsl(325 34% 87%);
+  /* Lines in the diagrams: the softest that keeps 3:1 on the light panel */
+  --color-purple-100: hsl(325 38% 55%);
   --color-purple-200: hsl(325 74% 42%);
 
   --color-text-primary: var(--color-blue-300);
@@ -446,6 +450,15 @@
 
 @utility border-soft {
   @apply border-pink/30 dark:border-blue-100/30;
+}
+
+/* Figures and cards in the articles. White, because bg-soft's peach turns grey
+   over the blue part of the page */
+@utility figure-panel {
+  @apply border bg-white/50 border-white/80;
+  @variant dark {
+    @apply bg-indigo-50/30 border-blue-100/30;
+  }
 }
 
 /* The dashed timeline rail and accent outlines */

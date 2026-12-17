@@ -56,7 +56,7 @@ export function ReviewComic({ comic }: { comic: Comic }): React.JSX.Element {
       <div
         className={cn(
           'relative grid sm:grid-cols-2 items-end gap-x-4 px-5 pt-6 rounded-2xl overflow-hidden',
-          'bg-blue-50 text-text-primary',
+          'bg-purple-25 dark:bg-blue-50 text-text-primary',
         )}
       >
         <ol
@@ -71,7 +71,7 @@ export function ReviewComic({ comic }: { comic: Comic }): React.JSX.Element {
                 'max-w-[85%] px-4 py-2.5 rounded-2xl',
                 line.from === 'margot'
                   ? 'self-start bg-white rounded-bl-sm font-medium'
-                  : 'self-end bg-warm-400 rounded-br-sm',
+                  : 'self-end bg-warm-300 dark:bg-warm-400 rounded-br-sm',
                 state === 'waiting' && 'invisible',
                 isPlaying && 'animate-swap-in',
               )}

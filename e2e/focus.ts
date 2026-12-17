@@ -32,14 +32,17 @@ export async function findWeakFocusIndicators(
       if (!active || active === document.body) {
         return null;
       }
-      const box = active.getBoundingClientRect();
+      // A link that wraps has one box, and one ring, per line
+      const boxes = [...active.getClientRects()];
       const name =
         active.getAttribute('aria-label') ??
         active.textContent?.trim().replace(/\s+/g, ' ').slice(0, 40) ??
         '';
       return {
         element: `${active.tagName.toLowerCase()}: ${name}`,
-        requiredPixels: Math.round(2 * (box.width + box.height)),
+        requiredPixels: Math.round(
+          boxes.reduce((sum, box) => sum + 2 * (box.width + box.height), 0),
+        ),
       };
     });
 

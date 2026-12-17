@@ -23,7 +23,7 @@ export function IconCards({ cards }: { cards: IconCard[] }): React.JSX.Element {
       {cards.map(({ id, icon: Icon, tile, title, text }) => (
         <li
           key={id}
-          className="flex flex-col gap-3 p-5 rounded-xl bg-soft border border-soft"
+          className="flex flex-col gap-3 p-5 rounded-xl figure-panel"
         >
           <div className="flex items-center gap-3">
             <span

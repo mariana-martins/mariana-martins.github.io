@@ -63,7 +63,7 @@ export function MargotAtWork({
         <ellipse cx={490} cy={258} rx={13} ry={20} />
         <path d="M372 290C380 282 412 282 418 292C422 306 408 320 396 320C384 320 368 306 372 290Z" />
       </g>
-      <g strokeWidth={9} stroke="var(--color-purple-200)">
+      <g strokeWidth={9} stroke="var(--color-purple-100)">
         <circle cx={352} cy={258} r={44} />
         <circle cx={476} cy={260} r={44} />
         <path d="M396 252C406 242 422 242 432 252M520 252L600 236M308 252L276 244" />

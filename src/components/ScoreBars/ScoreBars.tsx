@@ -5,7 +5,7 @@ import type { ScoreCard } from '@/types';
 /** A bar per score: solid for the first one, accented for what it gained */
 export function ScoreBars({ card }: { card: ScoreCard }): React.JSX.Element {
   return (
-    <figure className="flex flex-col gap-4 p-5 sm:p-6 rounded-2xl bg-soft border border-soft">
+    <figure className="flex flex-col gap-4 p-5 sm:p-6 rounded-2xl figure-panel">
       <figcaption className="text-base font-semibold">
         {card.caption}
       </figcaption>
@@ -20,14 +20,14 @@ export function ScoreBars({ card }: { card: ScoreCard }): React.JSX.Element {
             </p>
             <span
               aria-hidden="true"
-              className="flex h-2.5 rounded-full overflow-hidden bg-text-primary/20 dark:bg-text-primary-dark/25"
+              className="flex h-2.5 rounded-full overflow-hidden bg-text-primary/10 dark:bg-text-primary-dark/25"
             >
               <span
-                className="bg-green-400 dark:bg-green-100"
+                className="bg-green-100"
                 style={{ width: `${(before / outOf) * 100}%` }}
               />
               <span
-                className="bg-purple-200 dark:bg-pink"
+                className="bg-pink"
                 style={{ width: `${((after - before) / outOf) * 100}%` }}
               />
             </span>

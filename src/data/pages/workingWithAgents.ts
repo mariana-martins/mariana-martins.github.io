@@ -2,7 +2,7 @@ import { PATHS } from '@/constants';
 import type { AgentsCaseStudy } from '@/types';
 
 export const workingWithAgents: AgentsCaseStudy = {
-  eyebrow: 'Case study',
+  eyebrow: 'Behind the scenes',
   title: 'Working with AI agents',
   lead: 'Nook UI, my React design system, is built with a small team of AI agents. Some run in the cloud, some on my own Mac. I write the rules and check what comes back. This is the story of how we learned to work together.',
   role: 'Planning, rules, prompts and the final review',
@@ -15,11 +15,20 @@ export const workingWithAgents: AgentsCaseStudy = {
       href: 'https://github.com/mariana-martins/FitMySpace/blob/main/AGENTS.md',
     },
   ],
+  intro: {
+    id: 'intro',
+    title: 'From one chat to a small team',
+    paragraphs: [
+      `Nook UI is a React design system, and [Fit My Space](${PATHS.fitMySpace}), a search app for home organisation products, is built on it. Both are one-person projects, at least on paper.`,
+      'It started small, with me asking Gemini one question after another. Then a coding agent generated the first tokens, and by November agents were helping me build most of the components. Somewhere along the way I stopped asking questions and started handing out jobs.',
+      'Working with agents turned out to be a lot like working with people. They do better when each job goes to the right one, when the brief is clear, and when the rules are written down where everyone can find them. And someone still has to check the result. This page covers all of it, from picking a model to testing the docs on an agent that has never seen the project.',
+    ],
+  },
   models: {
     id: 'models',
     title: 'Choosing the right model for each task',
     paragraphs: [
-      'No single model is the best at everything, so I split the work by what each one does well. Antigravity and Claude both help me plan. Most of the design system’s `PLANNING.md` came from Antigravity, because I like the way it approaches a plan, and Claude added to it as the system grew. Claude, these days Opus 5.5, also writes most of the documentation and reviews the code. Smaller models, running on my own Mac, write many of the first drafts.',
+      'No single model is the best at everything, so I split the work by what each one does well. Antigravity and Claude both help me plan. Most of the design system’s written plan, `PLANNING.md`, came from Antigravity, because I like the way it approaches a plan, and Claude added to it as the system grew. Claude, these days Opus 5.5, also writes most of the documentation and reviews the code. Smaller models, running on my own Mac, write many of the first drafts.',
       'The split saves tokens, too. Before an agent writes a single line, it reads the plan, the docs, the existing code and its tests, and a cloud model counts every word of it. When a local model does that reading, there is no token bill. That leaves more of Claude’s budget for the planning, the documentation and the reviews.',
     ],
     appetite: {

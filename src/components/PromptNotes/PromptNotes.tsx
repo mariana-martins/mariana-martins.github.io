@@ -13,11 +13,11 @@ export function PromptNotes({
   const heading = 'font-heading text-lg font-medium';
   return (
     <div className="grid gap-4 md:grid-cols-2">
-      <div className={cn(note, 'bg-warm-400')}>
+      <div className={cn(note, 'bg-warm-300 dark:bg-warm-400')}>
         <p className={heading}>{before.title}</p>
         <p className="text-base/7">“{before.text}”</p>
       </div>
-      <div className={cn(note, 'bg-green-50')}>
+      <div className={cn(note, 'bg-green-25 dark:bg-green-50')}>
         <p className={heading}>{after.title}</p>
         <dl className="flex flex-col gap-3 text-base/7">
           {after.parts.map(({ label, text }) => (

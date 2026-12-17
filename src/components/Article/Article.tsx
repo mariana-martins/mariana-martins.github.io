@@ -81,8 +81,7 @@ export function StatList({ stats }: { stats: Stat[] }): React.JSX.Element {
           key={stat.label}
           className={cn(
             'flex flex-col items-center justify-center gap-1 p-4 rounded-xl text-center',
-            'bg-soft',
-            'border border-soft',
+            'figure-panel',
           )}
         >
           <span className="font-heading text-xl sm:text-2xl md:text-3xl font-medium tabular-nums whitespace-nowrap">
@@ -224,16 +223,49 @@ export function ImageFigure({
   );
 }
 
-/** Text with `backticked` spans rendered as inline code, keyed by offset */
+const INLINE_MARKUP = /(`[^`]+`|\[[^\]]+\]\([^)]+\))/;
+const INLINE_LINK = /^\[([^\]]+)\]\(([^)]+)\)$/;
+
+function InlineLink({
+  href,
+  children,
+}: {
+  href: string;
+  children: string;
+}): React.JSX.Element {
+  const isExternal = href.startsWith('https://');
+  return (
+    <a
+      href={href}
+      // Cloned, so the focus ring closes around each line of a wrapped link
+      className="font-medium rounded-sm box-decoration-clone link-underline focus-ring"
+      {...(isExternal && { target: '_blank', rel: 'noopener noreferrer' })}
+    >
+      {children}
+      {isExternal && <span className="sr-only"> (opens in a new tab)</span>}
+    </a>
+  );
+}
+
+/** Text with `backticked` code and [links](href), keyed by offset */
 export function InlineText({ text }: { text: Paragraph }): React.JSX.Element {
   let offset = 0;
   return (
     <>
-      {text.split('`').map((part, index) => {
+      {text.split(INLINE_MARKUP).map((part) => {
         const key = offset;
+        // An empty part still needs a key of its own
         offset += part.length + 1;
-        return index % 2 === 1 ? (
-          <Code key={key}>{part}</Code>
+        const link = INLINE_LINK.exec(part);
+        if (link) {
+          return (
+            <InlineLink key={key} href={link[2]}>
+              {link[1]}
+            </InlineLink>
+          );
+        }
+        return part.length > 2 && part.startsWith('`') ? (
+          <Code key={key}>{part.slice(1, -1)}</Code>
         ) : (
           <React.Fragment key={key}>{part}</React.Fragment>
         );

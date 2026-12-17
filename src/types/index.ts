@@ -7,6 +7,8 @@ export interface Project {
   storybookUrl?: string;
   appUrl?: string;
   caseStudyPath?: string;
+  /** Button text when the page isn't a case study; "of <title>" follows it for screen readers */
+  caseStudyLabel?: string;
 }
 
 export interface Experience {
@@ -100,6 +102,7 @@ export interface FigureImage {
   height: number;
 }
 
+/** Plain text, with `code` and [links](href) */
 export type Paragraph = string;
 
 export interface Era {
@@ -306,6 +309,7 @@ export interface DesignSystemCaseStudy extends CaseStudyIntro {
 }
 
 export interface AgentsCaseStudy extends CaseStudyIntro {
+  intro: CaseStudySection;
   models: CaseStudySection & { appetite: TokenAppetite };
   jobs: CaseStudySection & { table: JobTable };
   prompts: CaseStudySection & { notes: PromptNotes };

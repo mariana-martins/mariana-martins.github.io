@@ -65,7 +65,7 @@ function Connector({
   const planned =
     'fill-none stroke-text-primary/60 dark:stroke-text-primary-dark/60';
   const travelled = cn(
-    'fill-none stroke-purple-200 dark:stroke-pink',
+    'fill-none stroke-purple-100 dark:stroke-pink',
     FADE,
     !isReached && 'opacity-0',
   );
@@ -118,14 +118,14 @@ function Node({
   return (
     <li
       className={cn(
-        'relative flex items-start gap-3 p-3 rounded-xl bg-soft border border-soft',
+        'relative flex items-start gap-3 p-3 rounded-xl figure-panel',
         'lg:flex-col lg:gap-1.5 lg:p-2.5 lg:self-center',
       )}
     >
       <span
         aria-hidden="true"
         className={cn(
-          'absolute -inset-px rounded-xl border-2 border-purple-200 dark:border-pink',
+          'absolute -inset-px rounded-xl border-2 border-purple-100 dark:border-pink',
           FADE,
           !isCurrent && 'opacity-0',
         )}

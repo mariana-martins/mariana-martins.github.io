@@ -32,7 +32,7 @@ function Part({
       className={cn(
         'block rounded border transition-colors duration-300 motion-reduce:transition-none',
         isDone
-          ? 'border-green-300 bg-green-50 dark:border-green-100 dark:bg-green-400'
+          ? 'border-green-100 bg-green-25 dark:bg-green-400'
           : 'border-dashed border-text-primary/50 dark:border-white/50',
         className,
       )}
@@ -74,7 +74,7 @@ function AppSketch({
         </span>
         <span
           className={cn(
-            'px-2 py-0.5 rounded-full bg-green-400 text-white font-medium',
+            'px-2 py-0.5 rounded-full bg-green-50 text-text-primary font-medium dark:bg-green-400 dark:text-white',
             FADE,
             !isLive && 'invisible opacity-0',
           )}
@@ -171,7 +171,7 @@ export function MigrationScene({
       {(step) => (
         <div
           className={cn(
-            'grid gap-6 items-start p-4 sm:p-6 rounded-2xl bg-soft border border-soft',
+            'grid gap-6 items-start p-4 sm:p-6 rounded-2xl figure-panel',
             'md:grid-cols-[15rem_1fr] md:items-center',
           )}
         >
@@ -185,7 +185,8 @@ export function MigrationScene({
                     className={cn(
                       'flex items-center gap-2 px-2 py-1 rounded-md text-sm/5',
                       'transition-colors duration-300 motion-reduce:transition-none',
-                      index === step && 'bg-purple-50 text-text-primary',
+                      index === step &&
+                        'bg-purple-25 dark:bg-purple-50 text-text-primary',
                     )}
                   >
                     <span
