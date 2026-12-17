@@ -184,27 +184,27 @@ export const designSystem: DesignSystemCaseStudy = {
   },
   tokens: {
     id: 'tokens',
-    title: 'Three tiers of tokens, like a tiramisu',
+    title: 'Three tiers of tokens, like a layer cake',
     paragraphs: [
-      'I’m on a very serious quest for Melbourne’s best tiramisu, so forgive the comparison: a good token system is all about the layers.',
+      'A good token system is all about the layers. I’m on a very serious quest for Melbourne’s best tiramisu, so that was my first comparison, until I was reminded that a proper one has more than three layers. So today we’re having cake.',
       'The idea is to keep a colour from being tied to a component by accident. A button shouldn’t know that it is green. It should only know that it uses the main brand colour, and that colour can then change in one place. So the tokens live in three tiers, and each layer only touches the one below it.',
     ],
-    tiramisu: {
+    cake: {
       caption: 'One slice of Nook UI. Best read from the bottom up.',
       layers: [
         {
           tier: 'Tier 3: component',
-          ingredient: 'Cocoa on top',
+          ingredient: 'Strawberry sponge',
           text: 'The finishing touch. It says exactly where a value goes, like the background of the primary button.',
         },
         {
           tier: 'Tier 2: semantic',
-          ingredient: 'Cream',
+          ingredient: 'Vanilla sponge',
           text: 'It holds everything together. It says what a value is for, like the brand background.',
         },
         {
           tier: 'Tier 1: primitive',
-          ingredient: 'Coffee-soaked biscuit',
+          ingredient: 'Chocolate sponge',
           text: 'The base. Raw values with no opinion, like a shade of green.',
         },
       ],

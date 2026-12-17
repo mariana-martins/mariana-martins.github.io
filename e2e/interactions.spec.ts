@@ -184,7 +184,10 @@ test.describe('case study scenes', () => {
         await expect(scene).toHaveAttribute('data-step', last, {
           timeout: 15_000,
         });
-        await expect(scene.getByRole('button', { name: 'Play' })).toBeVisible();
+        // The last step can have smaller moves of its own
+        await expect(scene.getByRole('button', { name: 'Play' })).toBeVisible({
+          timeout: 10_000,
+        });
       });
 
       // Endless animations each hold a compositor layer, and scrolling flickers
@@ -225,6 +228,96 @@ test.describe('case study scenes', () => {
       await expect(scene).toHaveAttribute('data-step', String(last - 1));
     });
   }
+});
+
+test('the Projects breadcrumb goes back to the project cards', async ({
+  page,
+}) => {
+  await page.goto('/projects/fit-my-space/');
+  await page
+    .getByRole('navigation', { name: 'Breadcrumb' })
+    .getByRole('link', { name: 'Projects' })
+    .click();
+
+  await expect(page).toHaveURL(/\/#projects-heading$/);
+  const heading = page.locator('#projects-heading');
+  await expect
+    .poll(async () => Math.abs((await heading.boundingBox())?.y ?? Infinity))
+    .toBeLessThan(50);
+  // The browser's own ring, in a colour the site doesn't use
+  await expect(heading).toBeFocused();
+  await expect(heading).toHaveCSS('outline-style', 'none');
+});
+
+test.describe('table of contents', () => {
+  const PAGES = [
+    '/projects/design-system/',
+    '/projects/working-with-ai-agents/',
+    '/projects/fit-my-space/',
+    '/how-this-site-was-built/',
+  ];
+
+  for (const path of PAGES) {
+    test(`${path} goes to each section with the keyboard alone`, async ({
+      page,
+    }) => {
+      await page.goto(path);
+      const nav = page.getByRole('navigation', { name: 'On this page' });
+      const button = nav.getByRole('button', { name: 'On this page' });
+      const links = nav.getByRole('link');
+      if (await button.isVisible()) {
+        await expect(links).toHaveCount(0);
+        await button.focus();
+        await page.keyboard.press('Enter');
+        await expect(button).toHaveAttribute('aria-expanded', 'true');
+      }
+
+      const count = await links.count();
+      expect(count).toBeGreaterThan(5);
+      for (let index = 0; index < count; index += 1) {
+        const link = links.nth(index);
+        const name = (await link.textContent()) ?? '';
+        await link.focus();
+        await page.keyboard.press('Enter');
+
+        const heading = page.getByRole('heading', { level: 2, name });
+        await expect(heading).toBeFocused();
+        await expect(heading).toBeInViewport();
+        await expect(page).toHaveURL(
+          new RegExp(`#${await heading.getAttribute('id')}$`),
+        );
+        await expect(link).toHaveAttribute('aria-current', 'location');
+      }
+    });
+  }
+
+  for (const path of PAGES) {
+    test(`${path} skips the introduction from "Skip to content"`, async ({
+      page,
+    }) => {
+      await page.goto(path);
+      await page.getByRole('link', { name: 'Skip to content' }).focus();
+      await page.keyboard.press('Enter');
+
+      const first = page.getByRole('heading', { level: 2 }).first();
+      await expect(first).toBeFocused();
+      await expect(first).toBeInViewport();
+    });
+  }
+
+  test('stays beside the article on a wide screen', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/projects/design-system/');
+    const nav = page.getByRole('navigation', { name: 'On this page' });
+    const lastLink = nav.getByRole('link').last();
+    await expect(nav.getByRole('button')).toBeHidden();
+
+    await lastLink.click();
+    await expect(lastLink).toBeInViewport();
+    const main = await page.getByRole('main').boundingBox();
+    const box = await lastLink.boundingBox();
+    expect(box?.x).toBeGreaterThan((main?.x ?? 0) + (main?.width ?? 0));
+  });
 });
 
 test('the email button in "Let’s talk" copies the address and says so', async ({

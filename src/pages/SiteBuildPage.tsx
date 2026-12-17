@@ -5,15 +5,19 @@ import {
   ArticleSection,
   FigureCaption,
   Paragraphs,
+  SectionHeading,
   StatList,
 } from '@components/Article/Article';
 import { ButtonLink } from '@components/ButtonLink/ButtonLink';
 import { PageShell } from '@components/PageShell/PageShell';
+import { TableOfContents } from '@components/TableOfContents/TableOfContents';
 import { ExternalLink } from 'lucide-react';
 
 import { siteBuild } from '@/data/pages/siteBuild';
 import { cn } from '@/lib/cn';
 import type { Era } from '@/types';
+
+const DETAILS_ID = 'details';
 
 type ScreenshotProps = NonNullable<Era['screenshot']>;
 
@@ -52,13 +56,19 @@ export default function SiteBuildPage(): React.JSX.Element {
   const { eras, details } = siteBuild;
 
   return (
-    <PageShell breadcrumbs={[{ label: siteBuild.title }]}>
+    <PageShell
+      breadcrumbs={[{ label: siteBuild.title }]}
+      firstSectionId={eras[0].id}
+    >
       <article>
         <ArticleHeader
           eyebrow={siteBuild.eyebrow}
           title={siteBuild.title}
           lead={siteBuild.lead}
           divider={false}
+        />
+        <TableOfContents
+          sections={[...eras, { id: DETAILS_ID, title: details.title }]}
         />
 
         <ol className="flex flex-col">
@@ -77,9 +87,7 @@ export default function SiteBuildPage(): React.JSX.Element {
                 />
                 {era.when}
               </p>
-              <h2 className="font-heading text-2xl md:text-3xl font-medium text-balance">
-                {era.title}
-              </h2>
+              <SectionHeading sectionId={era.id}>{era.title}</SectionHeading>
               <Paragraphs paragraphs={era.paragraphs} />
               {era.list && (
                 <ul className="flex flex-col gap-2 max-w-[65ch] text-base/7 md:text-lg/8 list-disc pl-6 marker:text-pink dark:marker:text-blue-100">
@@ -94,7 +102,7 @@ export default function SiteBuildPage(): React.JSX.Element {
           ))}
         </ol>
 
-        <ArticleSection id="details" title={details.title}>
+        <ArticleSection id={DETAILS_ID} title={details.title}>
           <ul className="flex flex-col gap-3 max-w-[65ch] text-base/7 md:text-lg/8 list-disc pl-6 marker:text-pink dark:marker:text-blue-100">
             {details.items.map((detail) => (
               <li key={detail}>{detail}</li>

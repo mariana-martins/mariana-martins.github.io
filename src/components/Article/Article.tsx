@@ -3,6 +3,7 @@ import React from 'react';
 import { CountUp } from '@components/CountUp/CountUp';
 
 import { cn } from '@/lib/cn';
+import { sectionHeadingId } from '@/lib/sectionHeadingId';
 import type { CodeLine, Figure, FigureImage, Paragraph, Stat } from '@/types';
 
 export function ArticleHeader({
@@ -39,6 +40,25 @@ export function ArticleHeader({
   );
 }
 
+/** Takes focus from the table of contents, so Tab goes on from here */
+export function SectionHeading({
+  sectionId,
+  children,
+}: {
+  sectionId: string;
+  children: string;
+}): React.JSX.Element {
+  return (
+    <h2
+      id={sectionHeadingId(sectionId)}
+      tabIndex={-1}
+      className="section-heading scroll-mt-6"
+    >
+      {children}
+    </h2>
+  );
+}
+
 export function ArticleSection({
   id,
   title,
@@ -48,18 +68,12 @@ export function ArticleSection({
   title: string;
   children: React.ReactNode;
 }): React.JSX.Element {
-  const headingId = `${id}-heading`;
   return (
     <section
-      aria-labelledby={headingId}
+      aria-labelledby={sectionHeadingId(id)}
       className="flex flex-col gap-5 py-10 border-b-dashed-custom last:after:hidden last:pb-0"
     >
-      <h2
-        id={headingId}
-        className="font-heading text-2xl md:text-3xl font-medium text-balance"
-      >
-        {title}
-      </h2>
+      <SectionHeading sectionId={id}>{title}</SectionHeading>
       {children}
     </section>
   );

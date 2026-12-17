@@ -10,6 +10,7 @@ import { ComparisonTable } from '@components/ComparisonTable/ComparisonTable';
 import { JobTable } from '@components/JobTable/JobTable';
 import { PageShell } from '@components/PageShell/PageShell';
 import { PromptNotes } from '@components/PromptNotes/PromptNotes';
+import { TableOfContents } from '@components/TableOfContents/TableOfContents';
 import { TokenAppetite } from '@components/TokenAppetite/TokenAppetite';
 
 import { PROJECTS_CRUMB } from '@/constants';
@@ -23,9 +24,22 @@ export default function WorkingWithAgentsPage(): React.JSX.Element {
   return (
     <PageShell
       breadcrumbs={[PROJECTS_CRUMB, { label: workingWithAgents.title }]}
+      firstSectionId={intro.id}
     >
       <article>
         <CaseStudyHeader intro={workingWithAgents} />
+        <TableOfContents
+          sections={[
+            intro,
+            models,
+            jobs,
+            prompts,
+            rules,
+            docs,
+            docsTest,
+            wrapUp,
+          ]}
+        />
 
         <ArticleSection id={intro.id} title={intro.title}>
           <Paragraphs paragraphs={intro.paragraphs} />

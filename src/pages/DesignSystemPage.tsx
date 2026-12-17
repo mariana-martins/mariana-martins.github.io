@@ -15,10 +15,11 @@ import { CaseStudyHeader } from '@components/CaseStudyHeader/CaseStudyHeader';
 import { FlowDiagram } from '@components/FlowDiagram/FlowDiagram';
 import { GuideSteps } from '@components/GuideSteps/GuideSteps';
 import { IconCards, type IconTile } from '@components/IconCards/IconCards';
+import { LayerCake } from '@components/LayerCake/LayerCake';
 import { PageShell } from '@components/PageShell/PageShell';
 import { ReviewComic } from '@components/ReviewComic/ReviewComic';
 import { ScoreBars } from '@components/ScoreBars/ScoreBars';
-import { Tiramisu } from '@components/Tiramisu/Tiramisu';
+import { TableOfContents } from '@components/TableOfContents/TableOfContents';
 import {
   ArrowDown,
   ArrowRight,
@@ -90,9 +91,25 @@ function TokenFlow(): React.JSX.Element {
 
 export default function DesignSystemPage(): React.JSX.Element {
   return (
-    <PageShell breadcrumbs={[PROJECTS_CRUMB, { label: designSystem.title }]}>
+    <PageShell
+      breadcrumbs={[PROJECTS_CRUMB, { label: designSystem.title }]}
+      firstSectionId={ai.id}
+    >
       <article>
         <CaseStudyHeader intro={designSystem} />
+        <TableOfContents
+          sections={[
+            ai,
+            team,
+            workflow,
+            tokens,
+            types,
+            guardrails,
+            quality,
+            inspection,
+            steps,
+          ]}
+        />
 
         <div className="pt-10">
           <PictureFigure figure={designSystem.cover} isCover />
@@ -124,7 +141,7 @@ export default function DesignSystemPage(): React.JSX.Element {
 
         <ArticleSection id={tokens.id} title={tokens.title}>
           <Paragraphs paragraphs={tokens.paragraphs} />
-          <Tiramisu tiramisu={tokens.tiramisu} />
+          <LayerCake cake={tokens.cake} />
           <Paragraphs paragraphs={tokens.build} />
           <TokenFlow />
           <ImageFigure

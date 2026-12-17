@@ -13,6 +13,7 @@ import { CaseStudyHeader } from '@components/CaseStudyHeader/CaseStudyHeader';
 import { MigrationScene } from '@components/MigrationScene/MigrationScene';
 import { PageShell } from '@components/PageShell/PageShell';
 import { SearchUrl } from '@components/SearchUrl/SearchUrl';
+import { TableOfContents } from '@components/TableOfContents/TableOfContents';
 
 import { PROJECTS_CRUMB } from '@/constants';
 import { fitMySpace } from '@/data/pages/fitMySpace';
@@ -23,9 +24,23 @@ const { product, search, pictures, workflow, migration, quality, wrapUp } =
 
 export default function FitMySpacePage(): React.JSX.Element {
   return (
-    <PageShell breadcrumbs={[PROJECTS_CRUMB, { label: fitMySpace.title }]}>
+    <PageShell
+      breadcrumbs={[PROJECTS_CRUMB, { label: fitMySpace.title }]}
+      firstSectionId={product.id}
+    >
       <article>
         <CaseStudyHeader intro={fitMySpace} />
+        <TableOfContents
+          sections={[
+            product,
+            search,
+            pictures,
+            workflow,
+            migration,
+            quality,
+            wrapUp,
+          ]}
+        />
 
         <ArticleSection id={product.id} title={product.title}>
           <Paragraphs paragraphs={product.paragraphs} />

@@ -67,7 +67,10 @@ describe.each(pages)('$name', ({ Page, h1 }) => {
     ).toHaveAttribute('href', '/');
     expect(
       screen.getByRole('link', { name: 'Skip to content' }),
-    ).toHaveAttribute('href', '#main-content');
+    ).toHaveAttribute(
+      'href',
+      `#${screen.getAllByRole('heading', { level: 2 })[0].id}`,
+    );
   });
 
   it('shows where the page sits with a breadcrumb', () => {
@@ -84,6 +87,23 @@ describe.each(pages)('$name', ({ Page, h1 }) => {
       'aria-current',
       'page',
     );
+  });
+
+  it('lists every section in the table of contents, in page order', () => {
+    renderPage();
+
+    const links = within(
+      screen.getByRole('navigation', { name: 'On this page' }),
+    ).getAllByRole('link', { hidden: true });
+    const headings = screen.getAllByRole('heading', { level: 2 });
+    expect(links.map((link) => link.textContent)).toEqual(
+      headings.map((heading) => heading.textContent),
+    );
+    links.forEach((link, index) => {
+      expect(link).toHaveAttribute('href', `#${headings[index].id}`);
+      // Focusable, so the keyboard carries on from the section
+      expect(headings[index]).toHaveAttribute('tabindex', '-1');
+    });
   });
 
   it('says when a link opens a new tab', () => {
@@ -221,7 +241,7 @@ describe('Design system case study', () => {
   it('serves the token tiers from the top layer down', () => {
     renderCaseStudy(DesignSystemPage);
 
-    const slice = screen.getByRole('img', { name: /slice of tiramisu/ });
+    const slice = screen.getByRole('img', { name: /slice of cake/ });
     const layers = within(slice.closest('figure') as HTMLElement)
       .getAllByRole('listitem')
       .map((layer) => layer.textContent);

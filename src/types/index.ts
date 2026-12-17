@@ -129,7 +129,7 @@ export interface TokenStep {
   token: string;
 }
 
-export interface Tiramisu {
+export interface LayerCake {
   caption: string;
   /** From the top layer down */
   layers: Array<{ tier: string; ingredient: string; text: Paragraph }>;
@@ -289,7 +289,7 @@ export interface DesignSystemCaseStudy extends CaseStudyIntro {
   team: CaseStudySection & { link: CaseStudyLink };
   workflow: CaseStudySection & { flow: Flow; closing: Paragraph[] };
   tokens: CaseStudySection & {
-    tiramisu: Tiramisu;
+    cake: LayerCake;
     build: Paragraph[];
     steps: TokenStep[];
     flowCaption: Paragraph;
