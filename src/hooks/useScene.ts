@@ -2,11 +2,16 @@ import { type RefObject, useEffect, useRef, useState } from 'react';
 
 /** Long enough for one short line; the buttons are for reading slower */
 const STEP_MS = 2000;
+const BEAT_MS = 650;
 const VISIBLE_SHARE = 0.35;
 
-export interface Scene {
-  ref: RefObject<HTMLElement | null>;
+interface Position {
   step: number;
+  beat: number;
+}
+
+export interface Scene extends Position {
+  ref: RefObject<HTMLElement | null>;
   isPlaying: boolean;
   toggle: () => void;
   /** Moves by hand, which also stops the scene from moving on its own */
@@ -16,11 +21,20 @@ export interface Scene {
 /**
  * Steps through a drawn scene once, when someone presses play. It renders
  * finished, so it reads as a picture until then, and nothing repaints the page
- * while it scrolls.
+ * while it scrolls. `beats` splits each step into smaller moves; moving by hand
+ * shows the step with all of its beats done.
  */
-export function useScene(count: number, stepMs = STEP_MS): Scene {
+export function useScene(
+  beats: number[],
+  stepMs = STEP_MS,
+  startMs = stepMs,
+): Scene {
   const ref = useRef<HTMLElement>(null);
-  const [step, setStep] = useState(count - 1);
+  const last = beats.length - 1;
+  const [{ step, beat }, setPosition] = useState<Position>({
+    step: last,
+    beat: beats[last] - 1,
+  });
   const [isPlaying, setIsPlaying] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
 
@@ -37,32 +51,51 @@ export function useScene(count: number, stepMs = STEP_MS): Scene {
     return () => observer.disconnect();
   }, []);
 
-  const last = count - 1;
+  const isStepDone = beat === beats[step] - 1;
+  const next = isStepDone
+    ? { step: step + 1, beat: 0 }
+    : { step, beat: beat + 1 };
+  const isNextTheEnd = next.step === last && next.beat === beats[last] - 1;
+
+  const restMs = step === 0 ? startMs : stepMs;
 
   useEffect(() => {
     if (!isPlaying || !isVisible) {
       return;
     }
-    const timer = window.setTimeout(() => {
-      setStep(step + 1);
-      setIsPlaying(step + 1 < last);
-    }, stepMs);
+    const timer = window.setTimeout(
+      () => {
+        setPosition({ step: next.step, beat: next.beat });
+        setIsPlaying(!isNextTheEnd);
+      },
+      isStepDone ? restMs : BEAT_MS,
+    );
     return () => window.clearTimeout(timer);
-  }, [isPlaying, isVisible, last, step, stepMs]);
+  }, [
+    isPlaying,
+    isVisible,
+    isStepDone,
+    isNextTheEnd,
+    next.step,
+    next.beat,
+    restMs,
+  ]);
 
   return {
     ref,
     step,
+    beat,
     isPlaying,
     toggle: () => {
-      if (!isPlaying && step === last) {
-        setStep(0);
+      if (!isPlaying && step === last && isStepDone) {
+        setPosition({ step: 0, beat: 0 });
       }
       setIsPlaying(!isPlaying);
     },
     move: (by) => {
       setIsPlaying(false);
-      setStep((current) => (current + by + count) % count);
+      const target = (step + by + beats.length) % beats.length;
+      setPosition({ step: target, beat: beats[target] - 1 });
     },
   };
 }

@@ -39,36 +39,55 @@ const icons: Record<FlowIcon, LucideIcon> = {
 
 const stageTiles = ['bg-blue-50', 'bg-purple-50', 'bg-warm-400', 'bg-green-50'];
 
+/** The first stage has no lines to draw, so it hands over quickly */
+const START_MS = 700;
+
 const FADE = 'transition-opacity duration-300 motion-reduce:transition-none';
+const DRAW =
+  'transition-[stroke-dashoffset] duration-500 motion-reduce:transition-none';
+
+interface Edge {
+  id: string;
+  from: string;
+  to: string;
+  path: string;
+}
+
+/** The lines into a stage, in the order they are drawn: one source at a time */
+function edgesInto(stage: FlowStage, previous?: FlowStage): Edge[] {
+  if (!previous) {
+    return [];
+  }
+  return previous.nodes.flatMap((source, fromIndex) =>
+    stage.nodes.flatMap((target, toIndex) =>
+      target.from?.includes(source.id)
+        ? [
+            {
+              id: `${source.id}-${target.id}`,
+              from: source.id,
+              to: target.id,
+              path: connectorPath(
+                nodeCentre(fromIndex, previous.nodes.length),
+                nodeCentre(toIndex, stage.nodes.length),
+              ),
+            },
+          ]
+        : [],
+    ),
+  );
+}
 
 function Connector({
-  previous,
-  stage,
-  isReached,
+  edges,
+  drawnCount,
 }: {
-  previous: FlowStage;
-  stage: FlowStage;
-  isReached: boolean;
+  edges: Edge[];
+  /** How many lines are there; past the last one, none of them is the newest */
+  drawnCount: number;
 }): React.JSX.Element {
-  const edges = stage.nodes.flatMap((node, to) =>
-    (node.from ?? []).map((id) => ({
-      id: `${id}-${node.id}`,
-      path: connectorPath(
-        nodeCentre(
-          previous.nodes.findIndex((candidate) => candidate.id === id),
-          previous.nodes.length,
-        ),
-        nodeCentre(to, stage.nodes.length),
-      ),
-    })),
-  );
   const planned =
     'fill-none stroke-text-primary/60 dark:stroke-text-primary-dark/60';
-  const travelled = cn(
-    'fill-none stroke-purple-100 dark:stroke-pink',
-    FADE,
-    !isReached && 'opacity-0',
-  );
+  const drawn = 'fill-none stroke-purple-100 dark:stroke-pink';
 
   return (
     <>
@@ -82,10 +101,23 @@ function Connector({
             <path key={id} d={path} />
           ))}
         </g>
-        <g strokeWidth={2} className={travelled}>
-          {edges.map(({ id, path }) => (
-            <path key={id} d={path} />
-          ))}
+        <g className={drawn}>
+          {edges.map(({ id, path }, index) => {
+            const isDrawn = index < drawnCount;
+            return (
+              <path
+                key={id}
+                d={path}
+                data-drawn={isDrawn}
+                pathLength={1}
+                strokeDasharray="1 1"
+                strokeDashoffset={isDrawn ? 0 : 1}
+                strokeWidth={index === drawnCount - 1 ? 3.5 : 2}
+                // Only on the way in: starting over clears the lines at once
+                className={cn(isDrawn ? DRAW : 'opacity-0')}
+              />
+            );
+          })}
         </g>
       </svg>
       <svg
@@ -99,7 +131,11 @@ function Connector({
           strokeDasharray="4 4"
           className={planned}
         />
-        <path d="M8 0V36" strokeWidth={2} className={travelled} />
+        <path
+          d="M8 0V36"
+          strokeWidth={2}
+          className={cn(drawn, FADE, drawnCount === 0 && 'opacity-0')}
+        />
       </svg>
     </>
   );
@@ -154,48 +190,69 @@ function Node({
  * real HTML, so it wraps, zooms and reads in order; the SVG only draws lines.
  */
 export function FlowDiagram({ flow }: { flow: Flow }): React.JSX.Element {
+  const edges = flow.stages.map((stage, index) =>
+    edgesInto(stage, flow.stages[index - 1]),
+  );
+
   return (
     <Scene
       caption={flow.caption}
       steps={flow.stages.map((stage) => stage.step)}
+      startMs={START_MS}
+      // One line at a time, then a beat with the whole stage at rest
+      beats={edges.map((lines) => lines.length + 1)}
     >
-      {(step) => (
-        <ol className="flex flex-col lg:flex-row lg:items-end lg:-mx-6">
-          {flow.stages.map((stage, index) => (
-            <li
-              key={stage.id}
-              className={cn(
-                'flex flex-col lg:flex-row lg:items-end grow min-w-0',
-                // The connector's width, so the stages themselves share the rest
-                index === 0 ? 'lg:basis-0' : 'lg:basis-10',
-              )}
-            >
-              {index > 0 && (
-                <Connector
-                  previous={flow.stages[index - 1]}
-                  stage={stage}
-                  isReached={index <= step}
-                />
-              )}
-              <div className="flex flex-col gap-2 flex-1 min-w-0">
-                <p className="text-xs font-medium tracking-widest uppercase lg:text-center">
-                  {stage.label}
-                </p>
-                <ul className="grid gap-3 sm:auto-cols-fr sm:grid-flow-col lg:grid-flow-row lg:auto-cols-auto lg:auto-rows-fr lg:h-80">
-                  {stage.nodes.map((node) => (
-                    <Node
-                      key={node.id}
-                      node={node}
-                      tile={stageTiles[index % stageTiles.length]}
-                      isCurrent={index === step}
-                    />
-                  ))}
-                </ul>
-              </div>
-            </li>
-          ))}
-        </ol>
-      )}
+      {(step, beat) => {
+        const arrived = edges[step].slice(0, beat + 1);
+        const newest = edges[step][beat] as Edge | undefined;
+        const isLit = (nodeId: string, stageIndex: number): boolean =>
+          nodeId === newest?.from ||
+          (stageIndex === step &&
+            (step === 0 || arrived.some(({ to }) => to === nodeId)));
+        const drawnCount = (index: number): number => {
+          if (index === step) {
+            return beat + 1;
+          }
+          return index < step ? edges[index].length + 1 : 0;
+        };
+
+        return (
+          <ol className="flex flex-col lg:flex-row lg:items-end lg:-mx-6">
+            {flow.stages.map((stage, index) => (
+              <li
+                key={stage.id}
+                className={cn(
+                  'flex flex-col lg:flex-row lg:items-end grow min-w-0',
+                  // The connector's width, so the stages themselves share the rest
+                  index === 0 ? 'lg:basis-0' : 'lg:basis-10',
+                )}
+              >
+                {index > 0 && (
+                  <Connector
+                    edges={edges[index]}
+                    drawnCount={drawnCount(index)}
+                  />
+                )}
+                <div className="flex flex-col gap-2 flex-1 min-w-0">
+                  <p className="text-xs font-medium tracking-widest uppercase lg:text-center">
+                    {stage.label}
+                  </p>
+                  <ul className="grid gap-3 sm:auto-cols-fr sm:grid-flow-col lg:grid-flow-row lg:auto-cols-auto lg:auto-rows-fr lg:h-80">
+                    {stage.nodes.map((node) => (
+                      <Node
+                        key={node.id}
+                        node={node}
+                        tile={stageTiles[index % stageTiles.length]}
+                        isCurrent={isLit(node.id, index)}
+                      />
+                    ))}
+                  </ul>
+                </div>
+              </li>
+            ))}
+          </ol>
+        );
+      }}
     </Scene>
   );
 }

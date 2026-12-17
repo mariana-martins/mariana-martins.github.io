@@ -42,19 +42,29 @@ export function Scene({
   caption,
   steps,
   stepMs,
+  startMs,
+  beats,
   children,
 }: {
   caption: Paragraph;
   steps: Paragraph[];
   stepMs?: number;
-  children: (step: number) => React.ReactNode;
+  /** How long the first step stays; as long as the others by default */
+  startMs?: number;
+  /** Smaller moves inside each step; one each by default */
+  beats?: number[];
+  children: (step: number, beat: number) => React.ReactNode;
 }): React.JSX.Element {
-  const { ref, step, isPlaying, toggle, move } = useScene(steps.length, stepMs);
+  const { ref, step, beat, isPlaying, toggle, move } = useScene(
+    beats ?? steps.map(() => 1),
+    stepMs,
+    startMs,
+  );
   const PlayIcon = isPlaying ? Pause : Play;
 
   return (
     <figure ref={ref} data-step={step} className="flex flex-col gap-4">
-      {children(step)}
+      {children(step, beat)}
       <div className="flex flex-col gap-2">
         <div aria-hidden="true" className="flex gap-1">
           {steps.map((text, index) => (

@@ -1,5 +1,5 @@
-import { describe, expect, it } from '@jest/globals';
-import { render, screen, within } from '@testing-library/react';
+import { afterEach, describe, expect, it, jest } from '@jest/globals';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { axe } from 'jest-axe';
 
 import { designSystem } from '@/data/pages/designSystem';
@@ -69,6 +69,46 @@ describe('FlowDiagram', () => {
         expect(previous).toEqual(expect.arrayContaining(node.from ?? []));
       }
     });
+  });
+});
+
+describe('FlowDiagram while it plays', () => {
+  afterEach(() => {
+    jest.useRealTimers();
+    Reflect.deleteProperty(window, 'IntersectionObserver');
+  });
+
+  it('draws one line at a time, and starts with none', () => {
+    jest.useFakeTimers();
+    window.IntersectionObserver = class {
+      constructor(callback: IntersectionObserverCallback) {
+        this.observe = (): void =>
+          callback(
+            [{ isIntersecting: true } as IntersectionObserverEntry],
+            this as unknown as IntersectionObserver,
+          );
+      }
+      observe: () => void;
+      disconnect = jest.fn();
+    } as unknown as typeof IntersectionObserver;
+
+    const { container } = render(
+      <FlowDiagram flow={designSystem.workflow.flow} />,
+    );
+    const drawn = (): number =>
+      container.querySelectorAll('[data-drawn="true"]').length;
+    const all = container.querySelectorAll('[data-drawn]').length;
+    expect(drawn()).toBe(all);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Play' }));
+    const counts = [drawn()];
+    while (screen.queryByRole('button', { name: 'Pause' })) {
+      act(() => jest.advanceTimersByTime(50));
+      if (drawn() !== counts[counts.length - 1]) {
+        counts.push(drawn());
+      }
+    }
+    expect(counts).toEqual(Array.from({ length: all + 1 }, (_, i) => i));
   });
 });
 
