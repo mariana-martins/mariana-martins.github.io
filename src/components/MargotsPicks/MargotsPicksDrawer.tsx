@@ -1,5 +1,5 @@
 import type React from 'react';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 import * as Dialog from '@radix-ui/react-dialog';
 import { PickCard } from '@components/PickCard/PickCard';
@@ -62,6 +62,17 @@ function MargotsPicksContent(): React.JSX.Element {
     showMore,
   } = usePicksList(data.picks);
   const filters = getAvailableFilters(data.picks);
+
+  // Cards fade in after a filter changes, not when the drawer opens
+  const [hasFiltered, setHasFiltered] = useState(false);
+  const handleCategoryChange = (next: typeof category): void => {
+    setHasFiltered(true);
+    setCategory(next);
+  };
+  const handleStatusChange = (next: typeof status): void => {
+    setHasFiltered(true);
+    setStatus(next);
+  };
 
   // After "Show more", land the keyboard on the first newly revealed card
   const listRef = useRef<HTMLUListElement>(null);
@@ -155,7 +166,7 @@ function MargotsPicksContent(): React.JSX.Element {
         <MargotsPicksFilters
           filters={filters}
           category={category}
-          onCategoryChange={setCategory}
+          onCategoryChange={handleCategoryChange}
         />
       </div>
 
@@ -165,7 +176,10 @@ function MargotsPicksContent(): React.JSX.Element {
             {countLabel}
           </p>
           <div className="flex items-center gap-2">
-            <MargotsPicksStatus status={status} onStatusChange={setStatus} />
+            <MargotsPicksStatus
+              status={status}
+              onStatusChange={handleStatusChange}
+            />
             <MargotsPicksSort sort={sort} onSortChange={setSort} />
           </div>
         </div>
@@ -174,10 +188,12 @@ function MargotsPicksContent(): React.JSX.Element {
           <EmptyState />
         ) : (
           <ul
+            // A new key remounts the cards, so each filter replays the fade
+            key={`${category}-${status}`}
             ref={listRef}
             role="list"
             aria-label={MARGOTS_PICKS.label}
-            className="flex flex-col gap-4"
+            className={cn('flex flex-col gap-4', hasFiltered && 'picks-enter')}
           >
             {visible.map((item) => (
               <PickCard key={item.id} item={item} showRating showNote />
