@@ -24,24 +24,15 @@ export function Projects(): React.JSX.Element {
       </h2>
 
       <div
-        className="grid gap-4 grid-cols-1 md:grid-cols-[1.3fr_1fr] md:grid-rows-2 md:grid-flow-dense"
+        className="grid gap-4 grid-cols-1 lg:grid-cols-2"
         role="list"
         aria-label="Project portfolio"
       >
-        {data.projects.map((project: Project, index: number) => {
-          const isFeatured = index === 0;
-          return (
-            <div
-              key={project.id}
-              role="listitem"
-              className={cn(
-                isFeatured && 'md:col-start-1 md:row-span-2 md:row-start-1',
-              )}
-            >
-              <ProjectCard project={project} isFeatured={isFeatured} />
-            </div>
-          );
-        })}
+        {data.projects.map((project: Project, index: number) => (
+          <div key={project.id} role="listitem">
+            <ProjectCard project={project} isFeatured={index === 0} />
+          </div>
+        ))}
       </div>
 
       <p className="mt-6 text-base">

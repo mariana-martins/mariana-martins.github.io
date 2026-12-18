@@ -133,6 +133,142 @@ export const buttonTypes: CodeLine[] = [
   ],
 ];
 
+export const searchSchema: CodeLine[] = [
+  [
+    ['const', '#FF7B72'],
+    [' ', '#E6EDF3'],
+    ['searchFilters', '#79C0FF'],
+    [' ', '#E6EDF3'],
+    ['=', '#FF7B72'],
+    [' z.', '#E6EDF3'],
+    ['object', '#D2A8FF'],
+    ['({', '#E6EDF3'],
+  ],
+  [
+    ['  query: z.', '#E6EDF3'],
+    ['string', '#D2A8FF'],
+    ['().', '#E6EDF3'],
+    ['catch', '#D2A8FF'],
+    ['(', '#E6EDF3'],
+    ["''", '#A5D6FF'],
+    ['),', '#E6EDF3'],
+  ],
+  [
+    ['  store: z.', '#E6EDF3'],
+    ['string', '#D2A8FF'],
+    ['().', '#E6EDF3'],
+    ['min', '#D2A8FF'],
+    ['(', '#E6EDF3'],
+    ['1', '#79C0FF'],
+    [').', '#E6EDF3'],
+    ['optional', '#D2A8FF'],
+    ['().', '#E6EDF3'],
+    ['catch', '#D2A8FF'],
+    ['(', '#E6EDF3'],
+    ['undefined', '#79C0FF'],
+    ['),', '#E6EDF3'],
+  ],
+  [
+    ['  room: RoomSchema.', '#E6EDF3'],
+    ['optional', '#D2A8FF'],
+    ['().', '#E6EDF3'],
+    ['catch', '#D2A8FF'],
+    ['(', '#E6EDF3'],
+    ['undefined', '#79C0FF'],
+    ['),', '#E6EDF3'],
+  ],
+  [
+    ['  page: z.coerce.', '#E6EDF3'],
+    ['number', '#D2A8FF'],
+    ['().', '#E6EDF3'],
+    ['int', '#D2A8FF'],
+    ['().', '#E6EDF3'],
+    ['min', '#D2A8FF'],
+    ['(', '#E6EDF3'],
+    ['1', '#79C0FF'],
+    [').', '#E6EDF3'],
+    ['catch', '#D2A8FF'],
+    ['(', '#E6EDF3'],
+    ['1', '#79C0FF'],
+    ['),', '#E6EDF3'],
+  ],
+  [
+    ['  limit: z.coerce.', '#E6EDF3'],
+    ['number', '#D2A8FF'],
+    ['().', '#E6EDF3'],
+    ['int', '#D2A8FF'],
+    ['().', '#E6EDF3'],
+    ['min', '#D2A8FF'],
+    ['(', '#E6EDF3'],
+    ['1', '#79C0FF'],
+    [').', '#E6EDF3'],
+    ['max', '#D2A8FF'],
+    ['(', '#E6EDF3'],
+    ['48', '#79C0FF'],
+    [').', '#E6EDF3'],
+    ['catch', '#D2A8FF'],
+    ['(', '#E6EDF3'],
+    ['12', '#79C0FF'],
+    ['),', '#E6EDF3'],
+  ],
+  [['});', '#E6EDF3']],
+];
+
+export const testBrief: CodeLine[] = [
+  [['You play a developer who knows NOTHING about this codebase', '#E6EDF3']],
+  [['except what the Storybook MCP tells you.', '#E6EDF3']],
+  [],
+  [['## Hard rules', '#79C0FF']],
+  [],
+  [
+    ['-', '#FFA657'],
+    [' Your ONLY source of information is the Storybook MCP:', '#E6EDF3'],
+  ],
+  [['  docs-list, docs-show and docs-show-story.', '#E6EDF3']],
+  [
+    ['-', '#FFA657'],
+    [' Do NOT read any file in the repository.', '#E6EDF3'],
+  ],
+  [
+    ['-', '#FFA657'],
+    [' Where the docs did not tell you something, write your best', '#E6EDF3'],
+  ],
+  [['  guess and mark it: // GUESS: <what and why>', '#E6EDF3']],
+  [],
+  [['## Task', '#79C0FF']],
+  [],
+  [['Build an account settings form and a product grid, using', '#E6EDF3']],
+  [['design-system components wherever one fits.', '#E6EDF3']],
+];
+
+export const agentRules: CodeLine[] = [
+  [['## Working with Mariana', '#79C0FF']],
+  [],
+  [
+    ['-', '#FFA657'],
+    [' She writes in Portuguese: answer in Portuguese.', '#E6EDF3'],
+  ],
+  [
+    ['-', '#FFA657'],
+    [' Do not commit or push until she asks.', '#E6EDF3'],
+  ],
+  [
+    ['-', '#FFA657'],
+    [' Stay inside the requested scope. If you find a problem', '#E6EDF3'],
+  ],
+  [['  outside it, report it and ask before fixing it.', '#E6EDF3']],
+  [
+    ['-', '#FFA657'],
+    [' Before deciding how something should look or work, check', '#E6EDF3'],
+  ],
+  [
+    [
+      '  how the codebase already does it. Consistency beats novelty.',
+      '#E6EDF3',
+    ],
+  ],
+];
+
 export const tokenOutputs: CodeLine[] = [
   [
     ['--ds-colour-sage-700', '#FFA657'],

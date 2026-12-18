@@ -3,7 +3,8 @@ import React from 'react';
 import { CountUp } from '@components/CountUp/CountUp';
 
 import { cn } from '@/lib/cn';
-import type { CodeLine, FigureImage, Paragraph, Stat } from '@/types';
+import { sectionHeadingId } from '@/lib/sectionHeadingId';
+import type { CodeLine, Figure, FigureImage, Paragraph, Stat } from '@/types';
 
 export function ArticleHeader({
   eyebrow,
@@ -21,17 +22,40 @@ export function ArticleHeader({
   return (
     <div
       className={cn(
-        'flex flex-col gap-4 pb-10',
+        'flex flex-col gap-8 pb-10',
         divider && 'border-b-dashed-custom',
       )}
     >
-      <p className="text-sm font-medium tracking-widest uppercase">{eyebrow}</p>
-      <h1 className="font-heading text-4xl md:text-5xl font-medium text-balance">
-        {title}
-      </h1>
+      <div className="flex flex-col gap-4">
+        <p className="text-sm font-medium tracking-widest uppercase">
+          {eyebrow}
+        </p>
+        <h1 className="font-heading text-4xl md:text-5xl font-medium text-balance">
+          {title}
+        </h1>
+      </div>
       <p className="text-lg/8 md:text-xl/9 max-w-[60ch] text-pretty">{lead}</p>
       {children}
     </div>
+  );
+}
+
+/** Takes focus from the table of contents, so Tab goes on from here */
+export function SectionHeading({
+  sectionId,
+  children,
+}: {
+  sectionId: string;
+  children: string;
+}): React.JSX.Element {
+  return (
+    <h2
+      id={sectionHeadingId(sectionId)}
+      tabIndex={-1}
+      className="section-heading scroll-mt-6"
+    >
+      {children}
+    </h2>
   );
 }
 
@@ -44,18 +68,12 @@ export function ArticleSection({
   title: string;
   children: React.ReactNode;
 }): React.JSX.Element {
-  const headingId = `${id}-heading`;
   return (
     <section
-      aria-labelledby={headingId}
+      aria-labelledby={sectionHeadingId(id)}
       className="flex flex-col gap-5 py-10 border-b-dashed-custom last:after:hidden last:pb-0"
     >
-      <h2
-        id={headingId}
-        className="font-heading text-2xl md:text-3xl font-medium text-balance"
-      >
-        {title}
-      </h2>
+      <SectionHeading sectionId={id}>{title}</SectionHeading>
       {children}
     </section>
   );
@@ -77,8 +95,7 @@ export function StatList({ stats }: { stats: Stat[] }): React.JSX.Element {
           key={stat.label}
           className={cn(
             'flex flex-col items-center justify-center gap-1 p-4 rounded-xl text-center',
-            'bg-soft',
-            'border border-soft',
+            'figure-panel',
           )}
         >
           <span className="font-heading text-xl sm:text-2xl md:text-3xl font-medium tabular-nums whitespace-nowrap">
@@ -126,11 +143,23 @@ export function HighlightedCode({
   );
 }
 
+export function FigureCaption({
+  text,
+}: {
+  text: Paragraph;
+}): React.JSX.Element {
+  return (
+    <figcaption className="px-6 sm:px-16 text-sm text-center text-pretty">
+      <InlineText text={text} />
+    </figcaption>
+  );
+}
+
 export function CodeBlock({
   caption,
   lines,
 }: {
-  caption: string;
+  caption: Paragraph;
   lines: CodeLine[];
 }): React.JSX.Element {
   return (
@@ -148,7 +177,30 @@ export function CodeBlock({
           <HighlightedCode lines={lines} />
         </code>
       </pre>
-      <figcaption className="text-sm">{caption}</figcaption>
+      <FigureCaption text={caption} />
+    </figure>
+  );
+}
+
+/** A picture on its own, edge to edge: no frame, only rounded corners */
+export function PictureFigure({
+  figure: { image, caption },
+  isCover = false,
+}: {
+  figure: Figure;
+  isCover?: boolean;
+}): React.JSX.Element {
+  return (
+    <figure className="flex flex-col gap-3">
+      <img
+        src={image.src}
+        alt={image.alt}
+        width={image.width}
+        height={image.height}
+        loading={isCover ? 'eager' : 'lazy'}
+        className="block w-full h-auto rounded-2xl"
+      />
+      <FigureCaption text={caption} />
     </figure>
   );
 }
@@ -158,7 +210,7 @@ export function ImageFigure({
   caption,
 }: {
   images: FigureImage[];
-  caption: string;
+  caption: Paragraph;
 }): React.JSX.Element {
   return (
     <figure className="flex flex-col gap-2">
@@ -180,21 +232,54 @@ export function ImageFigure({
           />
         ))}
       </div>
-      <figcaption className="text-sm">{caption}</figcaption>
+      <FigureCaption text={caption} />
     </figure>
   );
 }
 
-/** Text with `backticked` spans rendered as inline code, keyed by offset */
+const INLINE_MARKUP = /(`[^`]+`|\[[^\]]+\]\([^)]+\))/;
+const INLINE_LINK = /^\[([^\]]+)\]\(([^)]+)\)$/;
+
+function InlineLink({
+  href,
+  children,
+}: {
+  href: string;
+  children: string;
+}): React.JSX.Element {
+  const isExternal = href.startsWith('https://');
+  return (
+    <a
+      href={href}
+      // Cloned, so the focus ring closes around each line of a wrapped link
+      className="font-medium rounded-sm box-decoration-clone link-underline focus-ring"
+      {...(isExternal && { target: '_blank', rel: 'noopener noreferrer' })}
+    >
+      {children}
+      {isExternal && <span className="sr-only"> (opens in a new tab)</span>}
+    </a>
+  );
+}
+
+/** Text with `backticked` code and [links](href), keyed by offset */
 export function InlineText({ text }: { text: Paragraph }): React.JSX.Element {
   let offset = 0;
   return (
     <>
-      {text.split('`').map((part, index) => {
+      {text.split(INLINE_MARKUP).map((part) => {
         const key = offset;
+        // An empty part still needs a key of its own
         offset += part.length + 1;
-        return index % 2 === 1 ? (
-          <Code key={key}>{part}</Code>
+        const link = INLINE_LINK.exec(part);
+        if (link) {
+          return (
+            <InlineLink key={key} href={link[2]}>
+              {link[1]}
+            </InlineLink>
+          );
+        }
+        return part.length > 2 && part.startsWith('`') ? (
+          <Code key={key}>{part.slice(1, -1)}</Code>
         ) : (
           <React.Fragment key={key}>{part}</React.Fragment>
         );

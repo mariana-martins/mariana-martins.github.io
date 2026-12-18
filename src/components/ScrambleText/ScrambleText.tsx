@@ -75,15 +75,23 @@ export function ScrambleText({
     // Full width: a frame of wide glyphs gets the whole line before it wraps
     <span className="grid place-items-center">
       {/* Holds the name's height, so a shorter phrase never pulls the page up */}
-      <span aria-hidden="true" className="invisible col-start-1 row-start-1">
+      <span
+        aria-hidden="true"
+        className="relative invisible col-start-1 row-start-1"
+      >
         {text}
+        {/* Takes the hover: Safari reports each new frame as a fresh one, even after the last */}
+        <span
+          data-scramble-trigger
+          onMouseEnter={scramble}
+          className="visible absolute inset-0 z-10"
+        />
       </span>
       <span
         // A fresh node per frame: a new node is not a layout shift, a moved one is
         key={display}
         aria-hidden="true"
         data-scramble-display
-        onMouseEnter={scramble}
         className={cn(
           // In the flow, not on top: a frame that still wraps pushes the subtitle down
           'col-start-1 row-start-1',

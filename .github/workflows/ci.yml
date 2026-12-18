@@ -47,7 +47,7 @@ jobs:
       - run: npm run size
 
       # Contrast and focus visibility need a real browser; jsdom cannot see them
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install --with-deps chromium webkit
       - run: npx playwright test
 
       - name: Upload Playwright traces

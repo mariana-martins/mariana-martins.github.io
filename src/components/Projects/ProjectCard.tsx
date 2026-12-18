@@ -14,19 +14,20 @@ import { ArrowRight, ExternalLink, Sparkles } from 'lucide-react';
 import { cn } from '@/lib/cn';
 import type { Project } from '@/types';
 
-/** One line of tags on the smaller cards */
+/** One line of tags on each card */
 const MAX_VISIBLE_TECHNOLOGIES = 3;
 
 const projectDecorations: Record<
   string,
   {
-    shape: 'blob' | 'wave' | 'diagonal';
-    color: 'violet' | 'blue' | 'green';
+    shape: 'blob' | 'wave' | 'diagonal' | 'team';
+    color: 'violet' | 'blue' | 'green' | 'yellow';
   }
 > = {
-  'fit-my-space': { shape: 'blob', color: 'violet' },
+  'design-system': { shape: 'blob', color: 'violet' },
+  'working-with-ai-agents': { shape: 'team', color: 'yellow' },
+  'fit-my-space': { shape: 'diagonal', color: 'green' },
   'accessibility-code-reviewer': { shape: 'wave', color: 'blue' },
-  'contact-app': { shape: 'diagonal', color: 'green' },
 };
 
 interface ExternalCardLinkProps {
@@ -70,15 +71,13 @@ export function ProjectCard({
     shape: 'blob' as const,
     color: 'violet' as const,
   };
-  const { caseStudyPath } = project;
+  const { caseStudyPath, caseStudyLabel = 'Read the case study' } = project;
 
   return (
     <Card
       variant="interactive"
-      size={isFeatured ? 'lg' : 'md'}
       className={cn(
         'h-full flex flex-col',
-        isFeatured ? 'min-h-[280px]' : 'min-h-[120px]',
         'transition-transform duration-150 ease-out',
         'motion-safe:hover:scale-[1.02]',
       )}
@@ -89,52 +88,41 @@ export function ProjectCard({
         position="top-right"
       />
 
-      {isFeatured && (
-        <div
-          className={cn(
-            'absolute top-3 left-3 z-10 flex items-center gap-1.5 px-2.5 py-1 rounded-full',
-            'bg-pink/80 dark:bg-blue-100/80 backdrop-blur-sm',
-            'text-xs font-medium text-text-primary',
+      <CardHeader className="relative z-10 pr-20 md:pr-28">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+          <h3
+            id={`project-${project.id}-title`}
+            className="font-bold text-body text-balance text-base md:text-lg"
+          >
+            {project.title}
+          </h3>
+          {isFeatured && (
+            <span
+              className={cn(
+                'flex items-center gap-1.5 px-2.5 py-1 rounded-full',
+                'bg-pink/80 dark:bg-blue-100/80',
+                'text-xs font-medium text-text-primary',
+              )}
+            >
+              <Sparkles size={12} aria-hidden="true" />
+              Featured
+            </span>
           )}
-        >
-          <Sparkles size={12} aria-hidden="true" />
-          <span>Featured</span>
         </div>
-      )}
-
-      <CardHeader
-        className={cn('relative z-10 pr-20 md:pr-28', isFeatured && 'pt-10')}
-      >
-        <h3
-          id={`project-${project.id}-title`}
-          className={cn(
-            'font-bold text-body text-balance',
-            isFeatured ? 'text-xl md:text-2xl' : 'text-base md:text-lg',
-          )}
-        >
-          {project.title}
-        </h3>
       </CardHeader>
 
-      <CardContent className="relative z-10">
-        {isFeatured ? (
-          <p className="text-sm md:text-base/6 text-text-primary/85 dark:text-text-primary-dark/85 mt-2 text-pretty">
-            {project.description}
-          </p>
-        ) : (
-          project.summary && (
-            <p className="mt-2 pr-20 md:pr-28 text-sm/6 text-text-primary/85 dark:text-text-primary-dark/85 text-pretty">
-              {project.summary}
-            </p>
-          )
-        )}
+      {/* The tags follow the text; spare height goes above the links */}
+      <CardContent className="relative z-10 flex-none">
+        <p className="mt-2 pr-20 md:pr-28 text-sm/6 text-text-primary/85 dark:text-text-primary-dark/85 text-pretty">
+          {project.description}
+        </p>
       </CardContent>
 
-      <CardFooter className="relative z-10">
+      <CardFooter className="relative z-10 mt-0">
         <TagList
           technologies={project.technologies}
           label={`Technologies used in ${project.title}`}
-          max={isFeatured ? undefined : MAX_VISIBLE_TECHNOLOGIES}
+          max={MAX_VISIBLE_TECHNOLOGIES}
           className="w-full"
         />
       </CardFooter>
@@ -142,7 +130,7 @@ export function ProjectCard({
       <div className="relative z-10 flex flex-col items-start gap-1 pt-4 mt-auto">
         {caseStudyPath !== undefined && (
           <ButtonLink href={caseStudyPath} className="group/cta">
-            Read the case study
+            {caseStudyLabel}
             <ArrowRight
               size={16}
               aria-hidden="true"
@@ -151,7 +139,15 @@ export function ProjectCard({
             <span className="sr-only"> of {project.title}</span>
           </ButtonLink>
         )}
-        <div className="flex flex-wrap gap-x-4">
+        {/* Kept even when empty, so the buttons in a row line up */}
+        <div className="flex flex-wrap gap-x-4 lg:min-h-11">
+          {project.appUrl && (
+            <ExternalCardLink
+              href={project.appUrl}
+              label="Try the app"
+              projectTitle={project.title}
+            />
+          )}
           {project.storybookUrl && (
             <ExternalCardLink
               href={project.storybookUrl}

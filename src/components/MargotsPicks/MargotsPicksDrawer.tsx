@@ -241,9 +241,9 @@ export default function MargotsPicksDrawer({
           }}
           className={cn(
             'fixed inset-y-0 right-0 z-50 w-full sm:max-w-lg overflow-y-auto',
-            'glass-panel',
+            'glass-panel backdrop-blur-md',
             // Thicker glass: text must clear 4.5:1 over any page content behind it
-            'bg-white/80 supports-backdrop-filter:bg-white/80 dark:bg-blue-300/60',
+            'bg-white/80 dark:bg-blue-300/60',
             'text-body',
             'data-[state=open]:animate-slide-in-right',
             'data-[state=closed]:animate-slide-out-right',
