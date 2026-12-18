@@ -1,7 +1,14 @@
 import type React from 'react';
 
 import { MargotRating } from '@components/MargotRating/MargotRating';
-import { BookOpen, Film, GraduationCap, Headphones, Tv } from 'lucide-react';
+import {
+  BookOpen,
+  Film,
+  GraduationCap,
+  Headphones,
+  PawPrint,
+  Tv,
+} from 'lucide-react';
 
 import { cn } from '@/lib/cn';
 import {
@@ -18,10 +25,11 @@ const FINISHED_FORMAT = new Intl.DateTimeFormat('en-AU', {
   timeZone: 'UTC',
 });
 
-const sealColors: Record<PickStatus, string> = {
-  planned: 'text-blue-200 dark:text-blue-100',
-  'in-progress': 'text-purple-200 dark:text-warm-400',
-  completed: 'text-green-400 dark:text-green-100',
+// Light: a half-strength tint behind the text (stronger drops it under 4.5:1); dark: outline only
+const badgeColors: Record<PickStatus, string> = {
+  planned: 'bg-blue-50/50 text-blue-200 dark:text-blue-100',
+  'in-progress': 'bg-purple-50/50 text-purple-200 dark:text-pink-light',
+  completed: 'bg-green-50/50 text-green-400 dark:text-green-100',
 };
 
 const categoryIcon: Record<PickCategory, React.ReactNode> = {
@@ -45,16 +53,21 @@ function formatFinishedAt(finishedAt: string): string {
   return FINISHED_FORMAT.format(new Date(`${finishedAt}-01T00:00:00Z`));
 }
 
-function PickStatusSeal({ status }: { status: PickStatus }): React.JSX.Element {
+function PickStatusBadge({
+  status,
+}: {
+  status: PickStatus;
+}): React.JSX.Element {
   return (
     <span
       className={cn(
-        'ml-auto inline-flex items-center gap-1.5 rounded-md border-2 border-current px-2 py-0.5',
-        'text-[10px] font-semibold uppercase tracking-[0.08em]',
-        sealColors[status],
+        'ml-auto inline-flex items-center gap-1 rounded-full px-2.5 py-0.5',
+        'border border-transparent dark:border-current dark:bg-transparent',
+        'font-heading text-[11px] font-semibold uppercase tracking-[0.08em]',
+        badgeColors[status],
       )}
     >
-      <span aria-hidden="true" className="size-1.5 rounded-full bg-current" />
+      <PawPrint size={12} fill="currentColor" aria-hidden="true" />
       <span className="sr-only">Status: </span>
       {PICK_STATUS_LABELS[status]}
     </span>
@@ -140,7 +153,7 @@ export function PickCard({
             <span className="font-heading text-[11px] font-semibold tracking-[0.1em] uppercase text-muted">
               {PICK_CATEGORY_LABELS[item.category]}
             </span>
-            <PickStatusSeal status={item.status} />
+            <PickStatusBadge status={item.status} />
           </div>
 
           <PickTitle item={item} />

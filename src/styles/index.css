@@ -21,6 +21,8 @@
   --color-indigo-200: hsl(224 16% 32%);
 
   --color-pink: hsl(356 75% 78%);
+  /* Pink text on the dark cards: plain pink stays under 4.5:1 there */
+  --color-pink-light: color-mix(in oklab, var(--color-pink) 75%, white);
 
   --color-warm-50: hsl(47 64% 96%);
   --color-warm-100: hsl(19 100% 96%);
