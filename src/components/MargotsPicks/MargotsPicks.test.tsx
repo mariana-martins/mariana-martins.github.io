@@ -118,7 +118,10 @@ describe('MargotsPicks', () => {
   it('filters by status', async () => {
     const user = userEvent.setup();
     await renderOpen();
-    await user.click(screen.getByRole('button', { name: 'Planned' }));
+    await user.selectOptions(
+      screen.getByRole('combobox', { name: 'Filter by status' }),
+      'planned',
+    );
     expect(visibleTitles()).toEqual(['Severance']);
   });
 
@@ -126,7 +129,10 @@ describe('MargotsPicks', () => {
     const user = userEvent.setup();
     await renderOpen();
     await user.click(screen.getByRole('button', { name: 'Audiobook' }));
-    await user.click(screen.getByRole('button', { name: 'Completed' }));
+    await user.selectOptions(
+      screen.getByRole('combobox', { name: 'Filter by status' }),
+      'completed',
+    );
     expect(
       screen.getByText('Nothing here yet. Margot went looking for more.'),
     ).toBeInTheDocument();
@@ -138,7 +144,10 @@ describe('MargotsPicks', () => {
   it('re-sorts alphabetically', async () => {
     const user = userEvent.setup();
     await renderOpen();
-    await user.click(screen.getByRole('radio', { name: 'A to Z' }));
+    await user.selectOptions(
+      screen.getByRole('combobox', { name: 'Sort by' }),
+      'alpha',
+    );
     expect(visibleTitles()).toEqual([
       'Arrival',
       'Clean Code',

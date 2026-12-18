@@ -21,6 +21,8 @@
   --color-indigo-200: hsl(224 16% 32%);
 
   --color-pink: hsl(356 75% 78%);
+  /* Pink text on the dark cards: plain pink stays under 4.5:1 there */
+  --color-pink-light: color-mix(in oklab, var(--color-pink) 75%, white);
 
   --color-warm-50: hsl(47 64% 96%);
   --color-warm-100: hsl(19 100% 96%);
@@ -66,6 +68,8 @@
   --animate-fade-in: fade-in 0.3s ease-out both;
   --animate-fade-out: fade-out 0.2s ease-in both;
   --animate-slide-in-right: slide-in-right 0.3s ease-out both;
+  /* backwards, not both: a kept end transform would cancel the cards' hover lift */
+  --animate-pick-in: pick-in 0.3s ease-out backwards;
   --animate-slide-out-right: slide-out-right 0.2s ease-in both;
   --animate-mail-bounce: mail-bounce 0.4s ease-out;
   --animate-swap-in: swap-in 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) both;
@@ -149,6 +153,13 @@
     }
     to {
       transform: scale(1);
+    }
+  }
+
+  @keyframes pick-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
     }
   }
 
@@ -306,6 +317,7 @@
       --animate-fade-in: none;
       --animate-fade-out: none;
       --animate-slide-in-right: none;
+      --animate-pick-in: none;
       --animate-slide-out-right: none;
       --animate-mail-bounce: none;
       --animate-swap-in: none;
@@ -527,42 +539,24 @@
   }
 }
 
-/* Notches where the spine meets the body: top edge when stacked, left when side by side */
+/* Notches where the stub meets the body, on the top and bottom edges */
 @utility ticket-card {
   --ticket-notch: 9px;
   --ticket-edge: calc(var(--ticket-notch) + 1px);
-  /* Matches h-14 on the spine */
+  /* Matches w-14 on the stub */
   --ticket-seam: 3.5rem;
   mask:
     radial-gradient(
-      circle at 0 var(--ticket-seam),
+      circle at var(--ticket-seam) 0,
       transparent var(--ticket-notch),
       black var(--ticket-edge)
     ),
     radial-gradient(
-      circle at 100% var(--ticket-seam),
+      circle at var(--ticket-seam) 100%,
       transparent var(--ticket-notch),
       black var(--ticket-edge)
     );
   mask-composite: intersect;
-
-  @container (min-width: 24rem) {
-    /* Matches @sm:w-18 on the spine */
-    --ticket-seam: 4.5rem;
-    mask:
-      radial-gradient(
-        circle at var(--ticket-seam) 0,
-        transparent var(--ticket-notch),
-        black var(--ticket-edge)
-      ),
-      radial-gradient(
-        circle at var(--ticket-seam) 100%,
-        transparent var(--ticket-notch),
-        black var(--ticket-edge)
-      );
-    /* The mask shorthand resets this */
-    mask-composite: intersect;
-  }
 
   @supports (corner-shape: squircle) {
     corner-shape: squircle;
@@ -692,5 +686,21 @@
         animation-range: entry 0% entry 45%;
       }
     }
+  }
+}
+
+/* Margot's Picks cards after a filter: a short fade up, staggered over the first few */
+@utility picks-enter {
+  & > li {
+    animation: var(--animate-pick-in);
+  }
+  & > li:nth-child(2) {
+    animation-delay: 40ms;
+  }
+  & > li:nth-child(3) {
+    animation-delay: 80ms;
+  }
+  & > li:nth-child(n + 4) {
+    animation-delay: 120ms;
   }
 }

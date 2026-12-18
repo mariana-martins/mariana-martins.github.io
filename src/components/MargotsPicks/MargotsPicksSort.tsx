@@ -1,9 +1,7 @@
 import type React from 'react';
 
-import * as ToggleGroup from '@radix-ui/react-toggle-group';
-import { ArrowUpDown } from 'lucide-react';
+import { Select } from '@components/Select/Select';
 
-import { cn } from '@/lib/cn';
 import { PICK_SORT_LABELS, type PickSort } from '@/lib/picks';
 
 const SORT_ORDER: PickSort[] = ['recent', 'rating', 'alpha'];
@@ -13,52 +11,20 @@ export interface MargotsPicksSortProps {
   onSortChange: (sort: PickSort) => void;
 }
 
-/** Segmented, not chips: filters narrow the list, this reorders it */
+/** A select, not a toggle group: reordering is a secondary control */
 export function MargotsPicksSort({
   sort,
   onSortChange,
 }: MargotsPicksSortProps): React.JSX.Element {
   return (
-    <div className="inline-flex items-center gap-2">
-      <ArrowUpDown
-        size={16}
-        aria-hidden="true"
-        className="shrink-0 text-text-primary/70 dark:text-text-primary-dark/70"
-      />
-      <ToggleGroup.Root
-        type="single"
-        value={sort}
-        onValueChange={(next: PickSort | '') => {
-          // Clicking the active segment reports ""; always keep a sort
-          if (next) {
-            onSortChange(next);
-          }
-        }}
-        aria-label="Sort by"
-        className={cn(
-          'inline-flex rounded-lg border-2 overflow-hidden',
-          'border-soft',
-          'bg-soft',
-        )}
-      >
-        {SORT_ORDER.map((value) => (
-          <ToggleGroup.Item
-            key={value}
-            value={value}
-            className={cn(
-              'px-2.5 min-h-[30px] text-xs font-medium cursor-pointer',
-              'border-l-2 first:border-l-0 border-soft',
-              'hover:bg-warm-100 dark:hover:bg-indigo-50/60',
-              'focus:outline-none focus-visible:ring-2 focus-visible:ring-inset',
-              'focus-visible:ring-focus',
-              'transition-colors duration-200 touch-manipulation',
-              'data-[state=on]:bg-pink/40 dark:data-[state=on]:bg-blue-100/20',
-            )}
-          >
-            {PICK_SORT_LABELS[value]}
-          </ToggleGroup.Item>
-        ))}
-      </ToggleGroup.Root>
-    </div>
+    <Select
+      label="Sort by"
+      value={sort}
+      onChange={onSortChange}
+      options={SORT_ORDER.map((value) => ({
+        value,
+        label: PICK_SORT_LABELS[value],
+      }))}
+    />
   );
 }

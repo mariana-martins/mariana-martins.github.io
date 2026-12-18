@@ -20,40 +20,26 @@ function Harness({
 }
 
 describe('MargotsPicksSort', () => {
-  it('renders a labelled group with the current sort pressed', () => {
-    render(<Harness />);
-    expect(
-      screen.getByRole('radiogroup', { name: 'Sort by' }),
-    ).toBeInTheDocument();
-    expect(screen.getByRole('radio', { name: 'Recent first' })).toBeChecked();
-    expect(screen.getByRole('radio', { name: 'A to Z' })).not.toBeChecked();
-  });
-
-  it('changes the sort on click', async () => {
-    const user = userEvent.setup();
-    render(<Harness />);
-    await user.click(screen.getByRole('radio', { name: 'Top rated' }));
-    expect(screen.getByRole('radio', { name: 'Top rated' })).toBeChecked();
-  });
-
-  it('never lets the sort be deselected', async () => {
-    const user = userEvent.setup();
-    render(<Harness />);
-    await user.click(screen.getByRole('radio', { name: 'Recent first' }));
-    expect(screen.getByRole('radio', { name: 'Recent first' })).toBeChecked();
-  });
-
-  it('is one tab stop and arrow keys move the selection', async () => {
-    const user = userEvent.setup();
+  it('renders a labelled select with the current sort', () => {
     render(<Harness initial="rating" />);
-    await user.tab();
-    expect(screen.getByRole('radio', { name: 'Top rated' })).toHaveFocus();
-    await user.keyboard('{ArrowRight}');
-    expect(screen.getByRole('radio', { name: 'A to Z' })).toHaveFocus();
-    await user.keyboard('{Enter}');
-    expect(screen.getByRole('radio', { name: 'A to Z' })).toBeChecked();
-    await user.tab();
-    expect(document.body).toHaveFocus();
+    const select = screen.getByRole('combobox', { name: 'Sort by' });
+    expect(select).toHaveValue('rating');
+    expect(
+      screen.getByRole('option', { name: 'Recent first' }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole('option', { name: 'A to Z' })).toBeInTheDocument();
+  });
+
+  it('changes the sort on selection', async () => {
+    const user = userEvent.setup();
+    render(<Harness />);
+    await user.selectOptions(
+      screen.getByRole('combobox', { name: 'Sort by' }),
+      'alpha',
+    );
+    expect(screen.getByRole('combobox', { name: 'Sort by' })).toHaveValue(
+      'alpha',
+    );
   });
 
   it('has no accessibility violations', async () => {
