@@ -162,8 +162,7 @@ export function PickCard({
           </p>
 
           {(rating !== undefined || finishedAt !== undefined) && (
-            <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1">
-              {rating !== undefined && <MargotRating rating={rating} />}
+            <div className="mt-1 mb-2 flex flex-col items-start gap-3">
               {finishedAt !== undefined && (
                 <span className="text-xs text-muted">
                   Finished{' '}
@@ -172,6 +171,7 @@ export function PickCard({
                   </time>
                 </span>
               )}
+              {rating !== undefined && <MargotRating rating={rating} />}
             </div>
           )}
 
